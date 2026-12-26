@@ -48,8 +48,17 @@ test('a blocked passage is avoided, and Rubicon has no way back', () => {
   assert.equal(R.findRoute(s.g, s.index.rooms.findIndex((x) => x[1] === 'HR'), s.id('SU_S01'), 'short'), null);
 });
 
-test('gate karma depends on the side you come from', () => {
-  const w = worlds.white, gate = w.id('GATE_SU_HI');
-  assert.equal(R.gateKarma(w.index, gate, 'SU'), '3');
-  assert.equal(R.gateKarma(w.index, gate, 'HI'), '2');
+test('gate karma depends on the side you come from, also where the map symbol is swapped or the region renamed', () => {
+  const karma = (slug, gate, region) => { const ix = worlds[slug].index; return R.gateKarma(ix, ix.rooms.findIndex((r) => r[0] === gate && r[1] === region)); };
+  assert.equal(karma('white', 'GATE_SU_HI', 'SU'), '3');
+  assert.equal(karma('white', 'GATE_SU_HI', 'HI'), '2');
+  assert.equal(karma('white', 'GATE_LF_SU', 'SU'), '5');
+  assert.equal(karma('white', 'GATE_DS_SB', 'DS'), '4');
+  assert.equal(karma('white', 'GATE_DS_SB', 'SB'), '1');
+  for (const [slug, w] of Object.entries(worlds)) w.index.rooms.forEach((r, i) => { if (r[0].startsWith('GATE_')) assert.ok(R.gateKarma(w.index, i), `${slug} ${r[0]} from ${r[1]}`); });
+});
+
+test('the nearest gate is another gate, not the one you stand in', () => {
+  const w = worlds.white, at = w.id('GATE_SU_HI'), gates = w.index.rooms.flatMap((r, i) => (r[6].includes('gate') ? [i] : []));
+  assert.notEqual(w.index.rooms[R.nearest(w.g, at, gates, 'short')][0], 'GATE_SU_HI');
 });

@@ -25,3 +25,8 @@ test('unknown slugcats are skipped and a wrong file is refused', () => {
   assert.equal(Object.keys(SaveFile.parseSave(file(['save'], [state('Watcher', 'WORA_S03', 5)])).slugcats).length, 0);
   assert.throws(() => SaveFile.parseSave('hello'), /нет сохранения/);
 });
+
+test('an empty value before the save does not shift the list', () => {
+  const t = file(['save__Backup', 'save'], ['', state('White', 'SB_S07', 50)]).replace('<anyType></anyType>', '<anyType z:Id="9" />');
+  assert.equal(SaveFile.parseSave(t).slugcats.white.den, 'SB_S07');
+});
