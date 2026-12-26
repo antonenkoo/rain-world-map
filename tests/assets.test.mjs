@@ -36,6 +36,6 @@ test('local files referenced by the pages exist', () => {
 
 test('map page scripts parse and load in the order they depend on each other', () => {
   const order = [...read('map.html').matchAll(/<script src="\.\/([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(order, ['global.js', 'leaflet/leaflet.js', 'beziero.js', 'js/sources.js', 'js/regions.js', 'js/items.js', 'js/route.js', 'js/save.js', 'js/map.js', 'js/assistant.js']);
+  assert.deepEqual(order, ['global.js', 'leaflet/leaflet.js', 'beziero.js', 'js/sources.js', 'js/regions.js', 'js/items.js', 'js/route.js', 'js/save.js', 'js/map.js', 'js/assistant.js', 'js/rooms.js']);
   for (const f of order) new vm.Script(read(f), { filename: f });
 });
