@@ -47,7 +47,7 @@
             const steps = (room) => { const s = new Set([0, room, room >> 1]); for (let v = 0; v <= room; v += 6) s.add(v); return s; };
             for (const x of steps(112 - gw)) for (const y of steps(64 - gh)) {
                 const cx = Math.ceil(x / 8), cy = Math.ceil(y / 8), cw = Math.floor((x + gw) / 8) - cx, ch = Math.floor((y + gh) / 8) - cy;
-                if (cw >= 5 && ch >= 3) list.push({ gw, gh, x, y, cx, cy, cw, ch });
+                if (cw >= 3 && ch >= 3) list.push({ gw, gh, x, y, cx, cy, cw, ch });
             }
         }
         return list;
@@ -70,16 +70,37 @@
         for (let i = 0; i < data.length; i++) e[(i / K) | 0] += data[i] * data[i];
         return e;
     }
-    // Returns the best rooms: [{ room, screen, score }], one entry per room.
+    // Black bars around the picture: returns the rectangle inside them.
+    function trim(gray, w, h) {
+        const dark = (from, step, n) => { let bright = 0; for (let i = 0; i < n; i++) if (gray[from + i * step] > 12) bright++; return bright <= n * 0.01; };
+        let x0 = 0, y0 = 0, x1 = w, y1 = h;
+        while (y0 < y1 && dark(y0 * w, 1, w)) y0++;
+        while (y1 > y0 && dark((y1 - 1) * w, 1, w)) y1--;
+        while (x0 < x1 && dark(x0, w, h)) x0++;
+        while (x1 > x0 && dark(x1 - 1, w, h)) x1--;
+        // bars are the same on both sides; anything more is a dark part of the room
+        x0 = Math.min(x0, w - x1); x1 = w - x0; y0 = Math.min(y0, h - y1); y1 = h - y0;
+        const tw = x1 - x0, th = y1 - y0;
+        if (tw < 32 || th < 32 || (tw > w * 0.97 && th > h * 0.97)) return null;
+        const out = new Uint8Array(tw * th);
+        for (let y = 0; y < th; y++) out.set(gray.subarray((y0 + y) * w + x0, (y0 + y) * w + x1), y * tw);
+        return { gray: out, w: tw, h: th };
+    }
+    // Returns the best rooms: [{ room, screen, score }], one entry per room; empty if the picture cannot be compared.
     function findScreen(gray, w, h, data, energy, meta, count = 8) {
-        const p = integral(gray, w, h), best = new Float32Array(meta.length).fill(-1), grids = {};
+        const best = new Float32Array(meta.length).fill(-1), inner = trim(gray, w, h);
+        compare(gray, w, h, data, energy, best);
+        if (inner) compare(inner.gray, inner.w, inner.h, data, energy, best); // the dark edge may also be a part of the room, so try both
+        const order = [...best.keys()].sort((a, b) => best[b] - best[a]), out = [], seen = new Set();
+        for (const i of order) { if (!(best[i] > 0.05) || out.length === count) break; if (seen.has(meta[i][0])) continue; seen.add(meta[i][0]); out.push({ room: meta[i][0], screen: i, score: best[i] }); }
+        return out;
+    }
+    function compare(gray, w, h, data, energy, best) {
+        const p = integral(gray, w, h), grids = {};
         for (const g of guesses(w, h)) {
             const key = g.gw + 'x' + g.gh, a = grids[key] ||= grid(p, g.gw, g.gh);
             score(data, energy, g, describe(a, g.gw, g.cx * 8 - g.x, g.cy * 8 - g.y, g.cw, g.ch), best);
         }
-        const order = [...best.keys()].sort((a, b) => best[b] - best[a]), out = [], seen = new Set();
-        for (const i of order) { if (seen.has(meta[i][0])) continue; seen.add(meta[i][0]); out.push({ room: meta[i][0], screen: i, score: best[i] }); if (out.length === count) break; }
-        return out;
     }
     root.Screens = { findScreen, energyOf, guesses, fingerprint: (gray, w, h) => describe(grid(integral(gray, w, h), 112, 64), 112, 0, 0, W, H) };
 

@@ -5,12 +5,13 @@
 
 The pictures are game art by Videocult, so rooms/ is not part of this repository.
 """
-import functools, glob, json, os, re, sys
+import functools, json, os, re, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from game_files import ROOT, screens
+
 GAME = sys.argv[1] if len(sys.argv) > 1 else ''
 BASES = ['mods/moreslugcats/world', 'world']
 
@@ -35,7 +36,9 @@ def settings(path):
 
 
 def setting(folder, room, region):
-    own = settings(f'{folder}/{room}_settings.txt')
+    own = {}
+    for base in BASES:  # a Downpour picture may still use the original settings
+        own = own or settings(f'{GAME}/{base}/{folder}/{room}_settings.txt')
     chain = [own]
     template = own.get('Template', '').lower()
     for base in BASES:
@@ -71,8 +74,9 @@ def effect(get, key):
 
 def render(path):
     base, camera = path[:-4].rsplit('_', 1)
-    folder, room = os.path.split(base)
-    get = setting(folder, room, os.path.basename(folder)[:-6])
+    folder, room = os.path.basename(os.path.dirname(base)), os.path.basename(base)
+    # a gate belongs to two regions; it is drawn with the settings of the first one
+    get = setting(folder, room, room.lower().split('_')[1] if folder == 'gates' else folder[:-6])
     pal = palette(get, int(camera))
     raw = np.asarray(Image.open(path).convert('RGB')).astype(int)[16:784, 17:1383]
     red, green, blue = raw[..., 0], raw[..., 1], raw[..., 2]
@@ -103,22 +107,13 @@ def work(job):
 def main():
     os.makedirs(f'{ROOT}/rooms', exist_ok=True)
     only = {r.upper() for r in sys.argv[2:]}
-    names = {r[0].upper(): r[0] for p in glob.glob(f'{ROOT}/data/index/*.json') for r in json.load(open(p, encoding='utf-8'))['rooms']}
-    cams, jobs = {}, {}
-    for base in reversed(BASES):  # Downpour versions replace the originals
-        for path in glob.glob(f'{GAME}/{base}/*-rooms/*_[0-9]*.png'):
-            stem, camera = path[:-4].rsplit('_', 1)
-            name = names.get(os.path.basename(stem).upper())
-            if not name or not camera.isdigit() or not os.path.exists(stem + '.txt') or (only and name.upper() not in only):
-                continue
-            line = open(stem + '.txt', encoding='utf-8-sig', errors='replace').read().split('\n')[3]
-            points = [tuple(float(v) for v in c.split(',')) for c in line.strip().split('|')]
-            if int(camera) <= len(points):
-                x, y = points[int(camera) - 1]
-                cams.setdefault(name, {})[int(camera)] = [round(x - min(p[0] for p in points)), round(y - min(p[1] for p in points))]
-                jobs[f'{name}_{camera}'] = path
+    cams, jobs = {}, []
+    for (name, camera), (path, x, y) in screens(GAME).items():
+        if not only or name.upper() in only:
+            cams.setdefault(name, {})[camera] = [x, y]
+            jobs.append((path, f'{name}_{camera}'))
     with ProcessPoolExecutor(4) as ex:
-        for i, _ in enumerate(ex.map(work, [(p, n) for n, p in jobs.items()], chunksize=10), 1):
+        for i, _ in enumerate(ex.map(work, jobs, chunksize=10), 1):
             if i % 500 == 0:
                 print(i, 'of', len(jobs), flush=True)
     if not only:
