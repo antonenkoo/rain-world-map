@@ -15,8 +15,10 @@ python3 -m http.server 8000
 ## Откуда данные
 
 Тайлы и `region.json` грузятся из репозиториев
-[NobleCat57/vanilla-1.9.07b](https://github.com/NobleCat57/vanilla-1.9.07b) и
-[NobleCat57/msc-1.9.07b](https://github.com/NobleCat57/msc-1.9.07b) (версия игры 1.9.07b, без The Watcher).
+[antonenkoo/vanilla-1.9.07b](https://github.com/antonenkoo/vanilla-1.9.07b) и
+[antonenkoo/msc-1.9.07b](https://github.com/antonenkoo/msc-1.9.07b), ветка `v1.9.07b` (версия игры 1.9.07b, без The Watcher).
+Это форки одноимённых репозиториев [NobleCat57](https://github.com/NobleCat57), чтобы карта не зависела от оригиналов.
+Около 6,4 ГБ и 344 тысяч файлов, поэтому данные лежат отдельно: лимит GitHub Pages 1 ГБ.
 
 ## Авторы
 
