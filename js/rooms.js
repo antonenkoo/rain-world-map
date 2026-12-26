@@ -3,8 +3,9 @@
     'use strict';
     const BASE = './rooms/', W = 1366, H = 768;
     const layer = L.layerGroup(), shown = new Map();
-    let cams = null, enabled = localStorage.getItem('rwmap.sharp') !== 'off';
+    let cams = null, enabled = remember() !== 'off';
 
+    function remember(value) { try { if (value) localStorage.setItem('rwmap.sharp', value); return localStorage.getItem('rwmap.sharp'); } catch { return null; } }
     function refresh() {
         const want = new Map();
         if (cams && map.hasLayer(layer) && roomsLayer && map.getZoom() >= -3) {
@@ -28,7 +29,7 @@
         cams = data; if (enabled) layer.addTo(map);
         overlays.addOverlay(layer, 'Чёткие картинки');
         map.on('moveend zoomend', refresh);
-        map.on('overlayadd overlayremove', (e) => { if (e.layer === layer) { localStorage.setItem('rwmap.sharp', map.hasLayer(layer) ? 'on' : 'off'); refresh(); } });
+        map.on('overlayadd overlayremove', (e) => { if (e.layer === layer) { remember(map.hasLayer(layer) ? 'on' : 'off'); refresh(); } });
         document.addEventListener('regionloaded', refresh); refresh();
     }).catch(() => { /* pictures are optional */ });
 })();

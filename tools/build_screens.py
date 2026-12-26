@@ -6,12 +6,12 @@
 A fingerprint holds edge directions on a 14x8 grid, so palettes and light do not matter. No picture can be restored from it.
 The arithmetic must match describe() in js/screens.js.
 """
-import glob, json, os, sys
+import json, sys
 from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from game_files import ROOT, screens
 
 
 def depth(path):
@@ -48,29 +48,15 @@ def fingerprint(path):
 
 
 def main():
-    game = sys.argv[1]
-    index = [json.load(open(p, encoding='utf-8')) for p in sorted(glob.glob(f'{ROOT}/data/index/*.json'))]
-    names = {r[0].upper(): r[0] for ix in index for r in ix['rooms']}
-    paths, meta = [], []
-    for path in sorted(glob.glob(f'{game}/world/*-rooms/*_[0-9]*.png') + glob.glob(f'{game}/mods/moreslugcats/world/*-rooms/*_[0-9]*.png')):
-        base, camera = path[:-4].rsplit('_', 1)
-        name = names.get(os.path.basename(base).upper())
-        if not name or not camera.isdigit() or not os.path.exists(base + '.txt'):
-            continue
-        lines = open(base + '.txt', encoding='utf-8-sig', errors='replace').read().split('\n')
-        cams = [tuple(float(v) for v in c.split(',')) for c in lines[3].strip().split('|')]
-        if int(camera) > len(cams):
-            continue
-        x, y = cams[int(camera) - 1]
-        paths.append(path)
-        # middle of the screen, measured from the top left corner of the room on the map
-        meta.append([name, round(x - min(c[0] for c in cams) + 683), round(y - min(c[1] for c in cams) + 384)])
+    found = screens(sys.argv[1])
+    paths = [path for path, _, _ in found.values()]
+    meta = [[name, x + 683, y + 384] for (name, _), (_, x, y) in found.items()]  # middle of the screen
     with ProcessPoolExecutor(4) as ex:
         data = np.stack(list(ex.map(fingerprint, paths, chunksize=40)))
     data.tofile(f'{ROOT}/data/screens.bin')
     with open(f'{ROOT}/data/screens.json', 'w', encoding='utf-8') as f:
         json.dump(meta, f, separators=(',', ':'))
-    print(len(paths), 'screens in', len({m[0] for m in meta}), 'of', len(names), 'rooms')
+    print(len(paths), 'screens of', len({m[0] for m in meta}), 'rooms')
 
 
 if __name__ == '__main__':
