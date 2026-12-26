@@ -25,3 +25,7 @@ python3 -m http.server 8000
 Основано на [rain-world-downpour-map](https://github.com/Rain-World-Downpour-Map/rain-world-downpour-map.github.io/tree/Release)
 (NobleCat57, коммит `3f59813`), форке [rain-world-map](https://github.com/rain-world-map/rain-world-map.github.io) (Henpemaz, порт на 1.9: Dual, иконка и превью: lis).
 Код под CC0-1.0. Rain World принадлежит Videocult.
+
+## Архив
+
+[archive/rain-world-interactive-map-2020](archive/rain-world-interactive-map-2020): код первой карты Henpemaz (MIT), с генератором GeoJSON и раскладками модовых регионов. Тайлы в репо не лежат.
