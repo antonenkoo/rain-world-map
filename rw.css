@@ -13,13 +13,13 @@
 }
 
 .rw-bigtext {
-    font-family: 'Segoe UI';
+    font-family: 'Segoe UI', system-ui, sans-serif;
     font-size: 1.3125rem;
     font-weight: 600;
 }
 
 .rw-text {
-    font-family: 'Segoe UI';
+    font-family: 'Segoe UI', system-ui, sans-serif;
     font-size: 1rem;
     font-weight: 600;
 }
