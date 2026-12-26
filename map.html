@@ -14,6 +14,7 @@
           content="An online interactive map that includes every region and slugcat in Rain World: Downpour. - github.com/rain-world-downpour-map" />
     <link rel="stylesheet" href="./rw.css" />
     <link rel="stylesheet" href="./leaflet/leaflet.css" />
+    <link rel="stylesheet" href="./assistant.css" />
     <script src="./global.js"></script>
     <script src="./leaflet/leaflet.js"></script>
     <script src="./beziero.js"></script>
@@ -454,7 +455,7 @@
             margin-top: 8px;
             margin-bottom: 8px;
             max-width: 300px;
-            font-family: 'Segoe UI';
+            font-family: 'Segoe UI', system-ui, sans-serif;
             font-size: 0.8rem;
             font-weight: 600;
             text-align: center;
@@ -528,32 +529,41 @@
 <body>
     <div id="mapid"></div>
 
-    <div class="top-panel">
-        <label class="index-button">
-            <button class="rw-ui rw-text" name="indexbutton" onclick="window.location.href = `index.html`;" autocomplete="off">Index</button>
-        </label>
+    <div id="assistant" class="rw-text">
+        <div class="as-bar">
+            <a class="as-btn" href="index.html" title="Справка">?</a>
+            <input id="as-search" type="search" placeholder="Комната, предмет или существо" autocomplete="off" aria-label="Поиск">
+            <label class="as-btn" title="Файл sav, читается только в браузере">Сейв<input id="as-save" type="file" hidden></label>
+        </div>
+        <div id="as-results" hidden></div>
+        <div id="as-route" hidden></div>
+        <div id="as-status" role="status"></div>
     </div>
 
     <div class="side-panel left-panel rw-text">
         <div style="padding-left: 8px; padding-bottom: 8px;">
-            <span>Regions</span>
+            <span>Регионы</span>
         </div>
 
         <form name="regionselect" id="region-select" class="scroll-ish"></form>
     </div>
 
     <div class="side-panel right-panel rw-text">
-        <div>Slugcat</div>
+        <div>Слизнекот</div>
         <form name="difficulty" class="difficulty-select" id="scug-selector">
         </form>
 
-        <div>Layers</div>
+        <div>Слои</div>
         <div id="layer-content" class="scroll-ish"></div>
     </div>
 
     <script src="./js/sources.js"></script>
     <script src="./js/regions.js"></script>
+    <script src="./js/items.js"></script>
+    <script src="./js/route.js"></script>
+    <script src="./js/save.js"></script>
     <script src="./js/map.js"></script>
+    <script src="./js/assistant.js"></script>
 </body>
 
 </html>
