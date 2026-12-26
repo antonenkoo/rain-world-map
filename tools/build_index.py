@@ -141,20 +141,27 @@ def build(slug, info, sources, cache, layer_of, links, locks, stats):
             kinds = []
             for c in p['creatures']:
                 kinds += c['lineage'] if c.get('is_lineage') else [c['creature']]
-            kinds = [k for k in dict.fromkeys(kinds) if k and k != 'NONE']
+            kinds = [k for k in dict.fromkeys(kinds) if k and k.upper() != 'NONE']
             x, y = f['geometry']['coordinates']
             if kinds:
                 creatures.append([at, round(x), round(y), kinds])
 
+    # Karma to leave a region through a gate. The two numbers in locks.txt are for the left and the right door,
+    # and the side is known from where the region's own passage joins the gate room.
     karma = {}
+    door = {}
+    for e in edges:
+        for room, x in ((e[0], e[2]), (e[1], e[4])):
+            door.setdefault(room, x)
     for name, ids in gates.items():
         for i, a in enumerate(ids):
             for b in ids[i + 1:]:
                 edges.append([a, b])  # same gate seen from two regions
-        if name in locks:
-            karma[name] = locks[name]
-        else:
-            stats['gate without karma'] += 1
+        for i in ids:
+            if name in locks and i in door:
+                karma[i] = locks[name][0 if door[i] < (rooms[i][2] + rooms[i][4]) / 2 else 1]
+            else:
+                stats['gate without karma'] += 1
     return {'rooms': rooms, 'edges': edges, 'gates': karma, 'items': items, 'creatures': creatures}
 
 

@@ -1,5 +1,5 @@
 var loadedCount = 1;
-var assistantObjects = new Set(); // object kinds drawn by js/assistant.js
+var assistantObjects = new Set(Object.keys(Items.ITEMS)); // object kinds drawn by js/assistant.js
 var tospawn = false;
 'use strict';
 // misc iconography but mostly Creatures
@@ -328,8 +328,8 @@ var batMigrationBlockagesLayer;
 // Settings?
 var standard = true;
 var collectable = true;
-var decorative = false;
-var mechanical = false;
+var decorative = true;
+var mechanical = true;
 // Region stuff
 var tileLayer;
 var roomsLayer;
@@ -342,6 +342,8 @@ var loadedDifficulty = null;
 var loadedRegion = null;
 var loadedModded = {};
 function loadRegion(pdifficulty, pregion, pmodded) {
+    pregion = regionForSlugcat(slugcats[pdifficulty], pregion);
+    region = pregion;
     if (loadedDifficulty == pdifficulty && loadedRegion == pregion && loadedModded == pmodded) {
         // Region isn't changing, double-check focused room
         let foundRoom = false;
@@ -361,13 +363,6 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             map.setView([0, 0], -5);
         }
         return;
-    }
-    let equivalentRegion = regionForSlugcat(slugcats[pdifficulty], pregion);
-
-    region = equivalentRegion;
-
-    if (pregion != equivalentRegion) {
-        console.log("Redirected from " + loadedDifficulty + " / " + loadedRegion + " to " + pdifficulty + " / " + pregion + " to " + region);
     }
     modded = pmodded;
 

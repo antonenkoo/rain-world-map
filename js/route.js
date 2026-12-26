@@ -4,7 +4,7 @@
 
     // How much a creature makes a room worth avoiding. Anything not listed is harmless enough.
     const DANGER = {
-        red: 10, redcentipede: 10, terror: 10, mother: 10, daddy: 9, bro: 7, kingvulture: 8, mirosvulture: 9, miros: 9, vulture: 6, leviathan: 9,
+        red: 10, redcentipede: 10, terror: 10, mother: 10, daddy: 9, bro: 7, kingvulture: 8, mirosvulture: 9, miros: 9, mirosbird: 9, train: 9, vulture: 6, leviathan: 9,
         caramel: 6, eel: 5, cyan: 6, green: 4, pink: 3, blue: 2, white: 5, yellow: 5, black: 5, salamander: 4, strawberry: 2,
         spitterspider: 6, bigspider: 5, motherspider: 6, spider: 3, dropbug: 5, dropwig: 5, centipede: 5, centiwing: 3, aquacenti: 6, aquapede: 6,
         smallcentipede: 1, centipedesmall: 1, polemimic: 2, mimic: 2, tentacleplant: 5, leech: 3, sealeech: 3, jungleleech: 4, scavenger: 2, elitescavenger: 5,
@@ -97,19 +97,12 @@
     function nearest(g, from, targets, mode, blocked) {
         const r = search(g, [from], RULES[mode || 'short'](g), blocked);
         let best = -1;
-        for (const t of targets) if (t !== from && r.room[t] < Infinity && (best < 0 || r.room[t] < r.room[best])) best = t;
+        for (const t of targets) if (g.index.rooms[t][0] !== g.index.rooms[from][0] && r.room[t] < Infinity && (best < 0 || r.room[t] < r.room[best])) best = t;
         return best;
     }
 
-    // Karma needed to pass a gate, coming from the given region. The first number belongs to the region named first.
-    function gateKarma(index, gateRoom, fromRegion) {
-        const lock = index.gates[index.rooms[gateRoom][0].toUpperCase()];
-        if (!lock) return null;
-        const [, first, second] = index.rooms[gateRoom][0].toUpperCase().split('_');
-        if (first === fromRegion) return lock[0];
-        if (second === fromRegion) return lock[1];
-        return null;
-    }
+    // Karma needed to leave this copy of a gate room into the other region. "R" marks a gate with a story condition.
+    const gateKarma = (index, gateRoom) => index.gates[gateRoom] ?? null;
 
     root.RouteFinder = { buildGraph, findRoute, nearest, gateKarma, roomDanger, dangerOf };
 })(typeof window === 'undefined' ? globalThis : window);

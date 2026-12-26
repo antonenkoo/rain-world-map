@@ -46,10 +46,11 @@
         return !!it[4] && (save.tokens[it[0]] || []).includes(it[4]);
     }
     function card(it) {
-        const done = el('input', { type: 'checkbox', checked: collected(it) });
+        const own = !!store.get('done.' + slug, {})[itemKey(it)], fromSave = !own && collected(it);
+        const done = el('input', { type: 'checkbox', checked: own || fromSave, disabled: fromSave });
         done.onchange = () => { const d = store.get('done.' + slug, {}); if (done.checked) d[itemKey(it)] = 1; else delete d[itemKey(it)]; store.set('done.' + slug, d); drawItems(); };
         return el('div', { className: 'rw-text' }, el('b', { textContent: Items.itemName(it) }), el('div', { className: 'as-dim', textContent: `${roomName(it[1])} · ${regionName(world.index.rooms[it[1]][1])}` }),
-            el('div', { className: 'as-dim', textContent: Items.note(it[0]) }), el('label', {}, done, ' Собрал'), routeButtons(it[1]));
+            el('div', { className: 'as-dim', textContent: Items.note(it[0]) }), el('label', {}, done, fromSave ? ' Собрано (из сейва)' : ' Собрал'), routeButtons(it[1]));
     }
     function routeButtons(i) {
         const a = el('button', { className: 'as-btn', textContent: 'Я здесь' }), b = el('button', { className: 'as-btn', textContent: 'Хочу сюда' });
@@ -71,8 +72,8 @@
             for (const [tag, k, img, label] of [['shelter', 'shelters', 'Shelter_icon', 'Убежище'], ['gate', 'gates', 'Gate_icon', 'Ворота']]) {
                 if (!r[6].includes(tag)) continue;
                 const seen = tag === 'shelter' && save && save.shelters.some((s) => s.toUpperCase() === r[0].toUpperCase());
-                const lock = tag === 'gate' ? RouteFinder.gateKarma(world.index, i, r[1]) : null;
-                const title = `${label} ${r[0]}` + (lock ? `, карма ${lock}` : '') + (seen ? ', посещено' : '');
+                const lock = tag === 'gate' ? RouteFinder.gateKarma(world.index, i) : null;
+                const title = `${label} ${r[0]}` + (lock === 'R' ? ', особое условие' : lock ? `, карма ${lock}` : '') + (seen ? ', посещено' : '');
                 const m = L.marker([(r[3] + r[5]) / 2, (r[2] + r[4]) / 2], { icon: L.divIcon({ className: 'as-icon', iconSize: [26, 26], html: `<img alt="" src="${icon(img)}">` }), title });
                 m.bindPopup(() => el('div', { className: 'rw-text' }, el('b', { textContent: title }), routeButtons(i))); groups[k].addLayer(m);
             }
@@ -105,7 +106,7 @@
     }
 
     // ---- routes ------------------------------------------------------------
-    const blocked = () => new Set(store.get('blocked', []).map((p) => p.split('>').map((n) => world.index.rooms.findIndex((r) => r[0] === n)).join('>')));
+    const blocked = () => new Set(store.get('blocked', []).map((p) => { const [a, b] = p.split('>').map((n) => world.index.rooms.flatMap((r, i) => (r[0] === n ? [i] : []))); return a.flatMap((x) => b.map((y) => x + '>' + y)); }).flat());
     let route = null;
     function setEnds(a, b) { from = a; to = b; say(''); showRoute(); }
     function showRoute() {
@@ -130,7 +131,7 @@
                 route.rooms.forEach((i, n) => {
                     const r = ix.rooms[i], notes = [], next = route.rooms[n + 1];
                     if (r[6].includes('shelter')) notes.push('убежище');
-                    if (r[6].includes('gate') && next != null && roomName(next).toUpperCase() === r[0].toUpperCase()) { const k = RouteFinder.gateKarma(ix, i, r[1]); notes.push(k ? `ворота, нужна карма ${k}` : 'ворота, карма неизвестна'); }
+                    if (r[6].includes('gate') && next != null && roomName(next).toUpperCase() === r[0].toUpperCase()) { const k = RouteFinder.gateKarma(ix, i); notes.push(k === 'R' ? 'ворота с особым условием' : k ? `ворота, нужна карма ${k}` : 'ворота, карма неизвестна'); }
                     if (r[6].includes('toll')) notes.push('застава сборщиков');
                     if (r[6].includes('trader')) notes.push('торговец');
                     const who = [...new Set(ix.creatures.filter((c) => c[0] === i).flatMap((c) => c[3]).filter((k) => RouteFinder.dangerOf(k) >= 4).map(Items.creatureName))];
@@ -159,16 +160,20 @@
     }
 
     // ---- save file -----------------------------------------------------------
+    function summary() {
+        const s = save.slugcats[slug];
+        return s ? `Цикл ${s.cycle}, карма ${Math.max(1, s.karma)} из ${s.karmaCap}, эхо: ${s.echoes.length}, открыто ворот: ${s.gates.length}` : 'Сейв прочитан, но кампании этого слизнекота в нём нет';
+    }
     function applySave(text) {
         save = SaveFile.parseSave(text);
+        if (!world) return say('Сейв прочитан, жду данные карты');
         const s = save.slugcats[slug];
         drawItems();
-        if (!s) return say(`Сейв прочитан, но кампании этого слизнекота в нём нет`);
+        if (!s) return say(summary());
         const i = world.index.rooms.findIndex((r) => r[0].toUpperCase() === s.den.toUpperCase());
-        const summary = `Цикл ${s.cycle}, карма ${Math.max(1, s.karma)} из ${s.karmaCap}, эхо: ${s.echoes.length}, открыто ворот: ${s.gates.length}`;
         if (i < 0) return say(`Последнее место из сейва (${s.den}) на карте не нашлось`);
         setEnds(i, to);
-        say(summary);
+        say(summary());
         goRoom(i);
     }
     $('as-save').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { applySave(await f.text()); } catch (err) { say(err.message); } e.target.value = ''; };
@@ -176,14 +181,13 @@
     // ---- start -----------------------------------------------------------------
     async function onRegion() {
         try {
-            if (slug !== difficulty) { const s = difficulty, w = await getWorld(s); if (s !== difficulty) return; const keep = world && from != null ? roomName(from) : null; world = w; slug = s; from = to = null; if (save && save.slugcats[s]) from = w.index.rooms.findIndex((r) => r[0].toUpperCase() === save.slugcats[s].den.toUpperCase()); else if (keep) from = w.index.rooms.findIndex((r) => r[0] === keep); if (from < 0) from = null; showRoute(); search(); }
+            if (slug !== difficulty) { const s = difficulty, w = await getWorld(s); if (s !== difficulty) return; const keep = world && from != null ? roomName(from) : null; world = w; slug = s; from = to = null; map.closePopup(); say(save ? summary() : ''); if (save && save.slugcats[s]) from = w.index.rooms.findIndex((r) => r[0].toUpperCase() === save.slugcats[s].den.toUpperCase()); else if (keep) from = w.index.rooms.findIndex((r) => r[0] === keep); if (from < 0) from = null; showRoute(); search(); }
             drawItems(); showPoint();
-        } catch (e) { say('Не удалось загрузить данные для поиска и маршрутов'); console.error(e); }
+        } catch (e) { world = null; slug = null; from = to = null; for (const g of Object.values(groups)) g.clearLayers(); showRoute(); say('Не удалось загрузить данные для поиска и маршрутов'); console.error(e); }
     }
     fetch('./data/layers.json').then((r) => r.json()).then((l) => {
         layers = l; const on = store.get('layers', ['pearls', 'tokens', 'echoes', 'shelters', 'gates']);
         for (const [k, v] of Object.entries({ shelters: { label: 'Убежища' }, gates: { label: 'Ворота' }, ...l })) {
-            for (const o of v.objects || []) assistantObjects.add(o);
             if (k === 'technical') continue;
             groups[k] = L.layerGroup(); if (on.includes(k)) groups[k].addTo(map); overlays.addOverlay(groups[k], v.label);
         }

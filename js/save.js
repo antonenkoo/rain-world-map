@@ -2,12 +2,12 @@
 (function (root) {
     'use strict';
     const SLUGS = { White: 'white', Yellow: 'yellow', Red: 'red', Gourmand: 'gourmand', Artificer: 'artificer', Rivulet: 'rivulet', Spear: 'spear', Saint: 'saint', Inv: 'inv' };
-    const unescape = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&amp;/g, '&');
+    const unescape = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#x([0-9a-f]+);/gi, (m, h) => { const c = parseInt(h, 16); return c <= 0x10ffff ? String.fromCodePoint(c) : m; }).replace(/&amp;/g, '&');
     const list = (t, sep) => (t ? t.split(sep).filter(Boolean) : []);
 
     function parseSave(text) {
         // Two parallel lists: names and contents. A backup sits beside the real save, only "save" counts.
-        const part = (tag) => { const m = text.match(new RegExp('<' + tag + '\\b[^>]*>([^]*?)</' + tag + '>')); return m ? [...m[1].matchAll(/<anyType\b[^>]*>([^<]*)<\/anyType>/g)].map((x) => x[1]) : []; };
+        const part = (tag) => { const m = text.match(new RegExp('<' + tag + '\\b[^>]*>([^]*?)</' + tag + '>')); return m ? [...m[1].matchAll(/<anyType\b(?:[^>]*\/>|[^>]*>([^<]*)<\/anyType>)/g)].map((x) => x[1] || '') : []; };
         const entry = part('Values')[part('Keys').indexOf('save')];
         if (!entry) throw new Error('В файле нет сохранения Rain World');
         const body = unescape(entry);
@@ -20,8 +20,8 @@
             if (!slug || !den) continue;
             const deaths = field(t, 'DEATHPERSISTENTSAVEDATA', 'sv') || '';
             out.slugcats[slug] = {
-                den, cycle: Number(field(t, 'CYCLENUM', 'sv') || 0),
-                karma: Number(field(deaths, 'KARMA', 'dp') || 0) + 1, karmaCap: Number(field(deaths, 'KARMACAP', 'dp') || 0) + 1,
+                den, cycle: parseInt(field(t, 'CYCLENUM', 'sv'), 10) || 0,
+                karma: (parseInt(field(deaths, 'KARMA', 'dp'), 10) || 0) + 1, karmaCap: (parseInt(field(deaths, 'KARMACAP', 'dp'), 10) || 0) + 1,
                 gates: list(field(deaths, 'UNLOCKEDGATES', 'dp'), '<dpC>'),
                 echoes: list(field(deaths, 'GHOSTS', 'dp'), ',').filter((g) => g.endsWith(':2')).map((g) => g.split(':')[0]),
             };
