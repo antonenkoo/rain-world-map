@@ -252,5 +252,14 @@
     let timer; $('as-search').oninput = () => { clearTimeout(timer); timer = setTimeout(search, 120); };
     $('as-search').onkeydown = (e) => { if (e.key === 'Escape') $('as-results').hidden = true; };
     map.on('contextmenu', (e) => { if (!world) return; const { lat, lng } = e.latlng; const i = world.index.rooms.findIndex((r) => r[1] === loadedRegion && lng >= r[2] && lng <= r[4] && lat >= r[3] && lat <= r[5]); if (i >= 0) L.popup().setLatLng(e.latlng).setContent(el('div', { className: 'rw-text' }, el('b', { textContent: roomName(i) }), routeButtons(i))).openOn(map); });
-    window.Assistant = { findShot, find: (q) => find(q), route: () => route, applySave, state: () => ({ slug, from: from == null ? null : roomName(from), to: to == null ? null : roomName(to), mode, counts: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.getLayers().length])) }), go: (a, b) => { const id = (n) => world.index.rooms.findIndex((r) => r[0] === n); setEnds(id(a), id(b)); } };
+    // Called by js/live.js: where the player is right now. Returns the room on this map, or null if it is not known yet.
+    function here(s, name) {
+        if (s !== slug) { if (s !== difficulty && slugcats[s]) selectDifficulty(s); return null; }
+        const same = world.index.rooms.flatMap((r, i) => (r[0].toUpperCase() === name.toUpperCase() ? [i] : []));
+        if (!same.length) return null;
+        const i = same.find((x) => world.index.rooms[x][1] === region) ?? same[0];
+        if (from == null || roomName(from) !== roomName(i)) { setEnds(i, to); goRoom(i); }
+        return world.index.rooms[i];
+    }
+    window.Assistant = { here, say, findShot, find: (q) => find(q), route: () => route, applySave, state: () => ({ slug, from: from == null ? null : roomName(from), to: to == null ? null : roomName(to), mode, counts: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.getLayers().length])) }), go: (a, b) => { const id = (n) => world.index.rooms.findIndex((r) => r[0] === n); setEnds(id(a), id(b)); } };
 })();

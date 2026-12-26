@@ -34,3 +34,6 @@
 .far .room-labels:not(.hover-label) { display: none; }
 .far .hover-label { display: block !important; }
 .far .as-icon img { width: 18px; height: 18px; }
+
+.live-dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #ff5ea8; box-shadow: 0 0 10px #ff5ea8; box-sizing: border-box; }
+@media (max-width: 900px) { #as-live { display: none; } } /* the game does not run on a phone */
