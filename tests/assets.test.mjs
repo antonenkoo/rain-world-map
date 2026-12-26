@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { root, read, loadScripts, slugcats, maps } from './helpers.mjs';
+
+// GitHub Pages is case-sensitive, a Mac disk is not.
+const existsExact = (p) => p.split('/').every((part, i, all) => { const dir = path.join(root, ...all.slice(0, i)); return fs.existsSync(dir) && fs.readdirSync(dir).includes(part); });
 
 const icons = new Set(fs.readdirSync(path.join(root, 'resources/icons')));
 
@@ -26,6 +30,12 @@ test('local files referenced by the pages exist', () => {
   for (const page of ['map.html', 'index.html']) {
     const refs = [...read(page).matchAll(/(?:src|href)="\.?\/?((?!https?:|#|data:)[^"$?`]+)"/g)].map((m) => m[1]);
     assert.ok(refs.length > 3);
-    for (const r of refs) assert.ok(fs.existsSync(path.join(root, r)), `${page}: ${r}`);
+    for (const r of refs) assert.ok(existsExact(r), `${page}: ${r}`);
   }
+});
+
+test('map page scripts parse and load in the order they depend on each other', () => {
+  const order = [...read('map.html').matchAll(/<script src="\.\/([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(order, ['global.js', 'leaflet/leaflet.js', 'beziero.js', 'js/sources.js', 'js/regions.js', 'js/map.js']);
+  for (const f of order) new vm.Script(read(f), { filename: f });
 });

@@ -17,6 +17,7 @@ var region_fallbacks = {
 };
 
 function regionForSlugcat(slugcat, wanted) {
+    wanted = String(wanted || "").toUpperCase(); // links may be typed by hand
     if (wanted in slugcat.regions) return wanted;
     let found = (region_fallbacks[wanted] || []).find((r) => r in slugcat.regions);
     return found || slugcat.startingRegion;
