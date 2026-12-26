@@ -180,10 +180,11 @@
 
     // ---- start -----------------------------------------------------------------
     async function onRegion() {
+        const wanted = difficulty;
         try {
             if (slug !== difficulty) { const s = difficulty, w = await getWorld(s); if (s !== difficulty) return; const keep = world && from != null ? roomName(from) : null; world = w; slug = s; from = to = null; map.closePopup(); say(save ? summary() : ''); if (save && save.slugcats[s]) from = w.index.rooms.findIndex((r) => r[0].toUpperCase() === save.slugcats[s].den.toUpperCase()); else if (keep) from = w.index.rooms.findIndex((r) => r[0] === keep); if (from < 0) from = null; showRoute(); search(); }
             drawItems(); showPoint();
-        } catch (e) { world = null; slug = null; from = to = null; for (const g of Object.values(groups)) g.clearLayers(); showRoute(); say('Не удалось загрузить данные для поиска и маршрутов'); console.error(e); }
+        } catch (e) { if (wanted !== difficulty) return; map.closePopup(); $('as-results').hidden = true; world = null; slug = null; from = to = null; for (const g of Object.values(groups)) g.clearLayers(); showRoute(); say('Не удалось загрузить данные для поиска и маршрутов'); console.error(e); }
     }
     fetch('./data/layers.json').then((r) => r.json()).then((l) => {
         layers = l; const on = store.get('layers', ['pearls', 'tokens', 'echoes', 'shelters', 'gates']);
