@@ -1,7 +1,9 @@
 import test from 'node:test';
 import vm from 'node:vm';
 import assert from 'node:assert/strict';
-import { read, slugcats } from './helpers.mjs';
+import { read, slugcats, loadScripts } from './helpers.mjs';
+
+const { Lang } = loadScripts(['Lang'], 'js/i18n.js');
 
 test('every room with a camera has an origin for the live position', () => {
   const origins = JSON.parse(read('data/origins.json')), missing = new Set();
@@ -27,7 +29,7 @@ function page(answer) {
   const marker = { remove() { s.on = false; }, setLatLng(p) { s.at = p; return { addTo() { s.on = true; } }; } };
   const context = vm.createContext({
     document: { getElementById: () => button, hidden: false }, L: { marker: () => marker, divIcon() {} }, map: {}, loadedRegion: 'SU',
-    slugcats: { white: { regions: { SU: 'Outskirts', HI: 'Industrial' } } }, AbortController, clearTimeout() {},
+    slugcats: { white: { regions: { SU: 'Outskirts', HI: 'Industrial' } } }, AbortController, clearTimeout() {}, Lang,
     setTimeout: (f, ms) => { if (ms === 500) s.timers.push(f); }, console,
     fetch: async (url) => {
       if (url.includes('origins')) { if (s.originsReady) await s.originsReady; return { json: async () => ({ SU_C04: [10, 20], HI_A01: [0, 0] }) }; }

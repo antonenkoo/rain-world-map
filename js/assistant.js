@@ -1,7 +1,7 @@
 // Search, item cards, routes and save progress on top of the map from js/map.js.
 (function () {
     'use strict';
-    const $ = (id) => document.getElementById(id);
+    const $ = (id) => document.getElementById(id), { tr } = Lang;
     const tables = { icon_by_name, standard_placed_object_icons, token_icons, pearl_icons, mechanical_placed_object_icons, decorative_placed_object_icons };
     const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem('rwmap.' + k)) ?? d; } catch { return d; } }, set: (k, v) => { try { localStorage.setItem('rwmap.' + k, JSON.stringify(v)); } catch { /* private mode */ } } };
     const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -12,7 +12,7 @@
     const groups = {}, drawn = L.layerGroup().addTo(map), pins = L.layerGroup().addTo(map);
 
     const roomName = (i) => world.index.rooms[i][0];
-    const regionName = (r) => (slugcats[slug].regions[r] || r);
+    const regionName = (r) => Lang.region(slugcats[slug].regions[r] || r);
     const tiles = (d) => Math.round(d / 20);
     const say = (t) => { $('as-status').textContent = t || ''; };
     const itemKey = (it) => [roomName(it[1]), it[0], it[2], it[3]].join('|').toUpperCase();
@@ -50,10 +50,10 @@
         const done = el('input', { type: 'checkbox', checked: own || fromSave, disabled: fromSave });
         done.onchange = () => { const d = store.get('done.' + slug, {}); if (done.checked) d[itemKey(it)] = 1; else delete d[itemKey(it)]; store.set('done.' + slug, d); drawItems(); };
         return el('div', { className: 'rw-text' }, el('b', { textContent: Items.itemName(it) }), el('div', { className: 'as-dim', textContent: `${roomName(it[1])} · ${regionName(world.index.rooms[it[1]][1])}` }),
-            el('div', { className: 'as-dim', textContent: Items.note(it[0]) }), el('label', {}, done, fromSave ? ' Собрано (из сейва)' : ' Собрал'), routeButtons(it[1]));
+            el('div', { className: 'as-dim', textContent: Items.note(it[0]) }), el('label', {}, done, ' ' + (fromSave ? tr('Собрано (из сейва)', 'Collected (from the save)') : tr('Собрал', 'Collected'))), routeButtons(it[1]));
     }
     function routeButtons(i) {
-        const a = el('button', { className: 'as-btn', textContent: 'Я здесь' }), b = el('button', { className: 'as-btn', textContent: 'Хочу сюда' });
+        const a = el('button', { className: 'as-btn', textContent: tr('Я здесь', 'I am here') }), b = el('button', { className: 'as-btn', textContent: tr('Хочу сюда', 'Go here') });
         const pick = (x, y) => { map.closePopup(); setEnds(x, y); document.dispatchEvent(new Event('routepicked')); };
         a.onclick = () => pick(i, to); b.onclick = () => pick(from, i);
         return el('div', { className: 'as-row' }, a, b);
@@ -70,11 +70,11 @@
         }
         world.index.rooms.forEach((r, i) => {
             if (r[1] !== loadedRegion) return;
-            for (const [tag, k, img, label] of [['shelter', 'shelters', 'Shelter_icon', 'Убежище'], ['gate', 'gates', 'Gate_icon', 'Ворота']]) {
+            for (const [tag, k, img, label] of [['shelter', 'shelters', 'Shelter_icon', tr('Убежище', 'Shelter')], ['gate', 'gates', 'Gate_icon', tr('Ворота', 'Gate')]]) {
                 if (!r[6].includes(tag)) continue;
                 const seen = tag === 'shelter' && save && save.shelters.some((s) => s.toUpperCase() === r[0].toUpperCase());
                 const lock = tag === 'gate' ? RouteFinder.gateKarma(world.index, i) : null;
-                const title = `${label} ${r[0]}` + (lock === 'R' ? ', особое условие' : lock ? `, карма ${lock}` : '') + (seen ? ', посещено' : '');
+                const title = `${label} ${r[0]}` + (lock === 'R' ? tr(', особое условие', ', special condition') : lock ? tr(', карма ', ', karma ') + lock : '') + (seen ? tr(', посещено', ', visited') : '');
                 const m = L.marker([(r[3] + r[5]) / 2, (r[2] + r[4]) / 2], { icon: L.divIcon({ className: 'as-icon', iconSize: [26, 26], html: `<img alt="" src="${icon(img)}">` }), title });
                 m.bindPopup(() => el('div', { className: 'rw-text' }, el('b', { textContent: title }), routeButtons(i))); groups[k].addLayer(m);
             }
@@ -87,9 +87,9 @@
     function find(q) {
         const words = norm(q).split(' ').filter(Boolean), hit = (t) => { const n = norm(t); return words.every((w) => n.includes(w)); };
         const out = [], ix = world.index;
-        ix.rooms.forEach((r, i) => { if (hit(r[0] + ' ' + (r[6].includes('shelter') ? 'убежище shelter ' : '') + (r[6].includes('gate') ? 'ворота gate ' : '') + regionName(r[1]))) out.push({ i, img: r[6].includes('shelter') ? 'Shelter_icon' : r[6].includes('gate') ? 'Gate_icon' : null, name: r[0], sub: regionName(r[1]) }); });
-        for (const it of ix.items) if (hit([Items.itemName(it), it[0].replace(/([a-z])([A-Z])/g, '$1 $2'), it[0], it[4]].join(' '))) out.push({ i: it[1], it, img: Items.iconFor(it[0], it[4], tables), name: Items.itemName(it), sub: `${roomName(it[1])} · ${regionName(ix.rooms[it[1]][1])}`, point: [it[2], it[3]] });
-        for (const c of ix.creatures) for (const k of c[3]) if (hit(k + ' ' + Items.creatureName(k))) out.push({ i: c[0], img: icon_by_name[k] || '72_unknown', name: Items.creatureName(k), sub: `${roomName(c[0])} · ${regionName(ix.rooms[c[0]][1])}`, point: [c[1], c[2]] });
+        ix.rooms.forEach((r, i) => { if (hit(r[0] + ' ' + (r[6].includes('shelter') ? 'убежище shelter ' : '') + (r[6].includes('gate') ? 'ворота gate ' : '') + Lang.bothRegion(slugcats[slug].regions[r[1]] || r[1]))) out.push({ i, img: r[6].includes('shelter') ? 'Shelter_icon' : r[6].includes('gate') ? 'Gate_icon' : null, name: r[0], sub: regionName(r[1]) }); });
+        for (const it of ix.items) if (hit([...Items.itemNames(it), it[0].replace(/([a-z])([A-Z])/g, '$1 $2'), it[0], it[4]].join(' '))) out.push({ i: it[1], it, img: Items.iconFor(it[0], it[4], tables), name: Items.itemName(it), sub: `${roomName(it[1])} · ${regionName(ix.rooms[it[1]][1])}`, point: [it[2], it[3]] });
+        for (const c of ix.creatures) for (const k of c[3]) if (hit([k, ...Items.creatureNames(k)].join(' '))) out.push({ i: c[0], img: icon_by_name[k] || '72_unknown', name: Items.creatureName(k), sub: `${roomName(c[0])} · ${regionName(ix.rooms[c[0]][1])}`, point: [c[1], c[2]] });
         const here = (h) => (ix.rooms[h.i][1] === loadedRegion ? 0 : 1);
         return out.sort((a, b) => (norm(b.name) === norm(q)) - (norm(a.name) === norm(q)) || here(a) - here(b));
     }
@@ -99,7 +99,7 @@
         if (box.hidden) return;
         const hits = find(q);
         delete box.dataset.shot;
-        box.replaceChildren(el('div', { className: 'as-dim', textContent: hits.length ? `Найдено: ${hits.length}` + (hits.length > 80 ? ', показаны первые 80' : '') : 'Ничего не нашлось' }), ...hits.slice(0, 80).map((h) => {
+        box.replaceChildren(el('div', { className: 'as-dim', textContent: hits.length ? tr('Найдено: ', 'Found: ') + hits.length + (hits.length > 80 ? tr(', показаны первые 80', ', the first 80 are shown') : '') : tr('Ничего не нашлось', 'Nothing found') }), ...hits.slice(0, 80).map((h) => {
             const b = el('button', { className: 'as-hit' }, el('span', {}, h.name, el('br'), el('small', { textContent: h.sub })));
             if (h.img) b.prepend(el('img', { src: icon(h.img), alt: '' }));
             b.onclick = () => { box.hidden = true; const r = world.index.rooms[h.i], p = h.point || [(r[2] + r[4]) / 2, (r[3] + r[5]) / 2]; goRoom(h.i, [...p, h.it ? card(h.it) : el('div', { className: 'rw-text' }, el('b', { textContent: h.name }), el('div', { className: 'as-dim', textContent: h.sub }), routeButtons(h.i))]); };
@@ -115,46 +115,47 @@
         const box = $('as-route'); route = null; box.hidden = from == null && to == null;
         document.dispatchEvent(new Event('routechange'));
         if (box.hidden) return drawRoute();
-        const label = (i, t) => el('div', {}, el('span', { className: 'as-dim', textContent: t }), i == null ? 'выбери комнату' : `${roomName(i)} · ${regionName(world.index.rooms[i][1])}`);
-        const clear = el('button', { className: 'as-btn', textContent: 'Убрать', onclick: () => setEnds(null, null) });
-        const swap = el('button', { className: 'as-btn', textContent: 'Обратно', onclick: () => setEnds(to, from) });
-        const parts = [label(from, 'Отсюда: '), label(to, 'Сюда: '), el('div', { className: 'as-row' }, ...[['short', 'Короче'], ['safe', 'Безопаснее'], ['shelters', 'Через убежища']].map(([m, t]) => el('button', { className: 'as-btn' + (mode === m ? ' on' : ''), textContent: t, onclick: () => { mode = m; store.set('mode', m); showRoute(); } })), swap, clear)];
+        const label = (i, t) => el('div', {}, el('span', { className: 'as-dim', textContent: t }), i == null ? tr('выбери комнату', 'choose a room') : `${roomName(i)} · ${regionName(world.index.rooms[i][1])}`);
+        const clear = el('button', { className: 'as-btn', textContent: tr('Убрать', 'Clear'), onclick: () => setEnds(null, null) });
+        const swap = el('button', { className: 'as-btn', textContent: tr('Обратно', 'Reverse'), onclick: () => setEnds(to, from) });
+        const parts = [label(from, tr('Отсюда: ', 'From: ')), label(to, tr('Сюда: ', 'To: ')), el('div', { className: 'as-row' }, ...[['short', tr('Короче', 'Shorter')], ['safe', tr('Безопаснее', 'Safer')], ['shelters', tr('Через убежища', 'Via shelters')]].map(([m, t]) => el('button', { className: 'as-btn' + (mode === m ? ' on' : ''), textContent: t, onclick: () => { mode = m; store.set('mode', m); showRoute(); } })), swap, clear)];
         const ix = world.index, g = world.graph, bl = blocked();
         if (from != null) {
             const pick = (test) => ix.rooms.map((r, i) => (test(r, i) ? i : -1)).filter((i) => i >= 0);
             const food = new Set(ix.items.filter((it) => layers.food.objects.includes(it[0])).map((it) => it[1]));
-            const near = [['Убежище', () => pick((r) => r[6].includes('shelter'))], ['Ворота', () => pick((r) => r[6].includes('gate'))], ['Еда', () => [...food]]];
-            parts.push(el('div', { className: 'as-row' }, el('span', { className: 'as-dim', textContent: 'Ближайшее:' }), ...near.map(([t, f]) => el('button', { className: 'as-btn', textContent: t, onclick: () => { const n = RouteFinder.nearest(g, from, f(), mode, bl); if (n < 0) say('Отсюда не добраться'); else setEnds(from, n); } }))));
+            const near = [[tr('Убежище', 'Shelter'), () => pick((r) => r[6].includes('shelter'))], [tr('Ворота', 'Gate'), () => pick((r) => r[6].includes('gate'))], [tr('Еда', 'Food'), () => [...food]]];
+            parts.push(el('div', { className: 'as-row' }, el('span', { className: 'as-dim', textContent: tr('Ближайшее:', 'Nearest:') }), ...near.map(([t, f]) => el('button', { className: 'as-btn', textContent: t, onclick: () => { const n = RouteFinder.nearest(g, from, f(), mode, bl); if (n < 0) say(tr('Отсюда не добраться', 'No way there from here')); else setEnds(from, n); } }))));
         }
         if (from != null && to != null) {
             route = RouteFinder.findRoute(g, from, to, mode, bl);
-            if (!route) parts.push(el('div', { textContent: 'Пути не нашлось. Возможно, туда ведёт только сюжет или ты закрыл нужный переход.' }));
+            if (!route) parts.push(el('div', { textContent: tr('Пути не нашлось. Возможно, туда ведёт только сюжет или ты закрыл нужный переход.', 'No route found. Perhaps only the story leads there, or you closed a passage it needs.') }));
             else {
                 const list = el('ol');
                 route.rooms.forEach((i, n) => {
                     const r = ix.rooms[i], notes = [], next = route.rooms[n + 1];
-                    if (r[6].includes('shelter')) notes.push('убежище');
-                    if (r[6].includes('gate') && next != null && roomName(next).toUpperCase() === r[0].toUpperCase()) { const k = RouteFinder.gateKarma(ix, i); notes.push(k === 'R' ? 'ворота с особым условием' : k ? `ворота, нужна карма ${k}` : 'ворота, карма неизвестна'); }
-                    if (r[6].includes('toll')) notes.push('застава сборщиков');
-                    if (r[6].includes('trader')) notes.push('торговец');
+                    if (r[6].includes('shelter')) notes.push(tr('убежище', 'shelter'));
+                    if (r[6].includes('gate') && next != null && roomName(next).toUpperCase() === r[0].toUpperCase()) { const k = RouteFinder.gateKarma(ix, i); notes.push(k === 'R' ? tr('ворота с особым условием', 'gate with a special condition') : k ? tr('ворота, нужна карма ', 'gate, needs karma ') + k : tr('ворота, карма неизвестна', 'gate, karma unknown')); }
+                    if (r[6].includes('toll')) notes.push(tr('застава мусорщиков', 'scavenger toll'));
+                    if (r[6].includes('trader')) notes.push(tr('торговец', 'merchant'));
                     const who = [...new Set(ix.creatures.filter((c) => c[0] === i).flatMap((c) => c[3]).filter((k) => RouteFinder.dangerOf(k) >= 4).map(Items.creatureName))];
-                    if (who.length) notes.push('осторожно: ' + who.join(', '));
+                    if (who.length) notes.push(tr('осторожно: ', 'beware: ') + who.join(', '));
                     const li = el('li', {}, el('button', { className: 'room', textContent: r[0], onclick: () => goRoom(i) }), notes.length ? el('span', { className: 'as-dim', textContent: ' ' + notes.join('; ') }) : '');
-                    if (next != null && roomName(next).toUpperCase() !== r[0].toUpperCase()) li.append(el('button', { className: 'block', title: 'Отсюда в следующую комнату не пройти', textContent: 'не пройти', onclick: () => { store.set('blocked', [...new Set([...store.get('blocked', []), `${r[0]}>${roomName(next)}`])]); showRoute(); say('Запомнил: этот переход закрыт'); } }));
+                    if (next != null && roomName(next).toUpperCase() !== r[0].toUpperCase()) li.append(el('button', { className: 'block', title: tr('Отсюда в следующую комнату не пройти', 'There is no way from here to the next room'), textContent: tr('не пройти', 'no way'), onclick: () => { store.set('blocked', [...new Set([...store.get('blocked', []), `${r[0]}>${roomName(next)}`])]); showRoute(); say(tr('Запомнил: этот переход закрыт', 'Noted: this passage is closed')); } }));
                     list.append(li);
                 });
-                parts.push(el('div', { textContent: `${new Set(route.rooms.map((i) => roomName(i).toUpperCase())).size} комнат, примерно ${tiles(route.length)} клеток` }), el('details', { open: store.get('list', false), ontoggle: (e) => store.set('list', e.target.open) }, el('summary', { textContent: 'Список комнат и советы' }), list));
+                parts.push(el('div', { textContent: routeSize(new Set(route.rooms.map((i) => roomName(i).toUpperCase())).size, tiles(route.length)) }), el('details', { open: store.get('list', false), ontoggle: (e) => store.set('list', e.target.open) }, el('summary', { textContent: tr('Список комнат и советы', 'List of rooms and tips') }), list));
             }
             const n = store.get('blocked', []).length;
-            if (n) parts.push(el('button', { className: 'as-btn', textContent: `Забыть закрытые переходы (${n})`, onclick: () => { store.set('blocked', []); showRoute(); } }));
+            if (n) parts.push(el('button', { className: 'as-btn', textContent: tr('Забыть закрытые переходы', 'Forget closed passages') + ` (${n})`, onclick: () => { store.set('blocked', []); showRoute(); } }));
         }
         box.replaceChildren(...parts); drawRoute();
     }
+    const routeSize = (rooms, t) => tr(`${rooms} ${Lang.plural(rooms, 'комната', 'комнаты', 'комнат')}, примерно ${t} ${Lang.plural(t, 'клетка', 'клетки', 'клеток')}`, `${rooms} ${rooms === 1 ? 'room' : 'rooms'}, about ${t} ${t === 1 ? 'tile' : 'tiles'}`);
     function drawRoute() {
         drawn.clearLayers(); pins.clearLayers();
         if (!world) return;
         const pin = (i, text, color) => { if (i == null || world.index.rooms[i][1] !== loadedRegion) return; const r = world.index.rooms[i]; L.marker([(r[3] + r[5]) / 2, (r[2] + r[4]) / 2], { interactive: false, icon: L.divIcon({ className: 'as-pin', html: text, iconSize: null }) }).addTo(pins).getElement().style.background = color; };
-        pin(from, 'Я здесь', '#8ef08e'); pin(to, 'Сюда', '#ffd75e');
+        pin(from, tr('Я здесь', 'I am here'), '#8ef08e'); pin(to, tr('Сюда', 'Here'), '#ffd75e');
         if (!route || !route.points) return;
         let line = [];
         const flush = () => { if (line.length > 1) { L.polyline(line, { color: '#000', weight: 8, opacity: .6, interactive: false }).addTo(drawn); L.polyline(line, { color: '#ffd75e', weight: 4, interactive: false }).addTo(drawn); } line = []; };
@@ -165,21 +166,23 @@
     // ---- save file -----------------------------------------------------------
     function summary() {
         const s = save.slugcats[slug];
-        return s ? `Цикл ${s.cycle}, карма ${Math.max(1, s.karma)} из ${s.karmaCap}, эхо: ${s.echoes.length}, открыто ворот: ${s.gates.length}` : 'Сейв прочитан, но кампании этого слизнекота в нём нет';
+        if (!s) return tr('Сейв прочитан, но кампании этого слизнекота в нём нет', 'The save is read, but it has no campaign of this slugcat');
+        const karma = Math.max(1, s.karma);
+        return tr(`Цикл ${s.cycle}, карма ${karma} из ${s.karmaCap}, отголосков: ${s.echoes.length}, открыто ворот: ${s.gates.length}`, `Cycle ${s.cycle}, karma ${karma} of ${s.karmaCap}, echoes: ${s.echoes.length}, open gates: ${s.gates.length}`);
     }
     function applySave(text) {
         save = SaveFile.parseSave(text);
-        if (!world) return say('Сейв прочитан, жду данные карты');
+        if (!world) return say(tr('Сейв прочитан, жду данные карты', 'The save is read, waiting for the map data'));
         const s = save.slugcats[slug];
         drawItems();
         if (!s) return say(summary());
         const i = world.index.rooms.findIndex((r) => r[0].toUpperCase() === s.den.toUpperCase());
-        if (i < 0) return say(`Последнее место из сейва (${s.den}) на карте не нашлось`);
+        if (i < 0) return say(tr(`Последнее место из сейва (${s.den}) на карте не нашлось`, `The last place in the save (${s.den}) is not on the map`));
         setEnds(i, to);
         say(summary());
         goRoom(i);
     }
-    $('as-save').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { applySave(await f.text()); } catch (err) { say(err.message); } e.target.value = ''; };
+    $('as-save').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { applySave(await f.text()); } catch (err) { console.error(err); say(tr('В файле нет сохранения Rain World', 'This file has no Rain World save in it')); } e.target.value = ''; };
 
     // ---- find the place by a screenshot -----------------------------------------
     let worker = null, shotId = 0, matchId = 0;
@@ -194,29 +197,29 @@
     }
     async function findShot(file) {
         const box = $('as-results'), mine = ++shotId, old = () => mine !== shotId; // old: a newer picture is being looked up
-        if (!world) return say(failedAt ? 'Данные карты не загрузились, обнови страницу' : 'Подожди, данные карты ещё загружаются');
+        if (!world) return say(failedAt ? tr('Данные карты не загрузились, обнови страницу', 'The map data did not load, refresh the page') : tr('Подожди, данные карты ещё загружаются', 'Wait, the map data is still loading'));
         const typed = $('as-search').value;
-        say('Ищу похожее место…');
-        let pic; try { pic = await createImageBitmap(file); } catch { return old() || say('Не получилось открыть эту картинку'); }
+        say(tr('Ищу похожее место…', 'Looking for a similar place…'));
+        let pic; try { pic = await createImageBitmap(file); } catch { return old() || say(tr('Не получилось открыть эту картинку', 'Could not open this picture')); }
         if (old()) return pic.close();
         const k = Math.min(1, 683 / Math.max(pic.width, pic.height)), w = Math.max(1, Math.round(pic.width * k)), h = Math.max(1, Math.round(pic.height * k));
         const ctx = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
         ctx.imageSmoothingQuality = 'high'; ctx.drawImage(pic, 0, 0, w, h); pic.close();
         const px = ctx.getImageData(0, 0, w, h).data, gray = new Uint8Array(w * h);
         for (let i = 0; i < gray.length; i++) gray[i] = (px[i * 4] * 299 + px[i * 4 + 1] * 587 + px[i * 4 + 2] * 114) / 1000;
-        let hits; try { hits = await matchShot(gray, w, h); } catch (e) { console.error(e); return old() || say('Поиск по картинке не сработал, попробуй ещё раз'); }
+        let hits; try { hits = await matchShot(gray, w, h); } catch (e) { console.error(e); return old() || say(tr('Поиск по картинке не сработал, попробуй ещё раз', 'The picture search failed, try again')); }
         if (old()) return;
-        if (!hits.length) { box.hidden = true; return say('Похожих мест не нашлось. Попробуй кадр пошире, без сильной обрезки'); }
+        if (!hits.length) { box.hidden = true; return say(tr('Похожих мест не нашлось. Попробуй кадр пошире, без сильной обрезки', 'No similar places found. Try a wider shot, not cropped too much')); }
         let rows; try { rows = await Promise.all(hits.map(async (hit) => {
             const where = await placeOf(hit.room);
             if (!where) return null;
-            const b = el('button', { className: 'as-hit' }, el('span', {}, hit.room, el('br'), el('small', { textContent: `${slugcats[where.slug].regions[where.region]}${where.slug === slug ? '' : ', у другого слизнекота'} · сходство ${Math.max(0, Math.round(hit.score * 100))}%` })));
-            b.onclick = () => { if (smallScreen.matches) { box.hidden = true; say('Не то место? Нажми на поиск, и список вернётся'); } openRoom(where.slug, hit.room, hit.at); };
+            const b = el('button', { className: 'as-hit' }, el('span', {}, hit.room, el('br'), el('small', { textContent: `${Lang.region(slugcats[where.slug].regions[where.region])}${where.slug === slug ? '' : tr(', у другого слизнекота', ', for another slugcat')} · ${tr('сходство', 'match')} ${Math.max(0, Math.round(hit.score * 100))}%` })));
+            b.onclick = () => { if (smallScreen.matches) { box.hidden = true; say(tr('Не то место? Нажми на поиск, и список вернётся', 'Not the place? Tap the search field to get the list back')); } openRoom(where.slug, hit.room, hit.at); };
             return b;
-        })); } catch (e) { console.error(e); return old() || say('Не удалось загрузить данные комнат, попробуй ещё раз'); }
+        })); } catch (e) { console.error(e); return old() || say(tr('Не удалось загрузить данные комнат, попробуй ещё раз', 'Could not load the room data, try again')); }
         if (old()) return;
         say(''); box.hidden = false; box.dataset.shot = 1; if ($('as-search').value === typed) $('as-search').value = '';
-        box.replaceChildren(el('div', { className: 'as-dim', textContent: hits[0].score < 0.5 ? 'Уверенного совпадения нет, вот самые похожие места.' : 'Похожие места, лучшее сверху. Если первое не то, проверь следующие.' }), ...rows.filter(Boolean));
+        box.replaceChildren(el('div', { className: 'as-dim', textContent: hits[0].score < 0.5 ? tr('Уверенного совпадения нет, вот самые похожие места.', 'No sure match, here are the most similar places.') : tr('Похожие места, лучшее сверху. Если первое не то, проверь следующие.', 'Similar places, the best one on top. If the first is wrong, check the next ones.') }), ...rows.filter(Boolean));
     }
     async function placeOf(name) {
         for (const s of [slug, ...Object.keys(slugcats).filter((x) => x !== slug)]) {
@@ -235,7 +238,7 @@
     document.addEventListener('paste', (e) => { const f = isPicture(e.clipboardData?.files); if (f && !(e.target.id === 'as-search' && e.clipboardData.types.includes('text/plain'))) { e.preventDefault(); findShot(f); } });
     const hasFiles = (e) => e.dataTransfer?.types.includes('Files');
     document.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
-    document.addEventListener('drop', (e) => { if (!hasFiles(e)) return; e.preventDefault(); const f = isPicture(e.dataTransfer?.files); if (f) findShot(f); else if (e.dataTransfer?.files.length) say('Это не картинка'); });
+    document.addEventListener('drop', (e) => { if (!hasFiles(e)) return; e.preventDefault(); const f = isPicture(e.dataTransfer?.files); if (f) findShot(f); else if (e.dataTransfer?.files.length) say(tr('Это не картинка', 'This is not a picture')); });
 
     // ---- start -----------------------------------------------------------------
     let failedAt = 0;
@@ -243,19 +246,25 @@
         const wanted = difficulty; failedAt = 0;
         try {
             if (slug !== difficulty) { const s = difficulty, w = await getWorld(s); if (s !== difficulty) return; const keep = world && from != null ? roomName(from) : null; world = w; slug = s; from = to = null; map.closePopup(); say(save ? summary() : ''); if (save && save.slugcats[s]) from = w.index.rooms.findIndex((r) => r[0].toUpperCase() === save.slugcats[s].den.toUpperCase()); else if (keep) from = w.index.rooms.findIndex((r) => r[0] === keep); if (from < 0) from = null; showRoute(); if ($('as-search').value) search(); }
-            drawItems(); showPoint();
+            drawItems(); showPoint(); restoreEnds();
             if (openNext) { const next = openNext; openNext = null; if (next.slug === slug) next.show(); }
-        } catch (e) { if (wanted !== difficulty) return; failedAt = Date.now(); openNext = null; map.closePopup(); $('as-results').hidden = true; world = null; slug = null; from = to = null; for (const g of Object.values(groups)) g.clearLayers(); showRoute(); say('Не удалось загрузить данные для поиска и маршрутов'); console.error(e); }
+        } catch (e) { if (wanted !== difficulty) return; failedAt = Date.now(); openNext = null; map.closePopup(); $('as-results').hidden = true; world = null; slug = null; from = to = null; for (const g of Object.values(groups)) g.clearLayers(); showRoute(); say(tr('Не удалось загрузить данные для поиска и маршрутов', 'Could not load the data for search and routes')); console.error(e); }
+    }
+    // The page reloads to change the language: keep the chosen route.
+    document.addEventListener('languagechange', () => { try { if (from != null || to != null) sessionStorage.setItem('rwmap.ends', JSON.stringify([slug, from, to])); } catch { /* private mode */ } });
+    function restoreEnds() {
+        let ends; try { ends = JSON.parse(sessionStorage.getItem('rwmap.ends')); sessionStorage.removeItem('rwmap.ends'); } catch { /* private mode */ }
+        if (ends && ends[0] === slug) setEnds(ends[1], ends[2]);
     }
     fetch('./data/layers.json').then((r) => r.json()).then((l) => {
         layers = l; const on = store.get('layers', ['pearls', 'tokens', 'echoes', 'shelters', 'gates']);
-        for (const [k, v] of Object.entries({ shelters: { label: 'Убежища' }, gates: { label: 'Ворота' }, ...l })) {
+        for (const [k, v] of Object.entries({ shelters: { label: 'Убежища', en: 'Shelters' }, gates: { label: 'Ворота', en: 'Gates' }, ...l })) {
             if (k === 'technical') continue;
-            groups[k] = L.layerGroup(); if (on.includes(k)) groups[k].addTo(map); overlays.addOverlay(groups[k], v.label);
+            groups[k] = L.layerGroup(); if (on.includes(k)) groups[k].addTo(map); overlays.addOverlay(groups[k], tr(v.label, v.en));
         }
         map.on('overlayadd overlayremove', () => store.set('layers', Object.keys(groups).filter((k) => map.hasLayer(groups[k]))));
         document.addEventListener('regionloaded', onRegion); if (loadedRegion) onRegion();
-    }).catch((e) => { say('Не удалось загрузить слои'); console.error(e); });
+    }).catch((e) => { say(tr('Не удалось загрузить слои', 'Could not load the layers')); console.error(e); });
     const zoomClass = () => map.getContainer().classList.toggle('far', map.getZoom() < -4);
     map.on('zoomend', zoomClass); zoomClass();
     let timer; $('as-search').oninput = () => { clearTimeout(timer); timer = setTimeout(search, 120); };

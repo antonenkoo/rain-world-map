@@ -23,7 +23,7 @@ test('reads the live save and not the backup next to it', () => {
 
 test('unknown slugcats are skipped and a wrong file is refused', () => {
   assert.equal(Object.keys(SaveFile.parseSave(file(['save'], [state('Watcher', 'WORA_S03', 5)])).slugcats).length, 0);
-  assert.throws(() => SaveFile.parseSave('hello'), /нет сохранения/);
+  assert.throws(() => SaveFile.parseSave('hello'), /no Rain World save/);
 });
 
 test('an empty value before the save does not shift the list', () => {

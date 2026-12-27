@@ -533,11 +533,12 @@
 
     <div id="assistant" class="rw-text">
         <div class="as-bar">
-            <a class="as-btn" href="index.html" title="Справка">?</a>
-            <input id="as-search" type="search" placeholder="Комната, предмет или существо" autocomplete="off" aria-label="Поиск">
-            <label class="as-btn" title="Найти место по картинке из игры. Можно вставить или перетащить на карту">Скрин<input id="as-shot" type="file" accept="image/*" hidden></label>
-            <button class="as-btn" id="as-live" type="button" title="Показывать, где ты сейчас в игре. Нужен мод из папки mod">Игра</button>
-            <label class="as-btn" title="Файл sav, читается только в браузере">Сейв<input id="as-save" type="file" hidden></label>
+            <a class="as-btn" href="index.html" title="Справка" data-en-title="Help">?</a>
+            <input id="as-search" type="search" placeholder="Комната, предмет или существо" autocomplete="off" aria-label="Поиск" data-en-placeholder="Room, item or creature" data-en-aria-label="Search">
+            <label class="as-btn" title="Найти место по картинке из игры. Можно вставить или перетащить на карту" data-en-title="Find a place by a picture from the game. You can paste it or drop it on the map" data-en="Shot">Скрин<input id="as-shot" type="file" accept="image/*" hidden></label>
+            <button class="as-btn" id="as-live" type="button" title="Показывать, где ты сейчас в игре. Нужен мод из папки mod" data-en-title="Show where you are in the game. Needs the mod from the mod folder" data-en="Game">Игра</button>
+            <label class="as-btn" title="Файл sav, читается только в браузере" data-en-title="The sav file, it is read only in the browser" data-en="Save">Сейв<input id="as-save" type="file" hidden></label>
+            <button class="as-btn lang-switch" type="button">EN</button>
         </div>
         <div id="as-results" hidden></div>
         <div id="as-route" hidden></div>
@@ -546,7 +547,7 @@
 
     <div class="side-panel left-panel rw-text">
         <div style="padding-left: 8px; padding-bottom: 8px;">
-            <span>Регионы</span>
+            <span data-en="Regions">Регионы</span>
         </div>
 
         <form name="regionselect" id="region-select" class="scroll-ish"></form>
@@ -554,12 +555,12 @@
 
     <div class="side-panel right-panel rw-text">
         <section id="scug-panel">
-            <div>Слизнекот</div>
+            <div data-en="Slugcat">Слизнекот</div>
             <form name="difficulty" class="difficulty-select" id="scug-selector">
             </form>
         </section>
         <section id="layer-panel">
-            <div>Слои</div>
+            <div class="layer-title"><span data-en="Layers">Слои</span><button class="as-btn lang-switch" type="button">EN</button></div>
             <div id="layer-content" class="scroll-ish"></div>
         </section>
     </div>
@@ -567,13 +568,15 @@
     <div id="room-card"></div>
 
     <!-- Small screens only: each button opens one panel from the bottom, see js/mobile.js -->
-    <nav id="tabs" class="rw-text" aria-label="Панели карты">
-        <button type="button" data-sheet="regions" aria-expanded="false"><small>Регион</small><span id="tab-region">…</span></button>
-        <button type="button" data-sheet="scugs" aria-expanded="false"><small>Слизнекот</small><img id="tab-scug" alt=""></button>
-        <button type="button" data-sheet="layers" aria-expanded="false"><small>Карта</small><span>Слои</span></button>
-        <button type="button" data-sheet="route" aria-expanded="false"><small>Путь</small><span>Маршрут</span></button>
+    <nav id="tabs" class="rw-text" aria-label="Панели карты" data-en-aria-label="Map panels">
+        <button type="button" data-sheet="regions" aria-expanded="false"><small data-en="Region">Регион</small><span id="tab-region">…</span></button>
+        <button type="button" data-sheet="scugs" aria-expanded="false"><small data-en="Slugcat">Слизнекот</small><img id="tab-scug" alt=""></button>
+        <button type="button" data-sheet="layers" aria-expanded="false"><small data-en="Map">Карта</small><span data-en="Layers">Слои</span></button>
+        <button type="button" data-sheet="route" aria-expanded="false"><small data-en="Path">Путь</small><span data-en="Route">Маршрут</span></button>
     </nav>
 
+    <script src="./js/i18n.js"></script>
+    <script>Lang.apply();</script>
     <script src="./js/sources.js"></script>
     <script src="./js/regions.js"></script>
     <script src="./js/items.js"></script>

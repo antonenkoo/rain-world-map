@@ -20,7 +20,7 @@ for (const slugcatName in slugcats) {
     }
     html += `
 <label class="difficulty-btn">
-    <input type="radio" class="rw-ui" name="difficulties" aria-label="${slugcatName}" onclick="selectDifficulty('${slugcatName}','${tospawn}');" value="${slugcatName}" autocomplete="off">
+    <input type="radio" class="rw-ui" name="difficulties" aria-label="${Lang.slugcat(slugcatName)}" title="${Lang.slugcat(slugcatName)}" onclick="selectDifficulty('${slugcatName}','${tospawn}');" value="${slugcatName}" autocomplete="off">
     <img src="./resources/icons/${icon}.png">
 </label>`;
     document.getElementById('scug-selector').innerHTML = html;
@@ -38,7 +38,7 @@ function updateRegionList(difficulty, modded) {
         html += `
 <label class="region-label">
     <input type="radio" class="region-radio" name="regions" onclick="selectRegion(this.value);" value="${r}"${r == region ? ' checked="checked"' : ''} autocomplete = "off">
-    <span class="region-span">${regions[r].toUpperCase()} (${r})</span>
+    <span class="region-span">${Lang.region(regions[r]).toUpperCase()} (${r})</span>
 </label>`;
     }
     document.getElementById('region-select').innerHTML = html;
@@ -317,12 +317,12 @@ L.Tooltip.include({
 });
 // on Room Names view, prevent hover popups from displaying
 map.on('overlayadd', function (e) {
-    if (e.name == "Названия") {
+    if (e.layer == roomNames) {
         document.getElementById('hoverlabels').sheet.cssRules[0].style.display = 'none';
     }
 });
 map.on('overlayremove', function (e) {
-    if (e.name == "Названия") {
+    if (e.layer == roomNames) {
         document.getElementById('hoverlabels').sheet.cssRules[0].style.removeProperty("display");
     }
 });
@@ -443,9 +443,9 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             }
         });
         if (hadRooms) roomsLayer.addTo(map);
-        overlays.addOverlay(roomsLayer, "Комнаты");
+        overlays.addOverlay(roomsLayer, Lang.tr('Комнаты', 'Rooms'));
         if (hadNames) roomNames.addTo(map);
-        overlays.addOverlay(roomNames, "Названия");;
+        overlays.addOverlay(roomNames, Lang.tr('Названия', 'Names'));;
 
         // Connections
         let hadConnections = map.hasLayer(connectionsLayer) || loadedRegion == null;
@@ -461,7 +461,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             interactive: false,
         });
         if (hadConnections) connectionsLayer.addTo(map);
-        overlays.addOverlay(connectionsLayer, "Переходы");
+        overlays.addOverlay(connectionsLayer, Lang.tr('Переходы', 'Passages'));
 
         // Geometry
         let hadGeometry = map.hasLayer(geometryLayer) || loadedRegion == null;
@@ -477,7 +477,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             lineJoin: "miter",
         });
         if (hadGeometry) geometryLayer.addTo(map);
-        overlays.addOverlay(geometryLayer, "Контуры");
+        overlays.addOverlay(geometryLayer, Lang.tr('Контуры', 'Outlines'));
 
         // Creatures
         let hadCreatures = map.hasLayer(densLayer) || loadedRegion == null;
@@ -645,7 +645,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             },
         });
         if (hadCreatures) densLayer.addTo(map);
-        overlays.addOverlay(densLayer, "Существа");
+        overlays.addOverlay(densLayer, Lang.tr('Существа', 'Creatures'));
 
         // Placed Objects
         let hadPlacedObjects = map.hasLayer(placedObjectsLayer) || loadedRegion == null;
@@ -821,7 +821,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             },
         });
         if (hadPlacedObjects) placedObjectsLayer.addTo(map);
-        overlays.addOverlay(placedObjectsLayer, "Декор и техническое");
+        overlays.addOverlay(placedObjectsLayer, Lang.tr('Декор и техническое', 'Decor and technical'));
 
         // Tile Nodes
         let hadTileNodes = map.hasLayer(tileNodesLayer) || loadedRegion == null;
@@ -879,7 +879,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             },
         });
         if (hadTileNodes) tileNodesLayer.addTo(map);
-        overlays.addOverlay(tileNodesLayer, "Проходы и норы");
+        overlays.addOverlay(tileNodesLayer, Lang.tr('Проходы и норы', 'Pipes and dens'));
 
         // Room Tags
         let hadRoomTags = map.hasLayer(roomTagsLayer) || loadedRegion == null;
@@ -950,7 +950,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             },
         });
         if (hadRoomTags) roomTagsLayer.addTo(map);
-        overlays.addOverlay(roomTagsLayer, "Метки комнат");
+        overlays.addOverlay(roomTagsLayer, Lang.tr('Метки комнат', 'Room tags'));
 
         // Bat Migration Blockages
         let hadBatMigration = map.hasLayer(batMigrationBlockagesLayer) || loadedRegion == null;
@@ -979,7 +979,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             },
         });
         if (hadBatMigration) batMigrationBlockagesLayer.addTo(map);
-        overlays.addOverlay(batMigrationBlockagesLayer, "Границы летучих мышей");
+        overlays.addOverlay(batMigrationBlockagesLayer, Lang.tr('Границы летучих мышей', 'Batfly borders'));
 
         // Zoom to room on rooms loaded
         let foundRoom = false;

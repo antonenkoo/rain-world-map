@@ -1,11 +1,11 @@
 {
-  "pearls": {"label": "Жемчужины", "objects": ["DataPearl", "UniqueDataPearl", "HangingPearls"]},
-  "tokens": {"label": "Токены", "objects": ["BlueToken", "GoldToken", "RedToken", "GreenToken", "WhiteToken", "DevToken"]},
-  "echoes": {"label": "Эхо", "objects": ["GhostSpot"]},
-  "karma": {"label": "Карма", "objects": ["KarmaFlower", "KarmaShrine"]},
-  "food": {"label": "Еда", "objects": ["DangleFruit", "WaterNut", "SlimeMold", "GooieDuck", "LillyPuck", "SeedCob", "GlowWeed", "JellyFish", "BigJellyFish", "DandelionPeach", "NeedleEgg"]},
-  "items": {"label": "Предметы", "objects": ["ReliableSpear", "FirecrackerPlant", "PuffBall", "FlareBomb", "BubbleGrass", "SporePlant", "FlyLure", "Mushroom", "LanternOnStick", "Lantern", "Hazer", "DeadHazer", "VultureGrub", "DeadVultureGrub", "MoonCloak"]},
-  "scavengers": {"label": "Сборщики", "objects": ["ScavengerTreasury", "ScavengerOutpost", "TradeOutpost"]},
-  "hazards": {"label": "Опасности", "objects": ["Corruption", "CorruptionTube", "StuckDaddy", "RotFlyPaper", "ZapCoil", "Stowaway", "TempleGuard", "HRGuard", "LightningMachine"]},
-  "technical": {"label": "Декор и техническое", "objects": []}
+  "pearls": {"label": "Жемчужины", "en": "Pearls", "objects": ["DataPearl", "UniqueDataPearl", "HangingPearls"]},
+  "tokens": {"label": "Жетоны", "en": "Tokens", "objects": ["BlueToken", "GoldToken", "RedToken", "GreenToken", "WhiteToken", "DevToken"]},
+  "echoes": {"label": "Отголоски (эхо)", "en": "Echoes", "objects": ["GhostSpot"]},
+  "karma": {"label": "Карма", "en": "Karma", "objects": ["KarmaFlower", "KarmaShrine"]},
+  "food": {"label": "Еда", "en": "Food", "objects": ["DangleFruit", "WaterNut", "SlimeMold", "GooieDuck", "LillyPuck", "SeedCob", "GlowWeed", "JellyFish", "BigJellyFish", "DandelionPeach", "NeedleEgg"]},
+  "items": {"label": "Предметы", "en": "Items", "objects": ["ReliableSpear", "FirecrackerPlant", "PuffBall", "FlareBomb", "BubbleGrass", "SporePlant", "FlyLure", "Mushroom", "LanternOnStick", "Lantern", "Hazer", "DeadHazer", "VultureGrub", "DeadVultureGrub", "MoonCloak"]},
+  "scavengers": {"label": "Мусорщики", "en": "Scavengers", "objects": ["ScavengerTreasury", "ScavengerOutpost", "TradeOutpost"]},
+  "hazards": {"label": "Опасности", "en": "Hazards", "objects": ["Corruption", "CorruptionTube", "StuckDaddy", "RotFlyPaper", "ZapCoil", "Stowaway", "TempleGuard", "HRGuard", "LightningMachine"]},
+  "technical": {"label": "Декор и техническое", "en": "Decor and technical", "objects": []}
 }
