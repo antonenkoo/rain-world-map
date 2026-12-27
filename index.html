@@ -35,14 +35,10 @@
             margin: auto;
         }
 
-        /* stuck to the bottom, custom link colors */
+        /* after the index, custom link colors */
         #main-menu-footer {
-            position: fixed;
-            margin-bottom: 0.1em;
-            bottom: 1%;
-            left: 20%;
-            align-content: center;
-            text-align: center;
+            max-width: 860px;
+            margin: 40px 24px 24px calc(12% + 48px);
             font-family: 'Segoe UI', system-ui, sans-serif;
             font-size: 0.8em;
             font-weight: 500;
@@ -143,85 +139,88 @@
             padding: 5%
         }
 
+        /* the index: one row per icon, all of the same width */
         #indexcontents {
-            width: 80%;
-            left: 15%;
-            display: block;
-            position: relative;
-            text-align: center;
+            max-width: 860px;
+            margin: 0 24px 0 calc(12% + 48px);
             font-family: 'Segoe UI', system-ui, sans-serif;
             font-weight: 500;
             color: #A9A4B2;
             /* menu lightgray */
-            background-color: black;
-            border-radius: 8px;
-            border: 2px solid #A9A4B200;
-            border-color: #4B4653;
         }
 
-        .indexgroup {
-            text-align: center;
-            font-family: 'Segoe UI', system-ui, sans-serif;
-            color: #A9A4B2;
-            /* menu lightgray */
-            background-color: black;
-            margin: 2%;
-            margin-top: 1%;
-            margin-bottom: 1%;
-            border-radius: 8px;
-            border: 2px solid #A9A4B200;
-            border-color: #4B4653;
+            #indexcontents > br {
+                display: none;
+            }
+
+            #indexcontents h2,
+            #indexcontents h3,
+            #indexcontents h4 {
+                margin: 0;
+                padding: 28px 0 10px;
+                color: white;
+            }
+
+            #indexcontents h2 { font-size: 1.8rem; }
+            #indexcontents h3 { font-size: 1.4rem; }
+            #indexcontents h4 { font-size: 1.1rem; }
+
+        .indexgroup figure {
+            display: grid;
+            grid-template-columns: 48px minmax(0, 1fr);
+            column-gap: 14px;
+            row-gap: 4px;
+            align-items: center;
+            margin: 0;
+            padding: 10px 4px;
+            border-top: 1px solid #2e2a35;
         }
 
-            .indexgroup figure {
-                display: inline-block;
-                border-radius: 8px;
-                border: 2px solid #A9A4B200;
-                border-color: white;
-                background: #0c0c0c;
-                margin: 12px;
-                max-width: 350px;
+            .indexgroup figure > * {
+                grid-column: 2;
             }
 
-            .indexgroup figcaption {
-                text-align: center;
-                font-family: 'Segoe UI', system-ui, sans-serif;
-                font-weight: 600;
-                color: #A9A4B2;
-                padding: 10px;
-                padding-top: 1px;
+            .indexgroup figure > img {
+                grid-column: 1;
+                justify-self: center;
+                max-width: 48px;
             }
 
-            .indexgroup content {
-                width: auto;
-                display: flex;
-                text-align: center;
-                font-family: 'Segoe UI', system-ui, sans-serif;
-                font-weight: 500;
-                color: #A9A4B2;
-                padding: 10px;
-                flex-wrap: wrap;
+        .indexgroup figcaption {
+            font-weight: 600;
+            color: white;
+        }
+
+        .indexgroup content {
+            display: block;
+            line-height: 1.4;
+        }
+
+            .indexgroup content:empty {
+                display: none;
             }
 
-            .indexgroup table {
-                border-radius: 8px;
-                border: 2px solid #A9A4B200;
-                border-color: #A9A4B2;
-                align-content: center;
-                text-align: center;
-                margin: 1px;
-            }
+        /* stats: "name value" pairs that wrap like text */
+        .indexgroup table,
+        .indexgroup tbody {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px 18px;
+            font-size: 0.9em;
+        }
 
-            .indexgroup tr {
-                text-align: left;
-            }
+        .indexgroup tr {
+            display: block;
+        }
 
-            .indexgroup td {
-                border-radius: 8px;
-                border: 2px solid #A9A4B200;
-                border-color: #A9A4B2;
-                max-width: 200px;
-                min-width: 20px;
+        .indexgroup td {
+            display: inline;
+            padding: 0;
+        }
+
+            .indexgroup td + td {
+                margin-left: 6px;
+                color: white;
             }
 
         .index-sidebar {
@@ -302,10 +301,8 @@
             #sidecontent { display: flex; flex-wrap: wrap; gap: 8px; }
             #sidenav a { padding: 9px 12px; }
             #wikilink h2 { margin: 28px 0; }
-            #indexcontents { width: auto; left: 0; margin: 0; padding: 0 8px; box-sizing: border-box; overflow-wrap: anywhere; }
-            .indexgroup { margin: 8px 0; overflow-x: auto; }
-            .indexgroup figure { margin: 6px; max-width: calc(100% - 16px); box-sizing: border-box; }
-            #main-menu-footer { position: static; margin: 24px 12px; line-height: 1.8; }
+            #indexcontents { max-width: none; margin: 0; padding: 0 12px; overflow-wrap: anywhere; }
+            #main-menu-footer { margin: 24px 12px; line-height: 1.8; }
         }
     </style>
 
