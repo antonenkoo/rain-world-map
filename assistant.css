@@ -86,7 +86,7 @@
 /* A phone on its side: the panel stands at the right, so that the map stays visible. */
 @media (max-height: 500px) and (min-width: 560px) and (pointer: coarse) {
     [data-sheet=regions] .left-panel, [data-sheet=scugs] .right-panel, [data-sheet=layers] .right-panel, [data-sheet=route] #as-route:not([hidden]) {
-        left: auto; right: 0; width: min(360px, 48vw); max-height: calc(100vh - var(--tabs) - 64px); max-height: calc(100dvh - var(--tabs) - 64px); border-radius: 14px 0 0 0;
+        left: auto; right: 0; width: calc(min(360px, 48vw) + env(safe-area-inset-right)); padding-right: calc(14px + env(safe-area-inset-right)); max-height: calc(100vh - var(--tabs) - 64px); max-height: calc(100dvh - var(--tabs) - 64px); border-radius: 14px 0 0 0;
     }
 }
 @media (pointer: coarse) {

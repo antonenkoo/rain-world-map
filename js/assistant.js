@@ -98,6 +98,7 @@
         box.hidden = q.trim().length < 2 || !world;
         if (box.hidden) return;
         const hits = find(q);
+        delete box.dataset.shot;
         box.replaceChildren(el('div', { className: 'as-dim', textContent: hits.length ? `Найдено: ${hits.length}` + (hits.length > 80 ? ', показаны первые 80' : '') : 'Ничего не нашлось' }), ...hits.slice(0, 80).map((h) => {
             const b = el('button', { className: 'as-hit' }, el('span', {}, h.name, el('br'), el('small', { textContent: h.sub })));
             if (h.img) b.prepend(el('img', { src: icon(h.img), alt: '' }));
@@ -210,11 +211,11 @@
             const where = await placeOf(hit.room);
             if (!where) return null;
             const b = el('button', { className: 'as-hit' }, el('span', {}, hit.room, el('br'), el('small', { textContent: `${slugcats[where.slug].regions[where.region]}${where.slug === slug ? '' : ', у другого слизнекота'} · сходство ${Math.max(0, Math.round(hit.score * 100))}%` })));
-            b.onclick = () => openRoom(where.slug, hit.room, hit.at);
+            b.onclick = () => { if (smallScreen.matches) { box.hidden = true; say('Не то место? Нажми на поиск, и список вернётся'); } openRoom(where.slug, hit.room, hit.at); };
             return b;
         })); } catch (e) { console.error(e); return old() || say('Не удалось загрузить данные комнат, попробуй ещё раз'); }
         if (old()) return;
-        say(''); box.hidden = false; if ($('as-search').value === typed) $('as-search').value = '';
+        say(''); box.hidden = false; box.dataset.shot = 1; if ($('as-search').value === typed) $('as-search').value = '';
         box.replaceChildren(el('div', { className: 'as-dim', textContent: hits[0].score < 0.5 ? 'Уверенного совпадения нет, вот самые похожие места.' : 'Похожие места, лучшее сверху. Если первое не то, проверь следующие.' }), ...rows.filter(Boolean));
     }
     async function placeOf(name) {

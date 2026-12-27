@@ -15,7 +15,9 @@
     map.on('dragstart popupopen', () => open(null));
     $('as-search').addEventListener('focus', () => {
         open(null);
-        if ($('as-results').hidden && $('as-search').value) $('as-search').dispatchEvent(new Event('input')); // show the results again
+        const box = $('as-results'); // show the last results again
+        if (box.hidden && $('as-search').value) $('as-search').dispatchEvent(new Event('input'));
+        else if (box.dataset.shot) box.hidden = false;
     });
     for (const id of ['as-shot', 'as-save']) $(id).addEventListener('change', () => open(null));
     document.addEventListener('paste', () => open(null));
