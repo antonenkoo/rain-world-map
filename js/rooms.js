@@ -1,7 +1,8 @@
-// Sharp room pictures rendered from the game files (tools/build_rooms.py). Without them the map keeps its usual tiles.
+// Sharp room pictures rendered from the game files (tools/build_rooms.py). They live in the repository rain-world-rooms.
+// If they cannot be loaded, the map keeps its usual tiles.
 (function () {
     'use strict';
-    const BASE = './rooms/', W = 1366, H = 768;
+    const BASE = 'https://antonenkoo.github.io/rain-world-rooms/', W = 1366, H = 768;
     const layer = L.layerGroup(), shown = new Map();
     let cams = null, enabled = remember() !== 'off';
 
@@ -20,7 +21,7 @@
             }
         }
         for (const [key, img] of shown) if (!want.has(key)) { layer.removeLayer(img); shown.delete(key); }
-        for (const [key, [file, box]] of want) if (!shown.has(key)) { const img = L.imageOverlay(BASE + encodeURIComponent(file) + '.webp', box, { pane: 'rooms' }); shown.set(key, img); layer.addLayer(img); }
+        for (const [key, [file, box]] of want) if (!shown.has(key)) { const img = L.imageOverlay(BASE + encodeURIComponent(file) + '.webp', box, { pane: 'rooms' }); img.on('error', () => { layer.removeLayer(img); if (shown.get(key) === img) shown.delete(key); }); shown.set(key, img); layer.addLayer(img); }
     }
     map.createPane('rooms').style.zIndex = 250; // above the tiles, below lines and icons
     map.getPane('rooms').style.pointerEvents = 'none';
