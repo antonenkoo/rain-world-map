@@ -12,4 +12,4 @@
 dotnet build mod/src -p:Game="<папка Rain World>"
 ```
 
-Папку `mod` (с `modinfo.json` и `plugins/MapPosition.dll`) скопировать в `RainWorld_Data/StreamingAssets/mods/rwmap_position` и включить в меню Remix. На карте нажать «Игра». Chrome может спросить разрешение на доступ к локальной сети.
+Папку `mod` (с `modinfo.json` и `plugins/MapPosition.dll`) скопировать в `RainWorld_Data/StreamingAssets/mods/rwmap_position` и включить в меню Remix. На карте нажать «Игра». Chrome может спросить разрешение на доступ к локальной сети, его надо дать. В Safari и Firefox не проверено.

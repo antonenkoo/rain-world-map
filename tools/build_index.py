@@ -69,7 +69,7 @@ def room_origins(game, names):
             name = names.get(os.path.basename(path)[:-4].upper())
             if not name:
                 continue
-            lines = read(path).split('\n')
+            lines = open(path, encoding='utf-8').read().split('\n')
             height = int(re.match(r'\d+\*(\d+)', lines[1])[1])
             cams = [[float(v) for v in c.split(',')] for c in lines[3].strip().split('|')]
             out[name] = [round(-min(c[0] for c in cams) - 7), round(min(c[1] for c in cams) - height * 20 + 24)]
