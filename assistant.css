@@ -23,12 +23,6 @@
 .as-pin { font: 700 13px sans-serif; color: #000; border-radius: 14px; padding: 4px 8px; white-space: nowrap; width: auto !important; height: auto !important; box-shadow: 0 0 6px #000; }
 .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: #0c0c0c; color: #ccc; }
 .leaflet-popup-content b { color: #fff; }
-@media (max-width: 900px) {
-    #assistant { top: 8px; left: 8px; right: 8px; width: auto; min-width: 0; transform: none; }
-    #as-results, #as-route { max-height: 38vh; }
-    .side-panel.left-panel, .side-panel.right-panel { top: auto !important; bottom: 24px; max-height: 32vh !important; max-width: calc(50vw - 12px); overflow: auto; font-size: .8rem; }
-    .side-panel.left-panel { left: 8px !important; } .side-panel.right-panel { right: 8px !important; }
-}
 #as-route summary { cursor: pointer; margin-top: 6px; }
 /* Far away the names cover each other: keep only the one under the cursor. */
 .far .room-labels:not(.hover-label) { display: none; }
@@ -36,4 +30,67 @@
 .far .as-icon img { width: 18px; height: 18px; }
 
 .live-dot { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #ff5ea8; box-shadow: 0 0 10px #ff5ea8; box-sizing: border-box; }
-@media (max-width: 900px) { #as-live { display: none; } } /* the game does not run on a phone */
+
+.leaflet-popup-content .as-row { flex-wrap: nowrap; }
+.leaflet-popup-content .as-btn { white-space: nowrap; }
+
+#tabs, #room-card { display: none; }
+#layer-panel { display: flex; flex-direction: column; min-height: 0; }
+
+/* Phones: search at the top, buttons at the bottom, one panel at a time slides over the lower part of the map. */
+@media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
+    :root { --tabs: calc(56px + env(safe-area-inset-bottom)); }
+    body { overflow: hidden; overscroll-behavior: none; }
+    #assistant { top: calc(8px + env(safe-area-inset-top)); left: calc(8px + env(safe-area-inset-left)); right: calc(8px + env(safe-area-inset-right)); width: auto; min-width: 0; max-width: 560px; margin: 0 auto; transform: none; padding: 6px; border-radius: 10px; }
+    .as-btn, #as-search { min-height: 40px; box-sizing: border-box; }
+    a.as-btn, label.as-btn { display: flex; align-items: center; }
+    .as-row .as-btn { min-height: 40px; padding: 4px 11px; }
+    .as-row { gap: 8px; }
+    .as-hit { min-height: 44px; }
+    #as-results { max-height: 50vh; max-height: 50dvh; }
+    #as-route summary { padding: 8px 0; }
+    #as-route li { padding: 7px 0; }
+    #as-route li .block { padding: 0 0 0 12px; }
+
+    #tabs { position: fixed; z-index: 1200; left: 0; right: 0; bottom: 0; display: flex; height: var(--tabs); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); box-sizing: border-box; background: #0c0c0c; border-top: 1px solid #2c2a31; }
+    #tabs button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 4px; background: none; border: 0; border-top: 2px solid transparent; color: #ccc; font: inherit; font-size: .86rem; cursor: pointer; }
+    #tabs small { color: #9a96a3; font-size: .68rem; font-weight: 400; }
+    #tabs span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #tabs img { height: 34px; width: auto; margin: -7px 0; }
+    #tabs button[aria-expanded=true] { color: #fff; border-top-color: #fff; background: #1b1a1f; }
+    #tabs button.empty span { color: #77727f; }
+
+    .side-panel, #as-route { display: none; }
+    [data-sheet=regions] .left-panel, [data-sheet=scugs] .right-panel, [data-sheet=layers] .right-panel, [data-sheet=route] #as-route:not([hidden]) {
+        display: block; position: fixed; z-index: 1150; top: auto; bottom: var(--tabs); left: 0; right: 0; max-width: 560px; max-height: min(58vh, 460px); max-height: min(58dvh, 460px); margin: 0 auto; padding: 14px 14px 18px; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; background: #0c0c0c; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px #000a;
+    }
+    [data-sheet=scugs] #layer-panel, [data-sheet=layers] #scug-panel { display: none; }
+    [data-sheet=route] #as-route:not([hidden]) { max-height: min(46vh, 420px); max-height: min(46dvh, 420px); }
+    [data-sheet=room] #room-card { display: block; position: fixed; z-index: 1150; bottom: var(--tabs); left: 0; right: 0; max-width: 560px; margin: 0 auto; padding: 6px 14px; box-sizing: border-box; background: #0c0c0c; color: #ccc; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 24px #000a; }
+    #room-card > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    #room-card b { color: #fff; min-width: 0; overflow-wrap: anywhere; }
+    #room-card .as-row { flex: none; }
+    .scroll-ish { overflow: visible; padding: 0 !important; margin: 0 !important; }
+    #layer-content > div { width: 100% !important; float: none; }
+    #region-select, .layer-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; padding: 12px 4px 2px !important; }
+    .region-label, .overlay-label { margin: 0; max-width: none; min-width: 0; min-height: 42px; justify-content: center; }
+    .region-label > input, .overlay-label input { position: absolute !important; inset: 0; top: 0 !important; }
+    .region-label .region-span, .overlay-label span { position: relative; top: 0 !important; max-width: none; }
+    .difficulty-select { width: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 12px 0 2px; }
+    .difficulty-btn { width: 46px; height: 46px; margin: 0; }
+
+    /* From far away creature icons would cover the whole region: they appear when you come closer. */
+    .far .creature-divs { display: none; }
+    .far .leaflet-marker-icon { pointer-events: none !important; } /* there a tap is meant for the room, not for the icon over it */
+}
+/* A phone on its side: the panel stands at the right, so that the map stays visible. */
+@media (max-height: 500px) and (min-width: 560px) and (pointer: coarse) {
+    [data-sheet=regions] .left-panel, [data-sheet=scugs] .right-panel, [data-sheet=layers] .right-panel, [data-sheet=route] #as-route:not([hidden]) {
+        left: auto; right: 0; width: calc(min(360px, 48vw) + env(safe-area-inset-right)); padding-right: calc(14px + env(safe-area-inset-right)); max-height: calc(100vh - var(--tabs) - 64px); max-height: calc(100dvh - var(--tabs) - 64px); border-radius: 14px 0 0 0;
+    }
+}
+@media (pointer: coarse) {
+    #as-live { display: none; } /* the game does not run on a phone */
+    .room-labels { pointer-events: none !important; } /* a name left open by a tap must not take taps of the rooms under it */
+}
+@media (max-width: 380px) { .as-bar { gap: 4px; } .as-bar .as-btn { padding: 4px 7px; } }
