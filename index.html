@@ -143,6 +143,7 @@
         #indexcontents {
             max-width: 860px;
             margin: 0 24px 0 calc(12% + 48px);
+            overflow-wrap: anywhere;
             font-family: 'Segoe UI', system-ui, sans-serif;
             font-weight: 500;
             color: #A9A4B2;
@@ -172,7 +173,7 @@
             row-gap: 4px;
             align-items: center;
             margin: 0;
-            padding: 10px 4px;
+            padding: 14px 4px;
             border-top: 1px solid #2e2a35;
         }
 
@@ -184,6 +185,7 @@
                 grid-column: 1;
                 justify-self: center;
                 max-width: 48px;
+                margin: -12px 0; /* a tall icon must not push the text down */
             }
 
         .indexgroup figcaption {
@@ -301,7 +303,7 @@
             #sidecontent { display: flex; flex-wrap: wrap; gap: 8px; }
             #sidenav a { padding: 9px 12px; }
             #wikilink h2 { margin: 28px 0; }
-            #indexcontents { max-width: none; margin: 0; padding: 0 12px; overflow-wrap: anywhere; }
+            #indexcontents { max-width: none; margin: 0; padding: 0 12px; }
             #main-menu-footer { margin: 24px 12px; line-height: 1.8; }
         }
     </style>
@@ -367,6 +369,7 @@
                 <a href="#non-consumable">Non-Consumable</a>
                 <a href="#mechanicalobjects">Mechanical</a>
                 <a href="#decorativeobjects">Decorative</a>
+            <a href="#main-menu-footer">Credits</a>
         </div>
     </aside>
 
@@ -427,18 +430,18 @@
                 <img src="./resources/icons/Garbage_Worm_icon.png" />
                 <figcaption>Garbage Worm</figcaption>
                 <content>Creates a Garbage Worm</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>None</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">None</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -514,58 +517,58 @@
                 <img src="./resources/icons/Monk_icon.png" />
                 <figcaption>Monk</figcaption>
                 <content>'Easy mode' - Always spawns a Karma Flower at location of death. Initially higher reputation with most Creatures, and 0.83 lung capacity, or 1.25 with the remix option enabled. Creature spawns are modified to make for an easier experience.</content>
-                <table>
-                    <tr>
-                        <td>Starting Room</td>
-                        <td>SU_C04</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Starting Room</td>
+                        <td role="cell">SU_C04</td>
                     </tr>
-                    <tr>
-                        <td>Starting Karma (Maximum)</td>
-                        <td>1 (5)</td>
+                    <tr role="row">
+                        <td role="cell">Starting Karma (Maximum)</td>
+                        <td role="cell">1 (5)</td>
                     </tr>
-                    <tr>
-                        <td>Starts with Mark</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Starts with Mark</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Maul Ability</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Maul Ability</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Food per Hibernation (Maximum)</td>
-                        <td>3 (5)</td>
+                    <tr role="row">
+                        <td role="cell">Food per Hibernation (Maximum)</td>
+                        <td role="cell">3 (5)</td>
                     </tr>
-                    <tr>
-                        <td>Diet</td>
-                        <td>Standard</td>
+                    <tr role="row">
+                        <td role="cell">Diet</td>
+                        <td role="cell">Standard</td>
                     </tr>
-                    <tr>
-                        <td>Lung Capacity</td>
-                        <td>0.83 or 1.25</td>
+                    <tr role="row">
+                        <td role="cell">Lung Capacity</td>
+                        <td role="cell">0.83 or 1.25</td>
                     </tr>
-                    <tr>
-                        <td>Spear Damage</td>
-                        <td>0.6-0.9</td>
+                    <tr role="row">
+                        <td role="cell">Spear Damage</td>
+                        <td role="cell">0.6-0.9</td>
                     </tr>
-                    <tr>
-                        <td>Speed</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Speed</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Mass</td>
-                        <td>0.95</td>
+                    <tr role="row">
+                        <td role="cell">Mass</td>
+                        <td role="cell">0.95</td>
                     </tr>
-                    <tr>
-                        <td>Loudness</td>
-                        <td>0.75</td>
+                    <tr role="row">
+                        <td role="cell">Loudness</td>
+                        <td role="cell">0.75</td>
                     </tr>
-                    <tr>
-                        <td>Visibility</td>
-                        <td>-0.1</td>
+                    <tr role="row">
+                        <td role="cell">Visibility</td>
+                        <td role="cell">-0.1</td>
                     </tr>
-                    <tr>
-                        <td>Crawling Stealth</td>
-                        <td>0.6</td>
+                    <tr role="row">
+                        <td role="cell">Crawling Stealth</td>
+                        <td role="cell">0.6</td>
                     </tr>
                 </table>
             </figure>
@@ -573,58 +576,58 @@
                 <img src="./resources/icons/Survivor_icon.png" />
                 <figcaption>Survivor</figcaption>
                 <content>'Normal mode' - Most Creature stats are based around the default player character having their values set to 1.0, a baseline for comparing other Slugcats and Creatures</content>
-                <table>
-                    <tr>
-                        <td>Starting Room</td>
-                        <td>SU_C04</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Starting Room</td>
+                        <td role="cell">SU_C04</td>
                     </tr>
-                    <tr>
-                        <td>Starting Karma (Maximum)</td>
-                        <td>1 (5)</td>
+                    <tr role="row">
+                        <td role="cell">Starting Karma (Maximum)</td>
+                        <td role="cell">1 (5)</td>
                     </tr>
-                    <tr>
-                        <td>Starts with Mark</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Starts with Mark</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Maul Ability</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Maul Ability</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Food per Hibernation (Maximum)</td>
-                        <td>4 (7)</td>
+                    <tr role="row">
+                        <td role="cell">Food per Hibernation (Maximum)</td>
+                        <td role="cell">4 (7)</td>
                     </tr>
-                    <tr>
-                        <td>Diet</td>
-                        <td>Standard</td>
+                    <tr role="row">
+                        <td role="cell">Diet</td>
+                        <td role="cell">Standard</td>
                     </tr>
-                    <tr>
-                        <td>Lung Capacity</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Lung Capacity</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Spear Damage</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Spear Damage</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Speed</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Speed</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Mass</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Mass</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Loudness</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Loudness</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Visibility</td>
-                        <td>0</td>
+                    <tr role="row">
+                        <td role="cell">Visibility</td>
+                        <td role="cell">0</td>
                     </tr>
-                    <tr>
-                        <td>Crawling Stealth</td>
-                        <td>0.5</td>
+                    <tr role="row">
+                        <td role="cell">Crawling Stealth</td>
+                        <td role="cell">0.5</td>
                     </tr>
                 </table>
             </figure>
@@ -632,58 +635,58 @@
                 <img src="./resources/icons/Hunter_icon.png" />
                 <figcaption>Hunter</figcaption>
                 <content>'Hardmode' - Has a limited number of cycles to ascend before permanantly dying. Initially lower reputation with most Creatures, and the ability to store and retrieve an auxiliary Spear on its back. Creature spawns are modified with exclusive Creatures for a harder experience.</content>
-                <table>
-                    <tr>
-                        <td>Starting Room</td>
-                        <td>LF_H01</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Starting Room</td>
+                        <td role="cell">LF_H01</td>
                     </tr>
-                    <tr>
-                        <td>Starting Karma (Maximum)</td>
-                        <td>3 (5)</td>
+                    <tr role="row">
+                        <td role="cell">Starting Karma (Maximum)</td>
+                        <td role="cell">3 (5)</td>
                     </tr>
-                    <tr>
-                        <td>Starts with Mark</td>
-                        <td>Yes</td>
+                    <tr role="row">
+                        <td role="cell">Starts with Mark</td>
+                        <td role="cell">Yes</td>
                     </tr>
-                    <tr>
-                        <td>Maul Ability</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Maul Ability</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Food per Hibernation (Maximum)</td>
-                        <td>6 (9)</td>
+                    <tr role="row">
+                        <td role="cell">Food per Hibernation (Maximum)</td>
+                        <td role="cell">6 (9)</td>
                     </tr>
-                    <tr>
-                        <td>Diet</td>
-                        <td>Creature Corpses, & 1/4 pips from Standard Edibles</td>
+                    <tr role="row">
+                        <td role="cell">Diet</td>
+                        <td role="cell">Creature Corpses, & 1/4 pips from Standard Edibles</td>
                     </tr>
-                    <tr>
-                        <td>Lung Capacity</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Lung Capacity</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Spear Damage</td>
-                        <td>1.25</td>
+                    <tr role="row">
+                        <td role="cell">Spear Damage</td>
+                        <td role="cell">1.25</td>
                     </tr>
-                    <tr>
-                        <td>Speed</td>
-                        <td>1.2</td>
+                    <tr role="row">
+                        <td role="cell">Speed</td>
+                        <td role="cell">1.2</td>
                     </tr>
-                    <tr>
-                        <td>Mass</td>
-                        <td>1.12</td>
+                    <tr role="row">
+                        <td role="cell">Mass</td>
+                        <td role="cell">1.12</td>
                     </tr>
-                    <tr>
-                        <td>Loudness</td>
-                        <td>1.35</td>
+                    <tr role="row">
+                        <td role="cell">Loudness</td>
+                        <td role="cell">1.35</td>
                     </tr>
-                    <tr>
-                        <td>Visibility</td>
-                        <td>0.1</td>
+                    <tr role="row">
+                        <td role="cell">Visibility</td>
+                        <td role="cell">0.1</td>
                     </tr>
-                    <tr>
-                        <td>Crawling Stealth</td>
-                        <td>0.3</td>
+                    <tr role="row">
+                        <td role="cell">Crawling Stealth</td>
+                        <td role="cell">0.3</td>
                     </tr>
                 </table>
             </figure>
@@ -691,58 +694,58 @@
                 <img src="./resources/icons/Gourmand_icon.png" />
                 <figcaption>Gourmand</figcaption>
                 <content>Heavy but slow and exhausts easily, temporarily reducing lung capacity, speed, and Spear damage until stamina is regained. May use its weight as a weapon, and craft new objects and meals by combining two items.</content>
-                <table>
-                    <tr>
-                        <td>Starting Room</td>
-                        <td>SH_GOR02</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Starting Room</td>
+                        <td role="cell">SH_GOR02</td>
                     </tr>
-                    <tr>
-                        <td>Starting Karma (Maximum)</td>
-                        <td>1 (5)</td>
+                    <tr role="row">
+                        <td role="cell">Starting Karma (Maximum)</td>
+                        <td role="cell">1 (5)</td>
                     </tr>
-                    <tr>
-                        <td>Starts with Mark</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Starts with Mark</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Maul Ability</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Maul Ability</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Food per Hibernation (Maximum)</td>
-                        <td>7 (11)</td>
+                    <tr role="row">
+                        <td role="cell">Food per Hibernation (Maximum)</td>
+                        <td role="cell">7 (11)</td>
                     </tr>
-                    <tr>
-                        <td>Diet</td>
-                        <td>Standard & 1/2 pips from Creature Corpses</td>
+                    <tr role="row">
+                        <td role="cell">Diet</td>
+                        <td role="cell">Standard & 1/2 pips from Creature Corpses</td>
                     </tr>
-                    <tr>
-                        <td>Lung Capacity</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Lung Capacity</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Spear Damage</td>
-                        <td>3 (0.3)</td>
+                    <tr role="row">
+                        <td role="cell">Spear Damage</td>
+                        <td role="cell">3 (0.3)</td>
                     </tr>
-                    <tr>
-                        <td>Speed</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Speed</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Mass</td>
-                        <td>1.35</td>
+                    <tr role="row">
+                        <td role="cell">Mass</td>
+                        <td role="cell">1.35</td>
                     </tr>
-                    <tr>
-                        <td>Loudness</td>
-                        <td>1.5</td>
+                    <tr role="row">
+                        <td role="cell">Loudness</td>
+                        <td role="cell">1.5</td>
                     </tr>
-                    <tr>
-                        <td>Visibility</td>
-                        <td>0.3</td>
+                    <tr role="row">
+                        <td role="cell">Visibility</td>
+                        <td role="cell">0.3</td>
                     </tr>
-                    <tr>
-                        <td>Crawling Stealth</td>
-                        <td>0.2</td>
+                    <tr role="row">
+                        <td role="cell">Crawling Stealth</td>
+                        <td role="cell">0.2</td>
                     </tr>
                 </table>
             </figure>
@@ -750,58 +753,58 @@
                 <img src="./resources/icons/Artificer_icon.png" />
                 <figcaption>Artificer</figcaption>
                 <content>'Hardmode' - An Explosive double jump and stun ability, can turn certain items into an explosive counterpart, maul Creatures, and is at max agression against Scavengers</content>
-                <table>
-                    <tr>
-                        <td>Starting Room</td>
-                        <td>GW_A24</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Starting Room</td>
+                        <td role="cell">GW_A24</td>
                     </tr>
-                    <tr>
-                        <td>Starting Karma (Maximum)</td>
-                        <td>1 (1)</td>
+                    <tr role="row">
+                        <td role="cell">Starting Karma (Maximum)</td>
+                        <td role="cell">1 (1)</td>
                     </tr>
-                    <tr>
-                        <td>Starts with Mark</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Starts with Mark</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Maul Ability</td>
-                        <td>Yes</td>
+                    <tr role="row">
+                        <td role="cell">Maul Ability</td>
+                        <td role="cell">Yes</td>
                     </tr>
-                    <tr>
-                        <td>Food per Hibernation (Maximum)</td>
-                        <td>6 (9)</td>
+                    <tr role="row">
+                        <td role="cell">Food per Hibernation (Maximum)</td>
+                        <td role="cell">6 (9)</td>
                     </tr>
-                    <tr>
-                        <td>Diet</td>
-                        <td>Creature Corpses, & 1/4 pips from Standard Edibles</td>
+                    <tr role="row">
+                        <td role="cell">Diet</td>
+                        <td role="cell">Creature Corpses, & 1/4 pips from Standard Edibles</td>
                     </tr>
-                    <tr>
-                        <td>Lung Capacity</td>
-                        <td>Death after a short period of time</td>
+                    <tr role="row">
+                        <td role="cell">Lung Capacity</td>
+                        <td role="cell">Death after a short period of time</td>
                     </tr>
-                    <tr>
-                        <td>Spear Damage</td>
-                        <td>1.25</td>
+                    <tr role="row">
+                        <td role="cell">Spear Damage</td>
+                        <td role="cell">1.25</td>
                     </tr>
-                    <tr>
-                        <td>Speed</td>
-                        <td>1.2</td>
+                    <tr role="row">
+                        <td role="cell">Speed</td>
+                        <td role="cell">1.2</td>
                     </tr>
-                    <tr>
-                        <td>Mass</td>
-                        <td>1.12</td>
+                    <tr role="row">
+                        <td role="cell">Mass</td>
+                        <td role="cell">1.12</td>
                     </tr>
-                    <tr>
-                        <td>Loudness</td>
-                        <td>1.35</td>
+                    <tr role="row">
+                        <td role="cell">Loudness</td>
+                        <td role="cell">1.35</td>
                     </tr>
-                    <tr>
-                        <td>Visibility</td>
-                        <td>0.1</td>
+                    <tr role="row">
+                        <td role="cell">Visibility</td>
+                        <td role="cell">0.1</td>
                     </tr>
-                    <tr>
-                        <td>Crawling Stealth</td>
-                        <td>0.3</td>
+                    <tr role="row">
+                        <td role="cell">Crawling Stealth</td>
+                        <td role="cell">0.3</td>
                     </tr>
                 </table>
             </figure>
@@ -809,58 +812,58 @@
                 <img src="./resources/icons/Rivulet_icon.png" />
                 <figcaption>Rivulet</figcaption>
                 <content>High agility in and out of water, with exceptional lung capacity. Pops Bubble Fruit if held while still</content>
-                <table>
-                    <tr>
-                        <td>Starting Room</td>
-                        <td>DS_RIVSTART</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Starting Room</td>
+                        <td role="cell">DS_RIVSTART</td>
                     </tr>
-                    <tr>
-                        <td>Starting Karma (Maximum)</td>
-                        <td>1 (5)</td>
+                    <tr role="row">
+                        <td role="cell">Starting Karma (Maximum)</td>
+                        <td role="cell">1 (5)</td>
                     </tr>
-                    <tr>
-                        <td>Starts with Mark</td>
-                        <td>Yes</td>
+                    <tr role="row">
+                        <td role="cell">Starts with Mark</td>
+                        <td role="cell">Yes</td>
                     </tr>
-                    <tr>
-                        <td>Maul Ability</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Maul Ability</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Food per Hibernation (Maximum)</td>
-                        <td>5 (6)</td>
+                    <tr role="row">
+                        <td role="cell">Food per Hibernation (Maximum)</td>
+                        <td role="cell">5 (6)</td>
                     </tr>
-                    <tr>
-                        <td>Diet</td>
-                        <td>Standard</td>
+                    <tr role="row">
+                        <td role="cell">Diet</td>
+                        <td role="cell">Standard</td>
                     </tr>
-                    <tr>
-                        <td>Lung Capacity</td>
-                        <td>6.67</td>
+                    <tr role="row">
+                        <td role="cell">Lung Capacity</td>
+                        <td role="cell">6.67</td>
                     </tr>
-                    <tr>
-                        <td>Spear Damage</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Spear Damage</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Speed</td>
-                        <td>1.75</td>
+                    <tr role="row">
+                        <td role="cell">Speed</td>
+                        <td role="cell">1.75</td>
                     </tr>
-                    <tr>
-                        <td>Mass</td>
-                        <td>0.95</td>
+                    <tr role="row">
+                        <td role="cell">Mass</td>
+                        <td role="cell">0.95</td>
                     </tr>
-                    <tr>
-                        <td>Loudness</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Loudness</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Visibility</td>
-                        <td>0</td>
+                    <tr role="row">
+                        <td role="cell">Visibility</td>
+                        <td role="cell">0</td>
                     </tr>
-                    <tr>
-                        <td>Crawling Stealth</td>
-                        <td>0.5</td>
+                    <tr role="row">
+                        <td role="cell">Crawling Stealth</td>
+                        <td role="cell">0.5</td>
                     </tr>
                 </table>
             </figure>
@@ -868,58 +871,58 @@
                 <img src="./resources/icons/Spearmaster_icon.png" />
                 <figcaption>Spearmaster</figcaption>
                 <content>'Hardmode' - Generates their own Spears, and able to dual-wield them. Has no mouth to store an extra item in.</content>
-                <table>
-                    <tr>
-                        <td>Starting Room</td>
-                        <td>GATE_OE_SU</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Starting Room</td>
+                        <td role="cell">GATE_OE_SU</td>
                     </tr>
-                    <tr>
-                        <td>Starting Karma (Maximum)</td>
-                        <td>1 (5)</td>
+                    <tr role="row">
+                        <td role="cell">Starting Karma (Maximum)</td>
+                        <td role="cell">1 (5)</td>
                     </tr>
-                    <tr>
-                        <td>Starts with Mark</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Starts with Mark</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Maul Ability</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Maul Ability</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Food per Hibernation (Maximum)</td>
-                        <td>5 (10)</td>
+                    <tr role="row">
+                        <td role="cell">Food per Hibernation (Maximum)</td>
+                        <td role="cell">5 (10)</td>
                     </tr>
-                    <tr>
-                        <td>Diet</td>
-                        <td>Siphons Pips from living Creatures and Popcorn Plants</td>
+                    <tr role="row">
+                        <td role="cell">Diet</td>
+                        <td role="cell">Siphons Pips from living Creatures and Popcorn Plants</td>
                     </tr>
-                    <tr>
-                        <td>Lung Capacity</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Lung Capacity</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Spear Damage</td>
-                        <td>1.25</td>
+                    <tr role="row">
+                        <td role="cell">Spear Damage</td>
+                        <td role="cell">1.25</td>
                     </tr>
-                    <tr>
-                        <td>Speed</td>
-                        <td>1.2</td>
+                    <tr role="row">
+                        <td role="cell">Speed</td>
+                        <td role="cell">1.2</td>
                     </tr>
-                    <tr>
-                        <td>Mass</td>
-                        <td>0.85</td>
+                    <tr role="row">
+                        <td role="cell">Mass</td>
+                        <td role="cell">0.85</td>
                     </tr>
-                    <tr>
-                        <td>Loudness</td>
-                        <td>1.35</td>
+                    <tr role="row">
+                        <td role="cell">Loudness</td>
+                        <td role="cell">1.35</td>
                     </tr>
-                    <tr>
-                        <td>Visibility</td>
-                        <td>0.1</td>
+                    <tr role="row">
+                        <td role="cell">Visibility</td>
+                        <td role="cell">0.1</td>
                     </tr>
-                    <tr>
-                        <td>Crawling Stealth</td>
-                        <td>0.3</td>
+                    <tr role="row">
+                        <td role="cell">Crawling Stealth</td>
+                        <td role="cell">0.3</td>
                     </tr>
                 </table>
             </figure>
@@ -927,58 +930,58 @@
                 <img src="./resources/icons/Saint_icon.png" />
                 <figcaption>Saint</figcaption>
                 <content>Fragile in every manner, has a tongue to evade enemies and better manevuer the environment</content>
-                <table>
-                    <tr>
-                        <td>Starting Room</td>
-                        <td>SI_SAINTINTRO</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Starting Room</td>
+                        <td role="cell">SI_SAINTINTRO</td>
                     </tr>
-                    <tr>
-                        <td>Starting Karma (Maximum)</td>
-                        <td>1 (2)</td>
+                    <tr role="row">
+                        <td role="cell">Starting Karma (Maximum)</td>
+                        <td role="cell">1 (2)</td>
                     </tr>
-                    <tr>
-                        <td>Starts with Mark</td>
-                        <td>N/a</td>
+                    <tr role="row">
+                        <td role="cell">Starts with Mark</td>
+                        <td role="cell">N/a</td>
                     </tr>
-                    <tr>
-                        <td>Maul Ability</td>
-                        <td>No</td>
+                    <tr role="row">
+                        <td role="cell">Maul Ability</td>
+                        <td role="cell">No</td>
                     </tr>
-                    <tr>
-                        <td>Food per Hibernation (Maximum)</td>
-                        <td>4 (5)</td>
+                    <tr role="row">
+                        <td role="cell">Food per Hibernation (Maximum)</td>
+                        <td role="cell">4 (5)</td>
                     </tr>
-                    <tr>
-                        <td>Diet</td>
-                        <td>Vegetarian Foods, including Eggbug & Firebug eggs</td>
+                    <tr role="row">
+                        <td role="cell">Diet</td>
+                        <td role="cell">Vegetarian Foods, including Eggbug & Firebug eggs</td>
                     </tr>
-                    <tr>
-                        <td>Lung Capacity</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Lung Capacity</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Spear Damage</td>
-                        <td>N/a</td>
+                    <tr role="row">
+                        <td role="cell">Spear Damage</td>
+                        <td role="cell">N/a</td>
                     </tr>
-                    <tr>
-                        <td>Speed</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Speed</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Mass</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Mass</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Loudness</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Loudness</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Visibility</td>
-                        <td>0</td>
+                    <tr role="row">
+                        <td role="cell">Visibility</td>
+                        <td role="cell">0</td>
                     </tr>
-                    <tr>
-                        <td>Crawling Stealth</td>
-                        <td>0.5</td>
+                    <tr role="row">
+                        <td role="cell">Crawling Stealth</td>
+                        <td role="cell">0.5</td>
                     </tr>
                 </table>
             </figure>
@@ -986,58 +989,58 @@
                 <img src="./resources/icons/Sofanthiel_icon.png" />
                 <figcaption>Sofanthiel / Inv / ???</figcaption>
                 <content>Meme Difficulty - Extremely punishing and unfair. Has the ability to maul Creatures, and spawns with a Singularity Bomb at the start of every cycle.</content>
-                <table>
-                    <tr>
-                        <td>Starting Room</td>
-                        <td>SH_E01</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Starting Room</td>
+                        <td role="cell">SH_E01</td>
                     </tr>
-                    <tr>
-                        <td>Starting Karma (Maximum)</td>
-                        <td>1 (5)</td>
+                    <tr role="row">
+                        <td role="cell">Starting Karma (Maximum)</td>
+                        <td role="cell">1 (5)</td>
                     </tr>
-                    <tr>
-                        <td>Starts with Mark</td>
-                        <td>Yes</td>
+                    <tr role="row">
+                        <td role="cell">Starts with Mark</td>
+                        <td role="cell">Yes</td>
                     </tr>
-                    <tr>
-                        <td>Maul Ability</td>
-                        <td>Yes</td>
+                    <tr role="row">
+                        <td role="cell">Maul Ability</td>
+                        <td role="cell">Yes</td>
                     </tr>
-                    <tr>
-                        <td>Food per Hibernation (Maximum)</td>
-                        <td>12 (12)</td>
+                    <tr role="row">
+                        <td role="cell">Food per Hibernation (Maximum)</td>
+                        <td role="cell">12 (12)</td>
                     </tr>
-                    <tr>
-                        <td>Diet</td>
-                        <td>Standard & 1/2 Pips from Creature Corpses</td>
+                    <tr role="row">
+                        <td role="cell">Diet</td>
+                        <td role="cell">Standard & 1/2 Pips from Creature Corpses</td>
                     </tr>
-                    <tr>
-                        <td>Lung Capacity</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Lung Capacity</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Spear Damage</td>
-                        <td>0.6-0.9</td>
+                    <tr role="row">
+                        <td role="cell">Spear Damage</td>
+                        <td role="cell">0.6-0.9</td>
                     </tr>
-                    <tr>
-                        <td>Speed</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Speed</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Mass</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Mass</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Loudness</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Loudness</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Visibility</td>
-                        <td>0</td>
+                    <tr role="row">
+                        <td role="cell">Visibility</td>
+                        <td role="cell">0</td>
                     </tr>
-                    <tr>
-                        <td>Crawling Stealth</td>
-                        <td>0.5</td>
+                    <tr role="row">
+                        <td role="cell">Crawling Stealth</td>
+                        <td role="cell">0.5</td>
                     </tr>
                 </table>
             </figure>
@@ -1045,18 +1048,18 @@
                 <img src="./resources/icons/Slugpup_icon.png" />
                 <figcaption>Slugpup</figcaption>
                 <content>NPC, can spawn for Monk, Survivor, Hunter, and Gourmand after completing Gourmand's food quest or collecting a token as Survivor or Monk</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>1</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">1</td>
                     </tr>
                 </table>
             </figure>
@@ -1070,18 +1073,18 @@
                     <img src="./resources/icons/Green_Lizard_icon.png" />
                     <figcaption>Green Lizard</figcaption>
                     <content>Hefty but slow. Has the ability to charge a dash towards prey</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>5</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">5</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>2.5</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">2.5</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1089,18 +1092,18 @@
                     <img src="./resources/icons/Pink_Lizard_icon.png" />
                     <figcaption>Pink Lizard</figcaption>
                     <content>Common with no special attributes</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>2</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">2</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>1</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">1</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1108,18 +1111,18 @@
                     <img src="./resources/icons/Blue_Lizard_icon.png" />
                     <figcaption>Blue Lizard</figcaption>
                     <content>Has the ability to climb walls and has a short range tongue to pull objects towards itself</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>1</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">1</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.5</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.5</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1127,18 +1130,18 @@
                     <img src="./resources/icons/White_Lizard_icon.png" />
                     <figcaption>White Lizard</figcaption>
                     <content>Has the ability to climb walls and also camoflauge itself while stationary, with a long range tongue</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>1.8</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">1.8</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.9</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.9</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1146,18 +1149,18 @@
                     <img src="./resources/icons/Black_Lizard_icon.png" />
                     <figcaption>Black Lizard</figcaption>
                     <content>Is blind, instead detecting the player by sound</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>2</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">2</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>1</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">1</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1165,18 +1168,18 @@
                     <img src="./resources/icons/Yellow_Lizard_icon.png" />
                     <figcaption>Yellow Lizard</figcaption>
                     <content>Always spawn in groups, with the hivemind like ability of communicating detected presence of the player between each other</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>1.6</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">1.6</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.8</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.8</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1184,18 +1187,18 @@
                     <img src="./resources/icons/Cyan_Lizard_icon.png" />
                     <figcaption>Cyan Lizard</figcaption>
                     <content>Has the ability to climb walls, and high agility with a rapidly deployable leap that propels them through the air, with the distance depending on time charged</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>1.8</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">1.8</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.9</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.9</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1203,18 +1206,18 @@
                     <img src="./resources/icons/Red_Lizard_icon.png" />
                     <figcaption>Red Lizard</figcaption>
                     <content>Very High agility, with the ability to rapidly spit globules at prey to push back and slow them. With the Remix option Alpha Red Lizards enabled, they also have a medium range tongue that can grab objects carried by the player, able to break spears that they grab</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>6</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">6</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>3</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">3</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1222,18 +1225,18 @@
                     <img src="./resources/icons/Salamander_icon.png" />
                     <figcaption>Salamander</figcaption>
                     <content>Low agility on land and high agility in water, often acting as an ambush predator, sitting motionless at the bottom of a pool of water until prey is detected</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>2</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">2</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>1</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">1</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1241,18 +1244,18 @@
                     <img src="./resources/icons/Caramel_Lizard_icon.png" />
                     <figcaption>Caramel Lizard</figcaption>
                     <content>Has the bulkiness of a green lizard, able to charge a pounce through the air at prey, often stumbling along the way, and can spit globules like a red lizard</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>5</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">5</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>2.5</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">2.5</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1260,18 +1263,18 @@
                     <img src="./resources/icons/Strawberry_Lizard_icon.png" />
                     <figcaption>Strawberry Lizard</figcaption>
                     <content>Low on the food chain, eating Batflies, with a long tongue it can extend to pull itself toward the grappled target</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>2.4</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">2.4</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>1.2</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">1.2</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1279,18 +1282,18 @@
                     <img src="./resources/icons/Eel_Lizard_icon.png" />
                     <figcaption>Eel Lizard</figcaption>
                     <content>Pathetic agility on land with excellent sight and agility underwater. Can be indentified underwater by its glowing head</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>1.6</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">1.6</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.8</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.8</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1298,18 +1301,18 @@
                     <img src="./resources/icons/Train_Lizard_icon.png" />
                     <figcaption>Train Lizard</figcaption>
                     <content></content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>8</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">8</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>4</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">4</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1320,18 +1323,18 @@
                     <img src="./resources/icons/Infant_Centipede_icon.png" />
                     <figcaption>Infant Centipede</figcaption>
                     <content>May be picked up and eaten, although will shock and stun its predator if held for long enough</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>1</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">1</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">None</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>1</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">1</td>
                         </tr>
                     </table>
                 </figure>
@@ -1344,22 +1347,22 @@
                     <img src="./resources/icons/Adult_Centipede_icon.png" />
                     <figcaption>Adult Centipede</figcaption>
                     <content>Ranges from about the mass of the player to just over, therefore ranging from neutral to hostile if engaged</content>
-                    <table>
-                        <tr>
-                            <td>Max Health (Youth)</td>
-                            <td>0.69-1.32</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health (Youth)</td>
+                            <td role="cell">0.69-1.32</td>
                         </tr>
-                        <tr>
-                            <td>Max Health (Mature)</td>
-                            <td>1.32–2.56</td>
+                        <tr role="row">
+                            <td role="cell">Max Health (Mature)</td>
+                            <td role="cell">1.32–2.56</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.6</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.6</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1367,18 +1370,18 @@
                     <img src="./resources/icons/Overgrown_Centipede_icon.png" />
                     <figcaption>Overgrown Centipede</figcaption>
                     <content>Always has a significantly greater mass that the player, making it especially hostile</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>2.56–12</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">2.56–12</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.6</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.6</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1386,18 +1389,18 @@
                     <img src="./resources/icons/Red_Centipede_icon.png" />
                     <figcaption>Red Centipede</figcaption>
                     <content>'Hardmode Variant' - Similiar to an Overgrown Centipede, with a fixed size, extra health, high aggression, and highly resistant armored shells</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>13.3 or ≈9.195</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">13.3 or ≈9.195</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.6</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.6</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1405,18 +1408,18 @@
                     <img src="./resources/icons/Centiwing_icon.png" />
                     <figcaption>Centiwing</figcaption>
                     <content>Shorter in length and has the ability to fly. Neutral to the player initially but will become gradually hostile over time.</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>≈2.31-3.2</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">≈2.31-3.2</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.6</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.6</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1424,18 +1427,18 @@
                     <img src="./resources/icons/Aquapede_icon.png" />
                     <figcaption>Aquapede</figcaption>
                     <content>Insane underwater agility, with near-omnipotent underwater sight. Latches onto prey and shocks them to death, able to kill Leviathans if given the chance</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>≈1.88-6.53</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">≈1.88-6.53</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.6</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.6</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1446,18 +1449,18 @@
                     <img src="./resources/icons/Brother_Long_Legs_icon.png" />
                     <figcaption>Brother Long Legs</figcaption>
                     <content>Detects by touch only, with lesser tentacles, cyst core, and agility</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>100</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">100</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>2</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">2</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1465,18 +1468,18 @@
                     <img src="./resources/icons/Daddy_Long_Legs_icon.png" />
                     <figcaption>Daddy Long Legs</figcaption>
                     <content>Detects by sound and touch only, with moderate length tentacles, cyst core, and agility</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>200</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">200</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>200</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">200</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1484,18 +1487,18 @@
                     <img src="./resources/icons/Mother_Long_Legs_icon.png" />
                     <figcaption>Mother Long Legs</figcaption>
                     <content>Detects by sound and touch only, with a lower agility, extremely long tentacles, and a large cyst core</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>400</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">400</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>4</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">4</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1503,18 +1506,18 @@
                     <img src="./resources/icons/Hunter_Long_Legs_icon.png" />
                     <figcaption>Hunter Long Legs</figcaption>
                     <content>Detects by sound, sight, and touch, the smallest of the rot with fewer and shorter tentacles, and a hunter shaped cyst core</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>50</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">50</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>2</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">2</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1525,18 +1528,18 @@
                     <img src="./resources/icons/Coalescipede_icon.png" />
                     <figcaption>Coalescipede</figcaption>
                     <content>Small but numerous. attacking prey by swarming them and killing them if they reach a greater cumulative mass than their prey</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>None</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">None</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.1</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.1</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>0.1</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">0.1</td>
                         </tr>
                     </table>
                 </figure>
@@ -1544,18 +1547,18 @@
                     <img src="./resources/icons/Big_Spider_icon.png" />
                     <figcaption>Big Spider</figcaption>
                     <content>A larger spider, shows its fangs before hissing and performing a short pounce at its prey</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>0.6</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">0.6</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.5</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.5</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>1</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">1</td>
                         </tr>
                     </table>
                 </figure>
@@ -1563,18 +1566,18 @@
                     <img src="./resources/icons/Spitter_Spider_icon.png" />
                     <figcaption>Spitter Spider</figcaption>
                     <content>Not as agile as a normal big spider, but compensates by stalking prey from a distance and shooting toxic needles that build up a debilitating stun on the impacted Creature, before retrieving their immobile prey</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>1.1</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">1.1</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.6</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.6</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1582,18 +1585,18 @@
                     <img src="./resources/icons/Mother_Spider_icon.png" />
                     <figcaption>Mother Spider</figcaption>
                     <content>The largest of the spiders, skiddish and tries to evade other Creatures, lunging at said Creature if they agitate the spider long enough or otherwise don't back down. Releases a burst of Coalescipedes upon death</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>1.1</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">1.1</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.6</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.6</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -1602,18 +1605,18 @@
                 <img src="./resources/icons/White_Squidcada_icon.png" />
                 <figcaption>White Squidcada</figcaption>
                 <content>Aerial Creature about the size of the player, hovering and wondering aimlessly within their colonies. May be seen 'fishing' by hovering over water and letting a Leech attach themselves, flying up out of the water to consume it.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.8</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.8</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -1621,18 +1624,18 @@
                 <img src="./resources/icons/Black_Squidcada_icon.png" />
                 <figcaption>Black Squidcada</figcaption>
                 <content>Squidcadas may also be grabbed by the player with both hands to leverage their wings to slow their own descent and cross large gaps</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.8</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.8</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -1640,18 +1643,18 @@
                 <img src="./resources/icons/Snail_icon.png" />
                 <figcaption>Snail</figcaption>
                 <content>Charges up a pop that stuns nearby Creatures when near disliked Creatures. Can be picked up with both hands and thrown to stun nearby Creatures</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.4</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.4</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.8</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.8</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">1</td>
                     </tr>
                 </table>
             </figure>
@@ -1659,18 +1662,18 @@
                 <img src="./resources/icons/Red_Leech_icon.png" />
                 <figcaption>Red Leech</figcaption>
                 <content>attaches to prey and attempts to drown them with swarms. Squidcadas actively 'fish' for and eat Leeches</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>None</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">None</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.1</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.1</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>0.1</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">0.1</td>
                     </tr>
                 </table>
             </figure>
@@ -1678,18 +1681,18 @@
                 <img src="./resources/icons/Blue_Leech_icon.png" />
                 <figcaption>Blue Leech / Sea Leech</figcaption>
                 <content>A Longer Leech with greater mass and agility to pull down its prey</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>None</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">None</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.1</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.1</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>0.2</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">0.2</td>
                     </tr>
                 </table>
             </figure>
@@ -1697,18 +1700,18 @@
                 <img src="./resources/icons/Jungle_Leech_icon.png" />
                 <figcaption>Jungle Leech</figcaption>
                 <content>Instead of seeking to pull down and drown its prey, it instead has the ability to jump and is highly persistent in its latch ability, draining food pips from it the player periodically unless forcefully detatched</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>None</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">None</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.2</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.2</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>0.2</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">0.2</td>
                     </tr>
                 </table>
             </figure>
@@ -1716,18 +1719,18 @@
                 <img src="./resources/icons/Pole_Plant_icon.png" />
                 <figcaption>Pole Mimic</figcaption>
                 <content>Subtly pulses to indicate its true nature, most noticable when entering a room, otherwise pulling Creatures that have grabbed them into their den. Typically found in a vertical oriention starting from the ground, although more rarely starting upside down from a roof or even horizontally.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.9</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.9</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.5</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.5</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">1</td>
                     </tr>
                 </table>
             </figure>
@@ -1735,18 +1738,18 @@
                 <img src="./resources/icons/Monster_Kelp_icon.png" />
                 <figcaption>Monster Kelp</figcaption>
                 <content>A leafy flexible arm that latches onto moving Creature within reach and pulls them inside their den. Can be bypassed by moving extremely slow past them.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>2.5</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">2.5</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.8</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.8</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -1754,18 +1757,18 @@
                 <img src="./resources/icons/Scavenger_icon.png" />
                 <figcaption>Scavenger</figcaption>
                 <content>Intelligent primate capable of using Rocks and Spears, trade, communication, and forming a beneficial or harmful relationship with the player</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>1.1</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">1.1</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>1.3</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">1.3</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>1.5</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">1.5</td>
                     </tr>
                 </table>
             </figure>
@@ -1773,18 +1776,18 @@
                 <img src="./resources/icons/Elite_Scavenger_icon.png" />
                 <figcaption>Elite Scavenger</figcaption>
                 <content>Advanced Scavenger with better weaponry, unique Vulture Masks, able to arc their throws and leap. Found mainly around the time of the Hunter, Artificer, and Spearmaster.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>2.2</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">2.2</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>1.3</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">1.3</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>3.5</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">3.5</td>
                     </tr>
                 </table>
             </figure>
@@ -1792,18 +1795,18 @@
                 <img src="./resources/icons/Chieftain_Scavenger_icon.png" />
                 <figcaption>Scavenger King</figcaption>
                 <content>Cheiftain of all Scavengers, possessing a unique mask, Red Centipede shells as armor, the Mark of Communication, and a citizen id drone</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>4</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">4</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>1.3</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">1.3</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>4</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">4</td>
                     </tr>
                 </table>
             </figure>
@@ -1811,18 +1814,18 @@
                 <img src="./resources/icons/Vulture_icon.png" />
                 <figcaption>Vulture</figcaption>
                 <content>Large aerial predator that swoops down from the air, capable of killing most land Creatures</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>8.5</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">8.5</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>3.5</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">3.5</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -1830,18 +1833,18 @@
                 <img src="./resources/icons/King_Vulture_icon.png" />
                 <figcaption>King Vulture</figcaption>
                 <content>A more elaborate Vulture with two retractable tusks that it uses as lazer-guided harpoons to grab and kill Creatures.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>12.5</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">12.5</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>6.5</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">6.5</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -1849,18 +1852,18 @@
                 <img src="./resources/icons/Miros_Bird_icon.png" />
                 <figcaption>Miros Bird</figcaption>
                 <content>Agile metallic scissor like legs and a sharp beak that grabs and kills most land Creatures. Can be temporarily blinded by Flash Bangs.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>7</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">7</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>2.75</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">2.75</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -1868,18 +1871,18 @@
                 <img src="./resources/icons/Miros_Vulture_icon.png" />
                 <figcaption>Miros Vulture</figcaption>
                 <content>Rare but highly deadly, with the flying ability of a Vulture and the beak of a Miros Bird. Periodically shoots lazer-guided explosives when hurt.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>20</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">20</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>5</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">5</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -1887,18 +1890,18 @@
                 <img src="./resources/icons/Grapple_Worm_icon.png" />
                 <figcaption>Grapple Worm</figcaption>
                 <content>Utility Creature; held in one arm to grapple onto surfaces and swing across gaps</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.3</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.3</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.3</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.3</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>1.2</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">1.2</td>
                     </tr>
                 </table>
             </figure>
@@ -1906,18 +1909,18 @@
                 <img src="./resources/icons/Lantern_Mouse_icon.png" />
                 <figcaption>Lantern Mouse</figcaption>
                 <content>Fragile and Skiddish Creature, often seen hanging from a roof suspended by some sort of retractable string tail. Emits light when alive.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.5</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.5</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.4</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.4</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">1</td>
                     </tr>
                 </table>
             </figure>
@@ -1925,18 +1928,18 @@
                 <img src="./resources/icons/Rain_Deer_icon.png" />
                 <figcaption>Rain Deer</figcaption>
                 <content>Long Legged Deer capable of bypassing the threat of Worm Grass, attracted by and eats given Spore Puffs, upon which they lay close to the ground for the player to hitch a ride on their antlers</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>200</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">200</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>8</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">8</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -1944,18 +1947,18 @@
                 <img src="./resources/icons/Eggbug_icon.png" />
                 <figcaption>Eggbug</figcaption>
                 <content>high agility, able to evade Spears thrown mid air. Drops the Eggbug Eggs that are attached to its body upon death</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.15</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.15</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.3</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.3</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>0.7</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">0.7</td>
                     </tr>
                 </table>
             </figure>
@@ -1963,18 +1966,18 @@
                 <img src="./resources/icons/Dropwig_icon.png" />
                 <figcaption>Dropwig</figcaption>
                 <content>Ambush Predator, climbing to and suspending itself from a roof, lying in wait to pounce Creatures that walk underneath. Often seen using objects as bait by carrying the item and dropping it upon settling onto its perch.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.95</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.95</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.6</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.6</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -1982,18 +1985,18 @@
                 <img src="./resources/icons/Adult_Noodlefly_icon.png" />
                 <figcaption>Adult Noodlefly</figcaption>
                 <content>Flying worm with wings. Will extend and stiffen a flaccid needle-like tongue upon itself or its young being threatened, before lunging in attempt to skewer the assailant.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.4</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.4</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>1.2</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">1.2</td>
                     </tr>
                 </table>
             </figure>
@@ -2001,18 +2004,18 @@
                 <img src="./resources/icons/Infant_Noodlefly_icon.png" />
                 <figcaption>Infant Noodlefly</figcaption>
                 <content>Smaller Noodlefly without the ability to defend itself. Can be picked up and eaten.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.2</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.2</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.4</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.4</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -2020,18 +2023,18 @@
                 <img src="./resources/icons/Jetfish_icon.png" />
                 <figcaption>Jetfish</figcaption>
                 <content>Aquatic Creature that allows for fast traversal through water upon the player grabbing onto it. Has a fondness for Blue Fruit, increasing reputation upon feeding. May harass disliked Creatures and even drown them.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.95</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.95</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.9</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.9</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">1</td>
                     </tr>
                 </table>
             </figure>
@@ -2039,18 +2042,18 @@
                 <img src="./resources/icons/Leviathan_icon.png" />
                 <figcaption>Leviathan</figcaption>
                 <content>Large mechanical Eel-like Creature that hangs out in large bodies of water and consumes prey with its inescapable mouth</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>1,000</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">1,000</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>1,000</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">1,000</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -2058,18 +2061,18 @@
                 <img src="./resources/icons/Overseer_icon.png" />
                 <figcaption>Overseer</figcaption>
                 <content>Purposed organism for the Iterators for use of reconnaissance and survelliance outside their Cans. Often seen projecting images and helping guide the player.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.9</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.9</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.5</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.5</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">1</td>
                     </tr>
                 </table>
             </figure>
@@ -2077,18 +2080,18 @@
                 <img src="./resources/icons/Firebug_icon.png" />
                 <figcaption>Firebug</figcaption>
                 <content>Similiar to the Eggbug, although will viciously latch onto and kill any Creature that attacks its eggs.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>1.4</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">1.4</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>1.3</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">1.3</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>4</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">4</td>
                     </tr>
                 </table>
             </figure>
@@ -2096,18 +2099,18 @@
                 <img src="./resources/icons/Inspector_icon.png" />
                 <figcaption>Inspector</figcaption>
                 <content>Purposed organism contained within an Iterator superstructure, mean't to defend other purposed organisms and attack any hostile foreign threats</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>1</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">1</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>5</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">5</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>None</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">None</td>
                     </tr>
                 </table>
             </figure>
@@ -2115,18 +2118,18 @@
                 <img src="./resources/icons/Yeek_icon.png" />
                 <figcaption>Yeek</figcaption>
                 <content>Frog Creature that can perform a large vertical leap, and may be held with both hands for the player to control and use these leaps. Found in OE and in the western most areas of LF & SB as Saint.</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>0.5</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">0.5</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.2</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.2</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>1</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">1</td>
                     </tr>
                 </table>
             </figure>
@@ -2134,18 +2137,18 @@
                 <img src="./resources/icons/Batfly_icon.png" />
                 <figcaption>Batfly</figcaption>
                 <content>Weak flying prey that can be killed by a thrown Rock or Skewered by a Spear to retrieve several at once</content>
-                <table>
-                    <tr>
-                        <td>Max Health</td>
-                        <td>None</td>
+                <table role="table">
+                    <tr role="row">
+                        <td role="cell">Max Health</td>
+                        <td role="cell">None</td>
                     </tr>
-                    <tr>
-                        <td>Stun Resistance</td>
-                        <td>0.2</td>
+                    <tr role="row">
+                        <td role="cell">Stun Resistance</td>
+                        <td role="cell">0.2</td>
                     </tr>
-                    <tr>
-                        <td>Instant Death Threshold</td>
-                        <td>0.15</td>
+                    <tr role="row">
+                        <td role="cell">Instant Death Threshold</td>
+                        <td role="cell">0.15</td>
                     </tr>
                 </table>
             </figure>
@@ -2209,18 +2212,18 @@
                     <img src="./resources/icons/Giant_Jellyfish_icon.png" />
                     <figcaption>Giant Jellyfish</figcaption>
                     <content>Stationary</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>2</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">2</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.6</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.6</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -2228,18 +2231,18 @@
                     <img src="./resources/icons/Stowaway_icon.png" />
                     <figcaption>Stowaway</figcaption>
                     <content>Ambush Predator</content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>0.8</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">0.8</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>2</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">2</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -2247,18 +2250,18 @@
                     <img src="./resources/icons/Guardian_icon.png" />
                     <figcaption>Guardian</figcaption>
                     <content></content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>10,000,000</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">10,000,000</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>10,000,000</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">10,000,000</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>None</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">None</td>
                         </tr>
                     </table>
                 </figure>
@@ -2271,18 +2274,18 @@
                     <img src="./resources/icons/Vulture_Grub_icon.png" />
                     <figcaption>Vulture Grub</figcaption>
                     <content></content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>0.3</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">0.3</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.3</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.3</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>0.6</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">0.6</td>
                         </tr>
                     </table>
                 </figure>
@@ -2295,18 +2298,18 @@
                     <img src="./resources/icons/Hazer_icon.png" />
                     <figcaption>Hazer</figcaption>
                     <content></content>
-                    <table>
-                        <tr>
-                            <td>Max Health</td>
-                            <td>0.3</td>
+                    <table role="table">
+                        <tr role="row">
+                            <td role="cell">Max Health</td>
+                            <td role="cell">0.3</td>
                         </tr>
-                        <tr>
-                            <td>Stun Resistance</td>
-                            <td>0.3</td>
+                        <tr role="row">
+                            <td role="cell">Stun Resistance</td>
+                            <td role="cell">0.3</td>
                         </tr>
-                        <tr>
-                            <td>Instant Death Threshold</td>
-                            <td>0.6</td>
+                        <tr role="row">
+                            <td role="cell">Instant Death Threshold</td>
+                            <td role="cell">0.6</td>
                         </tr>
                     </table>
                 </figure>
