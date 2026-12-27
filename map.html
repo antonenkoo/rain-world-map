@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Rain World Downpour Map</title>
     <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
 
@@ -14,7 +15,6 @@
           content="An online interactive map that includes every region and slugcat in Rain World: Downpour. - github.com/rain-world-downpour-map" />
     <link rel="stylesheet" href="./rw.css" />
     <link rel="stylesheet" href="./leaflet/leaflet.css" />
-    <link rel="stylesheet" href="./assistant.css" />
     <script src="./global.js"></script>
     <script src="./leaflet/leaflet.js"></script>
     <script src="./beziero.js"></script>
@@ -524,6 +524,8 @@
         }
     </style>
 
+    <!-- After the styles above, so that small screens can override them -->
+    <link rel="stylesheet" href="./assistant.css" />
 </head>
 
 <body>
@@ -551,13 +553,24 @@
     </div>
 
     <div class="side-panel right-panel rw-text">
-        <div>Слизнекот</div>
-        <form name="difficulty" class="difficulty-select" id="scug-selector">
-        </form>
-
-        <div>Слои</div>
-        <div id="layer-content" class="scroll-ish"></div>
+        <section id="scug-panel">
+            <div>Слизнекот</div>
+            <form name="difficulty" class="difficulty-select" id="scug-selector">
+            </form>
+        </section>
+        <section id="layer-panel">
+            <div>Слои</div>
+            <div id="layer-content" class="scroll-ish"></div>
+        </section>
     </div>
+
+    <!-- Small screens only: each button opens one panel from the bottom, see js/mobile.js -->
+    <nav id="tabs" class="rw-text" aria-label="Панели карты">
+        <button type="button" data-sheet="regions" aria-expanded="false"><small>Регион</small><span id="tab-region">…</span></button>
+        <button type="button" data-sheet="scugs" aria-expanded="false"><small>Слизнекот</small><img id="tab-scug" alt=""></button>
+        <button type="button" data-sheet="layers" aria-expanded="false"><small>Карта</small><span>Слои</span></button>
+        <button type="button" data-sheet="route" aria-expanded="false"><small>Путь</small><span>Маршрут</span></button>
+    </nav>
 
     <script src="./js/sources.js"></script>
     <script src="./js/regions.js"></script>
@@ -568,6 +581,7 @@
     <script src="./js/assistant.js"></script>
     <script src="./js/rooms.js"></script>
     <script src="./js/live.js"></script>
+    <script src="./js/mobile.js"></script>
 </body>
 
 </html>

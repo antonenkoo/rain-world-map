@@ -54,7 +54,8 @@
     }
     function routeButtons(i) {
         const a = el('button', { className: 'as-btn', textContent: 'Я здесь' }), b = el('button', { className: 'as-btn', textContent: 'Хочу сюда' });
-        a.onclick = () => { map.closePopup(); setEnds(i, to); }; b.onclick = () => { map.closePopup(); setEnds(from, i); };
+        const pick = (x, y) => { map.closePopup(); setEnds(x, y); document.dispatchEvent(new Event('routepicked')); };
+        a.onclick = () => pick(i, to); b.onclick = () => pick(from, i);
         return el('div', { className: 'as-row' }, a, b);
     }
     function drawItems() {
@@ -111,6 +112,7 @@
     function setEnds(a, b) { from = a; to = b; say(''); showRoute(); }
     function showRoute() {
         const box = $('as-route'); route = null; box.hidden = from == null && to == null;
+        document.dispatchEvent(new Event('routechange'));
         if (box.hidden) return drawRoute();
         const label = (i, t) => el('div', {}, el('span', { className: 'as-dim', textContent: t }), i == null ? 'выбери комнату' : `${roomName(i)} · ${regionName(world.index.rooms[i][1])}`);
         const clear = el('button', { className: 'as-btn', textContent: 'Убрать', onclick: () => setEnds(null, null) });
@@ -257,7 +259,12 @@
     map.on('zoomend', zoomClass); zoomClass();
     let timer; $('as-search').oninput = () => { clearTimeout(timer); timer = setTimeout(search, 120); };
     $('as-search').onkeydown = (e) => { if (e.key === 'Escape') $('as-results').hidden = true; };
-    map.on('contextmenu', (e) => { if (!world) return; const { lat, lng } = e.latlng; const i = world.index.rooms.findIndex((r) => r[1] === loadedRegion && lng >= r[2] && lng <= r[4] && lat >= r[3] && lat <= r[5]); if (i >= 0) L.popup().setLatLng(e.latlng).setContent(el('div', { className: 'rw-text' }, el('b', { textContent: roomName(i) }), routeButtons(i))).openOn(map); });
+    function roomCard(at, options) {
+        if (!world) return;
+        const { lat, lng } = at, i = world.index.rooms.findIndex((r) => r[1] === loadedRegion && lng >= r[2] && lng <= r[4] && lat >= r[3] && lat <= r[5]);
+        if (i >= 0) L.popup(options).setLatLng(at).setContent(el('div', { className: 'rw-text' }, el('b', { textContent: roomName(i) }), routeButtons(i))).openOn(map);
+    }
+    map.on('contextmenu', (e) => roomCard(e.latlng));
     // Called by js/live.js: where the player is right now. Returns the room on this map, or null if it is not known yet.
     // The map follows the player only into a new room, so another region can be looked at meanwhile. here(null) forgets the last room.
     let lastRoom = null;
@@ -275,5 +282,6 @@
         if (lastRoom !== roomName(i)) { lastRoom = roomName(i); if (from !== i) setEnds(i, to); goRoom(i); }
         return world.index.rooms[i];
     }
-    window.Assistant = { here, say, findShot, find: (q) => find(q), route: () => route, applySave, state: () => ({ slug, from: from == null ? null : roomName(from), to: to == null ? null : roomName(to), mode, counts: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.getLayers().length])) }), go: (a, b) => { const id = (n) => world.index.rooms.findIndex((r) => r[0] === n); setEnds(id(a), id(b)); } };
+    const routeBounds = () => L.featureGroup([...drawn.getLayers(), ...pins.getLayers()]).getBounds(); // the line and pins in the open region
+    window.Assistant = { here, say, roomCard, routeBounds, findShot, find: (q) => find(q), route: () => route, applySave, state: () => ({ slug, from: from == null ? null : roomName(from), to: to == null ? null : roomName(to), mode, counts: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.getLayers().length])) }), go: (a, b) => { const id = (n) => world.index.rooms.findIndex((r) => r[0] === n); setEnds(id(a), id(b)); } };
 })();
