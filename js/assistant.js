@@ -178,13 +178,69 @@
     }
     $('as-save').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { applySave(await f.text()); } catch (err) { say(err.message); } e.target.value = ''; };
 
+    // ---- find the place by a screenshot -----------------------------------------
+    let worker = null, shotId = 0, matchId = 0;
+    const waiting = {};
+    function matchShot(gray, w, h) {
+        if (!worker) {
+            worker = new Worker('./js/screens.js');
+            worker.onmessage = ({ data }) => { const p = waiting[data.id]; delete waiting[data.id]; if (p) data.error ? p.no(new Error(data.error)) : p.yes(data.hits); };
+            worker.onerror = () => { for (const id of Object.keys(waiting)) { waiting[id].no(new Error('worker')); delete waiting[id]; } worker = null; };
+        }
+        return new Promise((yes, no) => { const id = ++matchId; waiting[id] = { yes, no }; worker.postMessage({ id, gray, w, h }); });
+    }
+    async function findShot(file) {
+        const box = $('as-results'), mine = ++shotId, old = () => mine !== shotId; // old: a newer picture is being looked up
+        if (!world) return say('Подожди, данные карты ещё загружаются');
+        say('Ищу похожее место…');
+        let pic; try { pic = await createImageBitmap(file); } catch { return old() || say('Не получилось открыть эту картинку'); }
+        if (old()) return pic.close();
+        const k = Math.min(1, 683 / Math.max(pic.width, pic.height)), w = Math.max(1, Math.round(pic.width * k)), h = Math.max(1, Math.round(pic.height * k));
+        const ctx = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d', { willReadFrequently: true });
+        ctx.imageSmoothingQuality = 'high'; ctx.drawImage(pic, 0, 0, w, h); pic.close();
+        const px = ctx.getImageData(0, 0, w, h).data, gray = new Uint8Array(w * h);
+        for (let i = 0; i < gray.length; i++) gray[i] = (px[i * 4] * 299 + px[i * 4 + 1] * 587 + px[i * 4 + 2] * 114) / 1000;
+        let hits; try { hits = await matchShot(gray, w, h); } catch (e) { console.error(e); return old() || say('Поиск по картинке не сработал, попробуй ещё раз'); }
+        if (old()) return;
+        if (!hits.length) { box.hidden = true; return say('Похожих мест не нашлось. Попробуй кадр пошире, без сильной обрезки'); }
+        let rows; try { rows = await Promise.all(hits.map(async (hit) => {
+            const where = await placeOf(hit.room);
+            if (!where) return null;
+            const b = el('button', { className: 'as-hit' }, el('span', {}, hit.room, el('br'), el('small', { textContent: `${slugcats[where.slug].regions[where.region]}${where.slug === slug ? '' : ', у другого слизнекота'} · сходство ${Math.max(0, Math.round(hit.score * 100))}%` })));
+            b.onclick = () => openRoom(where.slug, hit.room, hit.at);
+            return b;
+        })); } catch (e) { console.error(e); return old() || say('Не удалось загрузить данные комнат, попробуй ещё раз'); }
+        if (old()) return;
+        say(''); box.hidden = false; $('as-search').value = '';
+        box.replaceChildren(el('div', { className: 'as-dim', textContent: hits[0].score < 0.5 ? 'Уверенного совпадения нет, вот самые похожие места.' : 'Похожие места, лучшее сверху. Если первое не то, проверь следующие.' }), ...rows.filter(Boolean));
+    }
+    async function placeOf(name) {
+        for (const s of [slug, ...Object.keys(slugcats).filter((x) => x !== slug)]) {
+            const r = (await getWorld(s)).index.rooms.find((x) => x[0] === name);
+            if (r) return { slug: s, region: r[1] };
+        }
+        return null;
+    }
+    let openNext = null;
+    function openRoom(s, name, at) {
+        const show = () => { const i = world.index.rooms.findIndex((r) => r[0] === name), r = world.index.rooms[i]; if (!r) return; goRoom(i, [r[2] + at[0], r[5] - at[1], el('div', { className: 'rw-text' }, el('b', { textContent: name }), el('div', { className: 'as-dim', textContent: regionName(r[1]) }), routeButtons(i))]); };
+        if (s === slug) show(); else { openNext = { slug: s, show }; selectDifficulty(s); }
+    }
+    const isPicture = (list) => [...(list || [])].find((f) => f.type.startsWith('image/'));
+    $('as-shot').onchange = (e) => { const f = e.target.files[0]; if (f) findShot(f); e.target.value = ''; };
+    document.addEventListener('paste', (e) => { const f = isPicture(e.clipboardData?.files); if (f && !(e.target.id === 'as-search' && e.clipboardData.types.includes('text/plain'))) { e.preventDefault(); findShot(f); } });
+    const hasFiles = (e) => e.dataTransfer?.types.includes('Files');
+    document.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
+    document.addEventListener('drop', (e) => { if (!hasFiles(e)) return; e.preventDefault(); const f = isPicture(e.dataTransfer?.files); if (f) findShot(f); else if (e.dataTransfer?.files.length) say('Это не картинка'); });
+
     // ---- start -----------------------------------------------------------------
     async function onRegion() {
         const wanted = difficulty;
         try {
-            if (slug !== difficulty) { const s = difficulty, w = await getWorld(s); if (s !== difficulty) return; const keep = world && from != null ? roomName(from) : null; world = w; slug = s; from = to = null; map.closePopup(); say(save ? summary() : ''); if (save && save.slugcats[s]) from = w.index.rooms.findIndex((r) => r[0].toUpperCase() === save.slugcats[s].den.toUpperCase()); else if (keep) from = w.index.rooms.findIndex((r) => r[0] === keep); if (from < 0) from = null; showRoute(); search(); }
+            if (slug !== difficulty) { const s = difficulty, w = await getWorld(s); if (s !== difficulty) return; const keep = world && from != null ? roomName(from) : null; world = w; slug = s; from = to = null; map.closePopup(); say(save ? summary() : ''); if (save && save.slugcats[s]) from = w.index.rooms.findIndex((r) => r[0].toUpperCase() === save.slugcats[s].den.toUpperCase()); else if (keep) from = w.index.rooms.findIndex((r) => r[0] === keep); if (from < 0) from = null; showRoute(); if ($('as-search').value) search(); }
             drawItems(); showPoint();
-        } catch (e) { if (wanted !== difficulty) return; map.closePopup(); $('as-results').hidden = true; world = null; slug = null; from = to = null; for (const g of Object.values(groups)) g.clearLayers(); showRoute(); say('Не удалось загрузить данные для поиска и маршрутов'); console.error(e); }
+            if (openNext) { const next = openNext; openNext = null; if (next.slug === slug) next.show(); }
+        } catch (e) { if (wanted !== difficulty) return; openNext = null; map.closePopup(); $('as-results').hidden = true; world = null; slug = null; from = to = null; for (const g of Object.values(groups)) g.clearLayers(); showRoute(); say('Не удалось загрузить данные для поиска и маршрутов'); console.error(e); }
     }
     fetch('./data/layers.json').then((r) => r.json()).then((l) => {
         layers = l; const on = store.get('layers', ['pearls', 'tokens', 'echoes', 'shelters', 'gates']);
@@ -200,5 +256,5 @@
     let timer; $('as-search').oninput = () => { clearTimeout(timer); timer = setTimeout(search, 120); };
     $('as-search').onkeydown = (e) => { if (e.key === 'Escape') $('as-results').hidden = true; };
     map.on('contextmenu', (e) => { if (!world) return; const { lat, lng } = e.latlng; const i = world.index.rooms.findIndex((r) => r[1] === loadedRegion && lng >= r[2] && lng <= r[4] && lat >= r[3] && lat <= r[5]); if (i >= 0) L.popup().setLatLng(e.latlng).setContent(el('div', { className: 'rw-text' }, el('b', { textContent: roomName(i) }), routeButtons(i))).openOn(map); });
-    window.Assistant = { find: (q) => find(q), route: () => route, applySave, state: () => ({ slug, from: from == null ? null : roomName(from), to: to == null ? null : roomName(to), mode, counts: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.getLayers().length])) }), go: (a, b) => { const id = (n) => world.index.rooms.findIndex((r) => r[0] === n); setEnds(id(a), id(b)); } };
+    window.Assistant = { findShot, find: (q) => find(q), route: () => route, applySave, state: () => ({ slug, from: from == null ? null : roomName(from), to: to == null ? null : roomName(to), mode, counts: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.getLayers().length])) }), go: (a, b) => { const id = (n) => world.index.rooms.findIndex((r) => r[0] === n); setEnds(id(a), id(b)); } };
 })();
