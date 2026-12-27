@@ -5,12 +5,12 @@ using System.Text;
 using System.Threading;
 using BepInEx;
 
-// Draft, not yet run in the game. It only reads the state of the game and changes nothing in it.
+// Not yet run in the game. It only reads the state of the game and changes nothing in it.
 [BepInPlugin("rwmap_position", "Map Position", "0.1.0")]
 public class MapPosition : BaseUnityPlugin
 {
     const string Address = "http://127.0.0.1:27186/";
-    static readonly string[] Pages = { "https://antonenkoo.github.io", "http://127.0.0.1:8137", "http://localhost:8137" };
+    static readonly string[] Pages = { "https://antonenkoo.github.io", "http://127.0.0.1:8000", "http://localhost:8000" };
 
     // Written by the game thread, read by the server thread. Strings are replaced whole, so no lock is needed.
     volatile string answer = "{\"playing\":false}";

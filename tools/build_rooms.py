@@ -3,7 +3,7 @@
 
     python3 tools/build_rooms.py "<game>/RainWorld_Data/StreamingAssets" [ROOM ...]      (needs numpy and pillow)
 
-The pictures are game art by Videocult, so rooms/ is not part of this repository.
+The pictures are game art by Videocult. They are published in antonenkoo/rain-world-rooms, not in this repository.
 """
 import functools, json, os, re, sys
 from concurrent.futures import ProcessPoolExecutor

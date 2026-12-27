@@ -1,7 +1,8 @@
-// Sharp room pictures rendered from the game files (tools/build_rooms.py). Without them the map keeps its usual tiles.
+// Sharp room pictures rendered from the game files (tools/build_rooms.py). They live in the repository rain-world-rooms.
+// If they cannot be loaded, the map keeps its usual tiles.
 (function () {
     'use strict';
-    const BASE = './rooms/', W = 1366, H = 768;
+    const BASE = 'https://antonenkoo.github.io/rain-world-rooms/', W = 1366, H = 768;
     const layer = L.layerGroup(), shown = new Map();
     let cams = null, enabled = remember() !== 'off';
 

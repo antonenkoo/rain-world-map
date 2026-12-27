@@ -2,6 +2,7 @@
   "id": "rwmap_position",
   "name": "Map Position",
   "version": "0.1.0",
+  "target_game_version": "v1.11.8",
   "authors": "antonenkoo",
   "description": "Tells the interactive map in your browser where you are. Answers only on this computer.",
   "requirements": []
