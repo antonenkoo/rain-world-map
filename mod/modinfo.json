@@ -1,0 +1,8 @@
+{
+  "id": "rwmap_position",
+  "name": "Map Position",
+  "version": "0.1.0",
+  "authors": "antonenkoo",
+  "description": "Tells the interactive map in your browser where you are. Answers only on this computer.",
+  "requirements": []
+}

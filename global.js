@@ -398,7 +398,7 @@ const decorative_placed_object_icons = {
     "SpotLight": "Spot_Light_icon",
     "CorruptionDarkness": "Corruption_Darkness_icon",
     "SSLightRod": "SS_Light_Rod_icon",
-    "DeadSeedCob": "Dead_Seed_Cob_icon",
+    "DeadSeedCob": "Dead_Popcorn_Plant_icon",
     "CosmeticSlimeMold": "Cosmetic_Slime_Mold_icon",
     "CosmeticSlimeMold2": "Cosmetic_Slime_Mold_2_icon",
     "CustomDecal": "Custom_Decal_icon",
