@@ -262,10 +262,11 @@
     // The map follows the player only into a new room, so another region can be looked at meanwhile. here(null) forgets the last room.
     let lastRoom = null;
     function here(s, name) {
+        if (s == null) { lastRoom = null; return null; }
         if (s !== slug) {
             lastRoom = null;
-            if (s && s !== difficulty) selectDifficulty(s);
-            else if (s && failedAt && Date.now() - failedAt > 5000) onRegion();
+            if (s !== difficulty) selectDifficulty(s);
+            else if (failedAt && Date.now() - failedAt > 5000) onRegion();
             return null;
         }
         const same = world.index.rooms.flatMap((r, i) => (r[0].toUpperCase() === name.toUpperCase() ? [i] : []));

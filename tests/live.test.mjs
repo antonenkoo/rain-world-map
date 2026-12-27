@@ -60,3 +60,13 @@ test('live position: fast clicks leave one polling loop', async () => {
   p.click(); p.click(); p.click(); ready(); await p.settle(); await p.settle();
   assert.equal(p.polls, 1);
 });
+
+test('here() before the map data is loaded and after a failed load', () => {
+  const code = read('js/assistant.js').match(/let lastRoom = null;\n    function here[\s\S]*?\n    }\n/)[0];
+  const context = vm.createContext({ slug: null, world: null, difficulty: 'white', failedAt: 0, retries: 0, onRegion() { context.retries++; } });
+  vm.runInContext(code, context);
+  assert.equal(context.here(null), null);
+  assert.equal(context.here('white', 'SU_C04'), null); assert.equal(context.retries, 0);
+  context.failedAt = 1;
+  assert.equal(context.here('white', 'SU_C04'), null); assert.equal(context.retries, 1);
+});
