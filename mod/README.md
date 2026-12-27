@@ -31,4 +31,4 @@
 dotnet build mod/src -c Release -p:Game="<папка Rain World>"
 ```
 
-Готовая библиотека появится в `mod/plugins`. Для установки нужны только `modinfo.json` и `plugins`, папка `src` игре не нужна.
+Готовая библиотека появится в `mod/plugins`. Создай папку `rwmap_position` и положи в неё `mod/modinfo.json` и папку `mod/plugins`: это и есть папка для установки. Готовой сборки в репозитории пока нет.

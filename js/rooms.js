@@ -21,7 +21,7 @@
             }
         }
         for (const [key, img] of shown) if (!want.has(key)) { layer.removeLayer(img); shown.delete(key); }
-        for (const [key, [file, box]] of want) if (!shown.has(key)) { const img = L.imageOverlay(BASE + encodeURIComponent(file) + '.webp', box, { pane: 'rooms' }); shown.set(key, img); layer.addLayer(img); }
+        for (const [key, [file, box]] of want) if (!shown.has(key)) { const img = L.imageOverlay(BASE + encodeURIComponent(file) + '.webp', box, { pane: 'rooms' }); img.on('error', () => { layer.removeLayer(img); if (shown.get(key) === img) shown.delete(key); }); shown.set(key, img); layer.addLayer(img); }
     }
     map.createPane('rooms').style.zIndex = 250; // above the tiles, below lines and icons
     map.getPane('rooms').style.pointerEvents = 'none';
