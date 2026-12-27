@@ -2,3 +2,5 @@
 .vs/
 .vscode/
 rooms/
+mod/plugins/
+mod/src/obj/

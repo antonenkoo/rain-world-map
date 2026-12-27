@@ -191,7 +191,8 @@
     }
     async function findShot(file) {
         const box = $('as-results'), mine = ++shotId, old = () => mine !== shotId; // old: a newer picture is being looked up
-        if (!world) return say('Подожди, данные карты ещё загружаются');
+        if (!world) return say(failedAt ? 'Данные карты не загрузились, обнови страницу' : 'Подожди, данные карты ещё загружаются');
+        const typed = $('as-search').value;
         say('Ищу похожее место…');
         let pic; try { pic = await createImageBitmap(file); } catch { return old() || say('Не получилось открыть эту картинку'); }
         if (old()) return pic.close();
@@ -211,7 +212,7 @@
             return b;
         })); } catch (e) { console.error(e); return old() || say('Не удалось загрузить данные комнат, попробуй ещё раз'); }
         if (old()) return;
-        say(''); box.hidden = false; $('as-search').value = '';
+        say(''); box.hidden = false; if ($('as-search').value === typed) $('as-search').value = '';
         box.replaceChildren(el('div', { className: 'as-dim', textContent: hits[0].score < 0.5 ? 'Уверенного совпадения нет, вот самые похожие места.' : 'Похожие места, лучшее сверху. Если первое не то, проверь следующие.' }), ...rows.filter(Boolean));
     }
     async function placeOf(name) {
@@ -234,13 +235,14 @@
     document.addEventListener('drop', (e) => { if (!hasFiles(e)) return; e.preventDefault(); const f = isPicture(e.dataTransfer?.files); if (f) findShot(f); else if (e.dataTransfer?.files.length) say('Это не картинка'); });
 
     // ---- start -----------------------------------------------------------------
+    let failedAt = 0;
     async function onRegion() {
-        const wanted = difficulty;
+        const wanted = difficulty; failedAt = 0;
         try {
             if (slug !== difficulty) { const s = difficulty, w = await getWorld(s); if (s !== difficulty) return; const keep = world && from != null ? roomName(from) : null; world = w; slug = s; from = to = null; map.closePopup(); say(save ? summary() : ''); if (save && save.slugcats[s]) from = w.index.rooms.findIndex((r) => r[0].toUpperCase() === save.slugcats[s].den.toUpperCase()); else if (keep) from = w.index.rooms.findIndex((r) => r[0] === keep); if (from < 0) from = null; showRoute(); if ($('as-search').value) search(); }
             drawItems(); showPoint();
             if (openNext) { const next = openNext; openNext = null; if (next.slug === slug) next.show(); }
-        } catch (e) { if (wanted !== difficulty) return; openNext = null; map.closePopup(); $('as-results').hidden = true; world = null; slug = null; from = to = null; for (const g of Object.values(groups)) g.clearLayers(); showRoute(); say('Не удалось загрузить данные для поиска и маршрутов'); console.error(e); }
+        } catch (e) { if (wanted !== difficulty) return; failedAt = Date.now(); openNext = null; map.closePopup(); $('as-results').hidden = true; world = null; slug = null; from = to = null; for (const g of Object.values(groups)) g.clearLayers(); showRoute(); say('Не удалось загрузить данные для поиска и маршрутов'); console.error(e); }
     }
     fetch('./data/layers.json').then((r) => r.json()).then((l) => {
         layers = l; const on = store.get('layers', ['pearls', 'tokens', 'echoes', 'shelters', 'gates']);
@@ -256,5 +258,22 @@
     let timer; $('as-search').oninput = () => { clearTimeout(timer); timer = setTimeout(search, 120); };
     $('as-search').onkeydown = (e) => { if (e.key === 'Escape') $('as-results').hidden = true; };
     map.on('contextmenu', (e) => { if (!world) return; const { lat, lng } = e.latlng; const i = world.index.rooms.findIndex((r) => r[1] === loadedRegion && lng >= r[2] && lng <= r[4] && lat >= r[3] && lat <= r[5]); if (i >= 0) L.popup().setLatLng(e.latlng).setContent(el('div', { className: 'rw-text' }, el('b', { textContent: roomName(i) }), routeButtons(i))).openOn(map); });
-    window.Assistant = { findShot, find: (q) => find(q), route: () => route, applySave, state: () => ({ slug, from: from == null ? null : roomName(from), to: to == null ? null : roomName(to), mode, counts: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.getLayers().length])) }), go: (a, b) => { const id = (n) => world.index.rooms.findIndex((r) => r[0] === n); setEnds(id(a), id(b)); } };
+    // Called by js/live.js: where the player is right now. Returns the room on this map, or null if it is not known yet.
+    // The map follows the player only into a new room, so another region can be looked at meanwhile. here(null) forgets the last room.
+    let lastRoom = null;
+    function here(s, name) {
+        if (s == null) { lastRoom = null; return null; }
+        if (s !== slug) {
+            lastRoom = null;
+            if (s !== difficulty) selectDifficulty(s);
+            else if (failedAt && Date.now() - failedAt > 5000) onRegion();
+            return null;
+        }
+        const same = world.index.rooms.flatMap((r, i) => (r[0].toUpperCase() === name.toUpperCase() ? [i] : []));
+        if (!same.length) { lastRoom = null; return null; }
+        const i = same.find((x) => world.index.rooms[x][1] === region) ?? same[0];
+        if (lastRoom !== roomName(i)) { lastRoom = roomName(i); if (from !== i) setEnds(i, to); goRoom(i); }
+        return world.index.rooms[i];
+    }
+    window.Assistant = { here, say, findShot, find: (q) => find(q), route: () => route, applySave, state: () => ({ slug, from: from == null ? null : roomName(from), to: to == null ? null : roomName(to), mode, counts: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.getLayers().length])) }), go: (a, b) => { const id = (n) => world.index.rooms.findIndex((r) => r[0] === n); setEnds(id(a), id(b)); } };
 })();

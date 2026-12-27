@@ -60,6 +60,22 @@ def gate_locks(game):
     return locks
 
 
+def room_origins(game, names):
+    """For a point (x, y) in game pixels: map x = room left + dx + x, map y = room top + dy + y.
+    -7 and 24 were measured: they fit all 332 placed objects that are alone of their kind in a room."""
+    out = {}
+    for base in ('world', 'mods/moreslugcats/world'):
+        for path in glob.glob(f'{game}/{base}/*-rooms/*.txt') + glob.glob(f'{game}/{base}/gates/*.txt'):
+            name = names.get(os.path.basename(path)[:-4].upper())
+            if not name:
+                continue
+            lines = open(path, encoding='utf-8').read().split('\n')
+            height = int(re.match(r'\d+\*(\d+)', lines[1])[1])
+            cams = [[float(v) for v in c.split(',')] for c in lines[3].strip().split('|')]
+            out[name] = [round(-min(c[0] for c in cams) - 7), round(min(c[1] for c in cams) - height * 20 + 24)]
+    return dict(sorted(out.items()))
+
+
 def details(props):
     data = props.get('data')
     return data if isinstance(data, dict) else {}  # a few objects store a bare list
@@ -181,12 +197,18 @@ def main():
                     [(s, r) for s in slugcats for r in slugcats[s]['regions']]))
     links, locks = world_links(args.game), gate_locks(args.game)
     print(len(links), 'links and', len(locks), 'gate locks in the game files')
+    names = {}
     for slug, info in slugcats.items():
         stats = collections.Counter()
         out = build(slug, info, sources, args.cache, layer_of, links, locks, stats)
         with open(f'{ROOT}/data/index/{slug}.json', 'w', encoding='utf-8') as f:
             json.dump(out, f, ensure_ascii=False, separators=(',', ':'))
+        names.update({r[0].upper(): r[0] for r in out['rooms']})
         print(slug, {k: len(v) for k, v in out.items()}, dict(stats))
+    origins = room_origins(args.game, names)
+    with open(f'{ROOT}/data/origins.json', 'w', encoding='utf-8') as f:
+        json.dump(origins, f, separators=(',', ':'))
+    print(len(origins), 'room origins of', len(names))
 
 
 if __name__ == '__main__':

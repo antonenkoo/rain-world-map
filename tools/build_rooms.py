@@ -95,6 +95,11 @@ def render(path):
     haze = np.clip(layer * (1 - pal[0, 9, 0] / 255) / 30, 0, 1)[..., None]
     color = color * (1 - haze) + pal[0, 1] * haze
     color[sky] = pal[0, 0]
+    # Rooms that are dark in the game would be a black box on the map, so they get a soft light by depth.
+    dark = 1 - np.percentile(color.max(2), 97) / 70
+    if dark > 0:
+        light = np.where(sky, 100, 8 + layer * 2.6 + np.where(lit, 14, 0) + (2 - row) * 5)
+        color = color + dark * light[..., None] * np.array([.92, .97, 1.08])
     return Image.fromarray(np.clip(color, 0, 255).astype(np.uint8))
 
 
