@@ -12,26 +12,60 @@
         $('as-results').hidden = true;
         open(document.body.dataset.sheet === sheet ? null : sheet);
     };
-    map.on('click dragstart popupopen', () => open(null));
-    $('as-search').addEventListener('focus', () => open(null));
+    map.on('dragstart popupopen', () => open(null));
+    $('as-search').addEventListener('focus', () => {
+        open(null);
+        if ($('as-results').hidden && $('as-search').value) $('as-search').dispatchEvent(new Event('input')); // show the results again
+    });
+    for (const id of ['as-shot', 'as-save']) $(id).addEventListener('change', () => open(null));
+    document.addEventListener('paste', () => open(null));
+    window.addEventListener('popstate', () => open(null));
     for (const id of ['region-select', 'scug-selector']) $(id).addEventListener('click', (e) => { if (e.target.tagName === 'INPUT') open(null); });
     $('as-route').addEventListener('click', (e) => { if (e.target.classList.contains('room')) open(null); });
     document.addEventListener('routepicked', () => {
         if (!smallScreen.matches) return;
         open('route');
-        const line = window.Assistant.routeBounds(), pad = barPadding();
-        if (window.Assistant.route() && line.isValid()) map.fitBounds(line, { ...pad, paddingBottomRight: [50, $('as-route').offsetHeight + pad.paddingBottomRight[1]], paddingTopLeft: [50, pad.paddingTopLeft[1]], maxZoom: -3 });
+        if (!window.Assistant.route()) return;
+        const line = window.Assistant.routeBounds(), box = $('as-route'), aside = box.offsetWidth < innerWidth * 0.6;
+        if (line.isValid()) map.fitBounds(line, { ...barPadding(68, aside ? box.offsetWidth + 50 : 50, aside ? 76 : box.offsetHeight + 76, 50), maxZoom: -3 });
     });
     const routeTab = tabs.find((t) => t.dataset.sheet === 'route');
     const showRouteTab = () => { const none = $('as-route').hidden; routeTab.classList.toggle('empty', none); if (none && document.body.dataset.sheet === 'route') open(null); };
     document.addEventListener('routechange', showRouteTab); showRouteTab();
 
-    // A finger has no right click: a tap on a room shows its card.
+    // A finger has no right click: a tap on a room shows its card, on small screens right above the buttons.
     const touch = window.matchMedia('(pointer: coarse)');
+    let tapped = null; // the room layer hears a click before the map does
+    function showCard(at, layer) {
+        const card = window.Assistant.roomCard(at, layer && layer.feature.properties.name);
+        if (!card) return open(null);
+        if (smallScreen.matches) { map.closePopup(); $('room-card').replaceChildren(card); open('room'); }
+        else L.popup({ autoPan: !layer }).setLatLng(layer ? layer.getBounds().getCenter() : at).setContent(card).openOn(map);
+    }
+    // From far away a room is a few pixels high, so a finger may miss it: take the nearest one within 24 px.
+    function nearest(at) {
+        let best = null, least = 24;
+        for (const l of roomsLayer.getLayers()) {
+            const b = l.getBounds(), a = map.latLngToContainerPoint(b.getNorthWest()), c = map.latLngToContainerPoint(b.getSouthEast());
+            const d = Math.hypot(Math.max(a.x - at.x, 0, at.x - c.x), Math.max(a.y - at.y, 0, at.y - c.y));
+            if (d < least) { least = d; best = l; }
+        }
+        return best;
+    }
+    map.on('click', (e) => {
+        let layer = tapped; tapped = null;
+        if (!smallScreen.matches && !touch.matches) return;
+        const sheet = document.body.dataset.sheet;
+        if (!layer && sheet && sheet !== 'room') return open(null); // this tap only closes the panel
+        if (!layer && touch.matches && roomsLayer) { layer = nearest(e.containerPoint); if (layer) focusRoom(layer); }
+        showCard(e.latlng, layer);
+    });
+    map.on('contextmenu', (e) => { if (smallScreen.matches) showCard(e.latlng); });
     function onRegion() {
         $('tab-region').textContent = slugcats[loadedDifficulty].regions[loadedRegion] || loadedRegion;
-        $('tab-scug').src = `./resources/icons/${icon_by_name[loadedDifficulty] || '72_unknown'}.png`;
-        roomsLayer.on('click', (e) => { if (touch.matches) window.Assistant.roomCard(e.latlng, { autoPan: false }); });
+        Object.assign($('tab-scug'), { src: `./resources/icons/${icon_by_name[loadedDifficulty] || '72_unknown'}.png`, alt: loadedDifficulty });
+        if (document.body.dataset.sheet === 'room') open(null);
+        roomsLayer.on('click', (e) => { tapped = e.layer; });
     }
     document.addEventListener('regionloaded', onRegion); if (loadedRegion) onRegion();
     L.Popup.mergeOptions({ autoPanPaddingTopLeft: [10, 72], autoPanPaddingBottomRight: [10, 72] });

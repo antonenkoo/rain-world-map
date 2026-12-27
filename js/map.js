@@ -20,7 +20,7 @@ for (const slugcatName in slugcats) {
     }
     html += `
 <label class="difficulty-btn">
-    <input type="radio" class="rw-ui" name="difficulties" onclick="selectDifficulty('${slugcatName}','${tospawn}');" value="${slugcatName}" autocomplete="off">
+    <input type="radio" class="rw-ui" name="difficulties" aria-label="${slugcatName}" onclick="selectDifficulty('${slugcatName}','${tospawn}');" value="${slugcatName}" autocomplete="off">
     <img src="./resources/icons/${icon}.png">
 </label>`;
     document.getElementById('scug-selector').innerHTML = html;
@@ -251,7 +251,7 @@ function focusRoom(e) {
         });
     focusedRoom = e;
     console.log(focusedRoom.feature.properties.name + " focused")
-    map.fitBounds(e.getBounds(), barPadding());
+    map.fitBounds(e.getBounds(), barPadding(68, 8, 132, 8)); // the room card is above the buttons
     updateHilight(); // might not move
     focusedRoom.setStyle(
         {
@@ -282,14 +282,17 @@ function resetFocus() {
     pushState(true); // no navigation so no zoom change
 }
 
-// Small screens have a search bar at the top and buttons at the bottom, see js/mobile.js
-var smallScreen = window.matchMedia('(max-width: 900px), (max-height: 500px)');
-function barPadding() {
-    return smallScreen.matches ? { paddingTopLeft: [8, 68], paddingBottomRight: [8, 68] } : {};
+// Small screens have a search bar at the top and buttons at the bottom, see js/mobile.js. The same condition is in assistant.css.
+var smallScreen = window.matchMedia('(max-width: 900px), (max-height: 500px) and (pointer: coarse)');
+// Keeps the shown place clear of the bars. On a very low screen the bars get less, so that the map keeps some room.
+function barPadding(top, right, bottom, left) {
+    if (!smallScreen.matches) return {};
+    const size = map.getSize(), y = Math.min(1, size.y * 0.7 / (top + bottom)), x = Math.min(1, size.x * 0.7 / (left + right));
+    return { paddingTopLeft: [left * x, top * y], paddingBottomRight: [right * x, bottom * y] };
 }
 // The whole region on a small screen, the usual start point on a large one
 function homeView() {
-    if (smallScreen.matches && roomsLayer) map.fitBounds(roomsLayer.getBounds(), { ...barPadding(), animate: false });
+    if (smallScreen.matches && roomsLayer) map.fitBounds(roomsLayer.getBounds(), { ...barPadding(68, 8, 68, 8), animate: false });
     else map.setView([0, 0], -5);
 }
 

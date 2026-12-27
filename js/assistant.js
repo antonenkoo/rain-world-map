@@ -259,12 +259,12 @@
     map.on('zoomend', zoomClass); zoomClass();
     let timer; $('as-search').oninput = () => { clearTimeout(timer); timer = setTimeout(search, 120); };
     $('as-search').onkeydown = (e) => { if (e.key === 'Escape') $('as-results').hidden = true; };
-    function roomCard(at, options) {
-        if (!world) return;
-        const { lat, lng } = at, i = world.index.rooms.findIndex((r) => r[1] === loadedRegion && lng >= r[2] && lng <= r[4] && lat >= r[3] && lat <= r[5]);
-        if (i >= 0) L.popup(options).setLatLng(at).setContent(el('div', { className: 'rw-text' }, el('b', { textContent: roomName(i) }), routeButtons(i))).openOn(map);
+    function roomCard(at, name) {
+        if (!world) return null;
+        const { lat, lng } = at, i = world.index.rooms.findIndex((r) => r[1] === loadedRegion && (name ? r[0] === name : lng >= r[2] && lng <= r[4] && lat >= r[3] && lat <= r[5]));
+        return i < 0 ? null : el('div', { className: 'rw-text' }, el('b', { textContent: roomName(i) }), routeButtons(i));
     }
-    map.on('contextmenu', (e) => roomCard(e.latlng));
+    map.on('contextmenu', (e) => { const card = !smallScreen.matches && roomCard(e.latlng); if (card) L.popup().setLatLng(e.latlng).setContent(card).openOn(map); });
     // Called by js/live.js: where the player is right now. Returns the room on this map, or null if it is not known yet.
     // The map follows the player only into a new room, so another region can be looked at meanwhile. here(null) forgets the last room.
     let lastRoom = null;
