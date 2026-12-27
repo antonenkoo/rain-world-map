@@ -20,7 +20,7 @@
         if (!smallScreen.matches) return;
         open('route');
         const line = window.Assistant.routeBounds(), pad = barPadding();
-        if (line.isValid()) map.fitBounds(line, { ...pad, paddingBottomRight: [50, $('as-route').offsetHeight + pad.paddingBottomRight[1]], paddingTopLeft: [50, pad.paddingTopLeft[1]], maxZoom: -3 });
+        if (window.Assistant.route() && line.isValid()) map.fitBounds(line, { ...pad, paddingBottomRight: [50, $('as-route').offsetHeight + pad.paddingBottomRight[1]], paddingTopLeft: [50, pad.paddingTopLeft[1]], maxZoom: -3 });
     });
     const routeTab = tabs.find((t) => t.dataset.sheet === 'route');
     const showRouteTab = () => { const none = $('as-route').hidden; routeTab.classList.toggle('empty', none); if (none && document.body.dataset.sheet === 'route') open(null); };
