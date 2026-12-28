@@ -250,8 +250,9 @@
             }
 
         .index-sidebar {
+            box-sizing: border-box;
             height: 100%;
-            width: 12%;
+            width: calc(12% + 16px);
             display: flex;
             flex-direction: column;
             padding: 8px;
@@ -277,6 +278,9 @@
         }
 
         #sidenav a {
+            hyphens: auto;
+            -webkit-hyphens: auto;
+            overflow-wrap: anywhere;
             text-decoration: none;
             display: block;
             padding: 2px 1px 1px 16px;
@@ -309,7 +313,7 @@
         /* Phones: the side menu becomes a block of links above the index */
         @media (max-width: 900px) {
             .rw-title { font-size: clamp(2.6rem, 15vw, 5rem); }
-            #main-menu { width: 100%; padding: 32px 12px 16px; box-sizing: border-box; }
+            #main-menu { width: 100%; padding: 60px 12px 16px; box-sizing: border-box; }
             #scuglist-group > div { width: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
             .difficulty-btn { width: 52px; height: 52px; margin: 0; }
             .index-sidebar { position: static !important; width: auto; height: auto; padding: 12px; }

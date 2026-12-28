@@ -155,7 +155,7 @@
         drawn.clearLayers(); pins.clearLayers();
         if (!world) return;
         const pin = (i, text, color) => { if (i == null || world.index.rooms[i][1] !== loadedRegion) return; const r = world.index.rooms[i]; L.marker([(r[3] + r[5]) / 2, (r[2] + r[4]) / 2], { interactive: false, icon: L.divIcon({ className: 'as-pin', html: text, iconSize: null }) }).addTo(pins).getElement().style.background = color; };
-        pin(from, tr('Я здесь', 'I am here'), '#8ef08e'); pin(to, tr('Сюда', 'Here'), '#ffd75e');
+        pin(from, tr('Я здесь', 'I am here'), '#8ef08e'); pin(to, tr('Сюда', 'Go here'), '#ffd75e');
         if (!route || !route.points) return;
         let line = [];
         const flush = () => { if (line.length > 1) { L.polyline(line, { color: '#000', weight: 8, opacity: .6, interactive: false }).addTo(drawn); L.polyline(line, { color: '#ffd75e', weight: 4, interactive: false }).addTo(drawn); } line = []; };
@@ -246,15 +246,20 @@
         const wanted = difficulty; failedAt = 0;
         try {
             if (slug !== difficulty) { const s = difficulty, w = await getWorld(s); if (s !== difficulty) return; const keep = world && from != null ? roomName(from) : null; world = w; slug = s; from = to = null; map.closePopup(); say(save ? summary() : ''); if (save && save.slugcats[s]) from = w.index.rooms.findIndex((r) => r[0].toUpperCase() === save.slugcats[s].den.toUpperCase()); else if (keep) from = w.index.rooms.findIndex((r) => r[0] === keep); if (from < 0) from = null; showRoute(); if ($('as-search').value) search(); }
-            drawItems(); showPoint(); restoreEnds();
+            drawItems(); showPoint(); restore();
             if (openNext) { const next = openNext; openNext = null; if (next.slug === slug) next.show(); }
         } catch (e) { if (wanted !== difficulty) return; failedAt = Date.now(); openNext = null; map.closePopup(); $('as-results').hidden = true; world = null; slug = null; from = to = null; for (const g of Object.values(groups)) g.clearLayers(); showRoute(); say(tr('Не удалось загрузить данные для поиска и маршрутов', 'Could not load the data for search and routes')); console.error(e); }
     }
-    // The page reloads to change the language: keep the chosen route.
-    document.addEventListener('languagechange', () => { try { if (from != null || to != null) sessionStorage.setItem('rwmap.ends', JSON.stringify([slug, from, to])); } catch { /* private mode */ } });
-    function restoreEnds() {
-        let ends; try { ends = JSON.parse(sessionStorage.getItem('rwmap.ends')); sessionStorage.removeItem('rwmap.ends'); } catch { /* private mode */ }
-        if (ends && ends[0] === slug) setEnds(ends[1], ends[2]);
+    // The page reloads to change the language: keep the route, the save and the layers for the next load of this tab.
+    const mapLayers = () => [roomsLayer, roomNames, connectionsLayer, geometryLayer, densLayer, placedObjectsLayer, tileNodesLayer, roomTagsLayer, batMigrationBlockagesLayer];
+    document.addEventListener('languagechange', () => { try { sessionStorage.setItem('rwmap.keep', JSON.stringify({ slug, from, to, save, layers: mapLayers().map((l) => map.hasLayer(l)) })); } catch { /* private mode */ } });
+    function restore() {
+        let kept; try { kept = JSON.parse(sessionStorage.getItem('rwmap.keep')); sessionStorage.removeItem('rwmap.keep'); } catch { /* private mode */ }
+        if (!kept) return;
+        mapLayers().forEach((l, i) => { if (l && map.hasLayer(l) !== kept.layers[i]) kept.layers[i] ? map.addLayer(l) : map.removeLayer(l); });
+        if (kept.save) { save = kept.save; drawItems(); }
+        if (kept.slug === slug) setEnds(kept.from, kept.to);
+        if (save) say(summary());
     }
     fetch('./data/layers.json').then((r) => r.json()).then((l) => {
         layers = l; const on = store.get('layers', ['pearls', 'tokens', 'echoes', 'shelters', 'gates']);

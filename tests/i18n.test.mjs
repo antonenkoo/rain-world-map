@@ -24,7 +24,7 @@ test('items, creatures and layers are named in both languages', () => {
 
 test('every text of the index page has a Russian version', () => {
   const body = read('index.html').split('<body>')[1].replace(/<script>[^]*?<\/script>/g, '');
-  const texts = new Set([...body.matchAll(/>([^<]+)</g)].map((m) => IndexText.clean(m[1])).filter((t) => /[a-z]/i.test(t)));
+  const texts = new Set([...body.matchAll(/>([^<]+)</g)].map((m) => IndexText.clean(m[1])).filter((t) => /[a-z]|\d,\d/i.test(t)));
   // room names, region codes, pearl ids, people and the title of the game
   const same = /^([A-Z]{2}(_\w+)?|GATE_\w+|[a-z]{2}(_\w+)?|misc2?|broadcastMisc|pebblespearl \(\d\)|\w+_stomach|spearmasterpearl|EN|GitHub|Henpemaz|Dual|lis|Videocult|Leaflet|Rain World:?|Downpour)$/;
   assert.deepEqual([...texts].filter((t) => !IndexText.RU[t] && !same.test(t)), []);

@@ -14,7 +14,8 @@
     };
     const SLUGCATS = { yellow: ['Монах', 'Monk'], white: ['Выживший', 'Survivor'], red: ['Охотник', 'Hunter'], gourmand: ['Гурман', 'Gourmand'], artificer: ['Техник', 'Artificer'], rivulet: ['Ручей', 'Rivulet'], spear: ['Мастер копья', 'Spearmaster'], saint: ['Святой', 'Saint'], inv: ['???', '???'] };
 
-    const read = () => { try { return root.localStorage.getItem('rwmap.lang'); } catch { return null; } };
+    // Without storage (private mode) the choice lives in the address: ?lang=en
+    const read = () => { try { return root.localStorage.getItem('rwmap.lang'); } catch { return root.location ? new URLSearchParams(root.location.search).get('lang') : null; } };
     const first = () => ((root.navigator?.languages || ['ru']).some((l) => /^(ru|uk|be|kk)\b/i.test(l)) ? 'ru' : 'en'); // no choice yet
     const saved = read(), lang = saved === 'ru' || saved === 'en' ? saved : first();
     const tr = (ru, en) => (lang === 'en' ? en : ru);
@@ -25,12 +26,13 @@
     const slugcat = (id) => (SLUGCATS[id] ? tr(...SLUGCATS[id]) : id);
 
     function set(value) {
-        try { root.localStorage.setItem('rwmap.lang', value); } catch { return; } // nowhere to keep the choice
         root.document.dispatchEvent(new root.Event('languagechange'));
+        try { root.localStorage.setItem('rwmap.lang', value); } catch { const q = new URLSearchParams(root.location.search); q.set('lang', value); root.location.search = q; return; }
         root.location.reload();
     }
     function apply() {
         const d = root.document; d.documentElement.lang = lang;
+        root.addEventListener('pageshow', (e) => { if (e.persisted && read() && read() !== lang) root.location.reload(); }); // the Back button may bring a page in the old language
         for (const b of d.querySelectorAll('.lang-switch')) {
             b.textContent = tr('EN', 'RU'); b.title = tr('Switch to English', 'Переключить на русский'); b.lang = tr('en', 'ru'); b.setAttribute('aria-label', b.title);
             b.onclick = () => set(tr('en', 'ru'));

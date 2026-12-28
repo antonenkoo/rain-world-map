@@ -536,17 +536,17 @@ function loadRegion(pdifficulty, pregion, pmodded) {
                                     if (creature.creature == "Small Centipede" || creature.creature == "SmallCentipede" || creature.creature == "Centipede Small") {
                                         icon = "Infant_Centipede_AlternateForm_icon";
                                     }
-                                    tooltip += "Alternate Form";
+                                    tooltip += Lang.tr('Другой вид', 'Alternate Form');
                                     //attribute += "AlternateForm";
                                 }
                                 if (creature.mean) {
-                                    tooltip += "Mean:" + creature.mean;
+                                    tooltip += Lang.tr('Злость:', 'Mean:') + creature.mean;
                                 }
                                 if (creature.number) {
-                                    tooltip += "Number:" + creature.number;
+                                    tooltip += Lang.tr('Число:', 'Number:') + creature.number;
                                 }
                                 if (creature.seed) {
-                                    tooltip += "Seed:" + creature.seed;
+                                    tooltip += Lang.tr('Сид:', 'Seed:') + creature.seed;
                                 }
                             }
                             if (attribute == "") {
@@ -607,18 +607,18 @@ function loadRegion(pdifficulty, pregion, pmodded) {
                                 icon = "Infant_Centipede_AlternateForm_icon";
                             }
                             else {
-                                tooltip += "Alternate Form";
+                                tooltip += Lang.tr('Другой вид', 'Alternate Form');
                             }
                             attribute += "AlternateForm";
                         }
                         if (creature.mean) {
-                            tooltip += "Mean:" + creature.mean;
+                            tooltip += Lang.tr('Злость:', 'Mean:') + creature.mean;
                         }
                         if (creature.number) {
-                            tooltip += "Number:" + creature.number;
+                            tooltip += Lang.tr('Число:', 'Number:') + creature.number;
                         }
                         if (creature.seed) {
-                            tooltip += "Seed:" + creature.seed;
+                            tooltip += Lang.tr('Сид:', 'Seed:') + creature.seed;
                         }
                         if (attribute == "") {
                             divhtml += `<div class="creature-entry${creature_filter}">
@@ -900,39 +900,39 @@ function loadRegion(pdifficulty, pregion, pmodded) {
                 }
                 var tooltip = "";
                 if (roomtag.tag == "SHELTER") {
-                    tooltip = "Shelter";
+                    tooltip = Lang.tr('Убежище', 'Shelter');
                     icon = "Shelter_icon";
                 }
                 if (roomtag.tag == "ANCIENTSHELTER") {
-                    tooltip = "Ancient Shelter";
+                    tooltip = Lang.tr('Древнее убежище', 'Ancient Shelter');
                     icon = "AncientShelter_icon";
                 }
                 if (roomtag.tag == "GATE") {
-                    tooltip = "Gate";
+                    tooltip = Lang.tr('Ворота', 'Gate');
                     icon = "Gate_icon";
                 }
                 if (roomtag.tag == "SWARMROOM") {
-                    tooltip = "Swarm Room";
+                    tooltip = Lang.tr('Комната роя', 'Swarm Room');
                     icon = "SwarmRoom_icon";
                 }
                 if (roomtag.tag == "PERF_HEAVY") {
-                    tooltip = "Performance Heavy";
+                    tooltip = Lang.tr('Тяжёлая для игры', 'Performance Heavy');
                     icon = "Perf_Heavy_icon";
                 }
                 if (roomtag.tag == "SCAVOUTPOST") {
-                    tooltip = "Scavenger Toll";
+                    tooltip = Lang.tr('Застава мусорщиков', 'Scavenger Toll');
                     icon = "ScavOutpost_icon";
                 }
                 if (roomtag.tag == "SCAVTRADER") {
-                    tooltip = "Scavenger Merchant";
+                    tooltip = Lang.tr('Торговец мусорщиков', 'Scavenger Merchant');
                     icon = "ScavTrader_icon";
                 }
                 if (roomtag.tag == "NOTRACKERS") {
-                    tooltip = "No Trackers";
+                    tooltip = Lang.tr('Без отслеживания', 'No Trackers');
                     icon = "NoTrackers_icon";
                 }
                 if (roomtag.tag == "ARENA") {
-                    tooltip = "Arena";
+                    tooltip = Lang.tr('Арена', 'Arena');
                     icon = "Arena_icon";
                 }
                 taghtml += `<div class="roomtag-entry${roomtag_filter}">
@@ -966,7 +966,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
                 icon = "Batfly_icon";
                 bathtml += `<div class="batblockage-entry${batblockage_filter}">
                             <img class="batblockage-image" src="./resources/icons/${icon}.png"/>
-                            <div class="batblockage-label">Bat Migration Blockage</div>
+                            <div class="batblockage-label">${Lang.tr('Мыши дальше не летят', 'Bat Migration Blockage')}</div>
                             <div class="batblockage-tooltip"></div>
                             </div>`;
                 return L.marker(latlng, {
