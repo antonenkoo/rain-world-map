@@ -8,7 +8,7 @@
     }
     for (const t of tabs) t.onclick = () => {
         const sheet = t.dataset.sheet;
-        if (sheet === 'route' && $('as-route').hidden) { open(null); return window.Assistant.say('Нажми на комнату и выбери «Я здесь» или «Хочу сюда»'); }
+        if (sheet === 'route' && $('as-route').hidden) { open(null); return window.Assistant.say(Lang.tr('Нажми на комнату и выбери «Я здесь» или «Хочу сюда»', 'Tap a room and choose “I am here” or “Go here”')); }
         $('as-results').hidden = true;
         open(document.body.dataset.sheet === sheet ? null : sheet);
     };
@@ -64,8 +64,8 @@
     });
     map.on('contextmenu', (e) => { if (smallScreen.matches) showCard(e.latlng); });
     function onRegion() {
-        $('tab-region').textContent = slugcats[loadedDifficulty].regions[loadedRegion] || loadedRegion;
-        Object.assign($('tab-scug'), { src: `./resources/icons/${icon_by_name[loadedDifficulty] || '72_unknown'}.png`, alt: loadedDifficulty });
+        $('tab-region').textContent = Lang.region(slugcats[loadedDifficulty].regions[loadedRegion] || loadedRegion);
+        Object.assign($('tab-scug'), { src: `./resources/icons/${icon_by_name[loadedDifficulty] || '72_unknown'}.png`, alt: Lang.slugcat(loadedDifficulty) });
         if (document.body.dataset.sheet === 'room') open(null);
         roomsLayer.on('click', (e) => { tapped = e.layer; });
     }

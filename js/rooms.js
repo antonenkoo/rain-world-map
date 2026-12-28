@@ -28,7 +28,7 @@
     fetch(BASE + 'index.json').then((r) => (r.ok ? r.json() : null)).then((data) => {
         if (!data) return;
         cams = data; if (enabled) layer.addTo(map);
-        overlays.addOverlay(layer, 'Чёткие картинки');
+        overlays.addOverlay(layer, Lang.tr('Чёткие картинки', 'Sharp pictures'));
         map.on('moveend zoomend', refresh);
         map.on('overlayadd overlayremove', (e) => { if (e.layer === layer) { remember(map.hasLayer(layer) ? 'on' : 'off'); refresh(); } });
         document.addEventListener('regionloaded', refresh); refresh();
