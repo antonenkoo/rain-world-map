@@ -359,7 +359,7 @@
                 }, true);
 
                 function selectDifficulty(slugName) {
-                    window.location.href = `map.html?slugcat=${slugName}&region=${slugcats[slugName].startingRegion}&room=${slugcats[slugName].startingRoom}`;
+                    window.location.href = `map.html?slugcat=${slugName}&region=${slugcats[slugName].startingRegion}&room=${slugcats[slugName].startingRoom}${Lang.link && '&' + Lang.link}`;
                 }
             </script>
 

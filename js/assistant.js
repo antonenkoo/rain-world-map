@@ -252,7 +252,7 @@
     }
     // The page reloads to change the language: keep the route, the save and the layers for the next load of this tab.
     const mapLayers = () => [roomsLayer, roomNames, connectionsLayer, geometryLayer, densLayer, placedObjectsLayer, tileNodesLayer, roomTagsLayer, batMigrationBlockagesLayer];
-    document.addEventListener('languagechange', () => { try { sessionStorage.setItem('rwmap.keep', JSON.stringify({ slug, from, to, save, layers: mapLayers().map((l) => map.hasLayer(l)) })); } catch { /* private mode */ } });
+    document.addEventListener('languagechange', () => { if (!slug) return; try { /* still loading: an earlier record stays for the next load */ sessionStorage.setItem('rwmap.keep', JSON.stringify({ slug, from, to, save, layers: mapLayers().map((l) => map.hasLayer(l)) })); } catch { /* private mode */ } });
     function restore() {
         let kept; try { kept = JSON.parse(sessionStorage.getItem('rwmap.keep')); sessionStorage.removeItem('rwmap.keep'); } catch { /* private mode */ }
         if (!kept) return;

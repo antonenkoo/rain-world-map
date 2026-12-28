@@ -18,6 +18,7 @@
     const read = () => { try { return root.localStorage.getItem('rwmap.lang'); } catch { return root.location ? new URLSearchParams(root.location.search).get('lang') : null; } };
     const first = () => ((root.navigator?.languages || ['ru']).some((l) => /^(ru|uk|be|kk)\b/i.test(l)) ? 'ru' : 'en'); // no choice yet
     const saved = read(), lang = saved === 'ru' || saved === 'en' ? saved : first();
+    let link = ''; try { root.localStorage.getItem('rwmap.lang'); } catch { if (saved && root.location) link = 'lang=' + lang; } // for links to the other page
     const tr = (ru, en) => (lang === 'en' ? en : ru);
     // Russian needs three forms: 1 комната, 2 комнаты, 5 комнат.
     const plural = (n, one, few, many) => { const t = n % 100, u = n % 10; return t > 10 && t < 20 ? many : u === 1 ? one : u > 1 && u < 5 ? few : many; };
@@ -37,9 +38,10 @@
             b.textContent = tr('EN', 'RU'); b.title = tr('Switch to English', 'Переключить на русский'); b.lang = tr('en', 'ru'); b.setAttribute('aria-label', b.title);
             b.onclick = () => set(tr('en', 'ru'));
         }
+        if (link) for (const a of d.querySelectorAll('a[href="index.html"]')) a.href += '?' + link;
         if (lang !== 'en') return;
         for (const n of d.querySelectorAll('[data-en]')) n.firstChild.nodeValue = n.dataset.en; // keeps an input inside a label
         for (const a of ['title', 'placeholder', 'aria-label']) for (const n of d.querySelectorAll(`[data-en-${a}]`)) n.setAttribute(a, n.getAttribute('data-en-' + a));
     }
-    root.Lang = { lang, tr, plural, region, bothRegion, slugcat, apply, REGIONS, SLUGCATS };
+    root.Lang = { lang, link, tr, plural, region, bothRegion, slugcat, apply, REGIONS, SLUGCATS };
 })(typeof window === 'undefined' ? globalThis : window);
