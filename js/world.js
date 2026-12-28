@@ -4,7 +4,8 @@
     const $ = (id) => document.getElementById(id), tr = Lang.tr, OPEN_AT = -3; // from this zoom on the region map takes over
     const button = $('world-open');
     let world = null, wmap = null, loading = null, shown = null, roomsOf = null, plates = null;
-    let fitted = false, untouched = false; // untouched: still the whole view, so a new window size fits it again
+    let fitted = false, fit0 = null; // fit0: zoom and window size of the last fit
+    let pointer = null; // the point on the screen that a wheel or two fingers zoom into
     let next = null; // where to look in the region that is loading: { r, look }
     const picture = L.featureGroup(), rooms = L.layerGroup(), gates = L.layerGroup(), way = L.layerGroup();
     const isOpen = () => document.body.classList.contains('world');
@@ -20,10 +21,22 @@
         next = null;
         params.delete('view');
         show(false); document.dispatchEvent(new Event('closepanel'));
+        if (toRegion && toRegion !== loadedRegion) cover();
         if (toRegion && toRegion !== region) selectRegion(toRegion); else push();
     }
+    // While a region loads, the picture of all regions stays over the region map, then it fades away. Otherwise the last region would flash up.
+    let coverTimer = null;
+    function cover() { document.body.classList.add('world-leaving'); clearTimeout(coverTimer); coverTimer = setTimeout(uncover, 8000); }
+    function uncover() { clearTimeout(coverTimer); document.body.classList.remove('world-leaving', 'world-fading'); }
+    function fade() {
+        if (!document.body.classList.contains('world-leaving')) return;
+        const go = () => { clearTimeout(coverTimer); document.body.classList.add('world-fading'); coverTimer = setTimeout(uncover, 220); };
+        clearTimeout(coverTimer); coverTimer = setTimeout(go, 1500); // slow pictures do not hold the map back
+        const tiles = tileLayer; if (tiles.isLoading()) tiles.once('load', () => { if (tiles === tileLayer && document.body.classList.contains('world-leaving') && !isOpen()) go(); }); else go();
+    }
     function show(on) {
-        if (on && !isOpen()) fitted = false;
+        if (on && !isOpen()) { fitted = false; pointer = null; }
+        uncover();
         $('mapid').inert = on; // covered, so the keyboard passes it by
         document.body.classList.toggle('world', on);
         button.textContent = on ? tr('Назад к региону', 'Back to the region') : tr('Все регионы', 'All regions');
@@ -33,8 +46,8 @@
     button.onclick = () => (isOpen() ? close() : open());
     window.addEventListener('popstate', sync);
     // The region buttons, a found room or a room of the route lead to the region map.
-    $('region-select').addEventListener('click', (e) => { if (e.target.tagName === 'INPUT') close(e.target.value); }, true);
-    document.addEventListener('roomopened', () => { if (!isOpen()) return; params.delete('view'); show(false); setTimeout(() => { if (viewParam() && !isOpen()) push(); }); });
+    $('region-select').addEventListener('click', (e) => { if (e.target.tagName !== 'INPUT') return; if (e.target.value === loadedRegion) uncover(); close(e.target.value); }, true);
+    document.addEventListener('roomopened', () => { if (!isOpen()) return uncover(); params.delete('view'); show(false); setTimeout(() => { if (viewParam() && !isOpen()) push(); }); });
 
     // ---- drawing -------------------------------------------------------------
     const data = () => (loading ??= fetch('./data/world.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { world = d; }).catch((e) => { loading = null; throw e; }));
@@ -49,12 +62,21 @@
         wmap.createPane('rooms').style.zIndex = 300;
         wmap.createPane('names').style.zIndex = 620;
         for (const g of [picture, rooms, gates, way]) g.addTo(wmap);
-        wmap.on('zoomend', () => { sizeNames(); if (isOpen() && wmap.getZoom() >= OPEN_AT) enter(regionAt(wmap.getCenter()) || nearest(wmap.getCenter()), wmap.getCenter()); });
+        wmap.on('zoomend', () => { sizeNames(); if (isOpen() && wmap.getZoom() >= OPEN_AT) enter(); });
         plates = L.canvas({ pane: 'rooms', padding: 0.5 });
-        wmap.on('movestart zoomstart', () => { untouched = false; });
+        const box = $('world'), at = (...points) => { const b = box.getBoundingClientRect(), mean = (k) => points.reduce((sum, p) => sum + p[k], 0) / points.length; pointer = L.point(mean('clientX') - b.left, mean('clientY') - b.top); };
+        for (const kind of ['wheel', 'dblclick']) box.addEventListener(kind, (e) => at(e), { capture: true, passive: true });
+        for (const kind of ['touchstart', 'touchmove']) box.addEventListener(kind, (e) => at(...e.touches), { capture: true, passive: true });
+        box.addEventListener('keydown', () => { pointer = null; }, true); // + and - zoom into the middle
         wmap.on('dragstart', () => document.dispatchEvent(new Event('closepanel')));
         wmap.on('click', (e) => choose(regionAt(e.latlng)));
-        new ResizeObserver(() => { const again = untouched; wmap.invalidateSize({ animate: false }); if (isOpen() && again) { fit(); sizeNames(); } }).observe($('world'));
+        // A turned phone or a new window size: fit all again, unless the user has come closer. A few pixels of height are only the browser's bars.
+        new ResizeObserver(() => {
+            wmap.invalidateSize({ animate: false });
+            if (!isOpen() || !fit0) return;
+            const size = wmap.getSize();
+            if (wmap.getZoom() <= fit0.zoom + 0.5 && (size.x !== fit0.size.x || Math.abs(size.y - fit0.size.y) > 80)) { fit(); sizeNames(); }
+        }).observe($('world'));
     }
     function choose(r) {
         if (smallScreen.matches && document.body.dataset.sheet) document.dispatchEvent(new Event('closepanel')); // this tap only closes the panel
@@ -63,16 +85,17 @@
     const regionAt = (p) => Object.keys(world[difficulty]).find((r) => frameOf(r).contains(p));
     const nearest = (p) => { const far = (r) => { const b = boxOf(r); return Math.hypot(Math.max(b.getWest() - p.lng, 0, p.lng - b.getEast()), Math.max(b.getSouth() - p.lat, 0, p.lat - b.getNorth())); }; return Object.keys(world[difficulty]).sort((a, b) => far(a) - far(b))[0]; };
     // Zooming in goes on in the region map at the same place.
-    function enter(r, at) {
+    function enter() {
+        const at = wmap.getCenter(), aim = pointer ? wmap.containerPointToLatLng(pointer) : at, under = regionAt(aim), r = under || nearest(aim);
         const zoom = wmap.getZoom(), { at: shift } = world[difficulty][r], b = boxOf(r), within = (v, min, max) => Math.min(max, Math.max(min, v));
-        const y = within(at.lat, b.getSouth(), b.getNorth()) - shift[1], x = within(at.lng, b.getWest(), b.getEast()) - shift[0]; // from a gap: the nearest edge
+        const y = (under ? at.lat : within(at.lat, b.getSouth(), b.getNorth())) - shift[1], x = (under ? at.lng : within(at.lng, b.getWest(), b.getEast())) - shift[0]; // from a gap: the nearest edge
         const look = () => map.setView([y, x], zoom, { animate: false });
-        if (r !== region) { close(r); next = { r, look }; if (loadedRegion === r) arrive(); return; }
+        if (r !== region || r !== loadedRegion) { close(r); next = { r, look }; if (loadedRegion === r) arrive(); return; }
         params.delete('view'); show(false); look(); // moving away from the chosen room writes the address by itself
         if (viewParam()) push();
     }
 
-    function arrive() { const n = next; next = null; if (n && n.r === loadedRegion) n.look(); }
+    function arrive() { const n = next; next = null; if (n && n.r === loadedRegion) n.look(); fade(); }
 
     async function draw() {
         try { await data(); } catch (e) { console.error(e); if (isOpen()) { params.delete('view'); show(false); window.history.replaceState(null, '', window.location.pathname + '?' + params.toString()); window.Assistant.say(tr('Не удалось загрузить карту всех регионов', 'Could not load the map of all regions')); } return; }
@@ -116,8 +139,8 @@
         }
         wmap.setMinZoom(-12); wmap.setMaxBounds(null);
         wmap.fitBounds(all, { ...pad, animate: false });
-        wmap.setMinZoom(wmap.getZoom() - 0.5); wmap.setMaxBounds(all.pad(0.5));
-        untouched = true;
+        wmap.setMinZoom(wmap.getZoom() - 0.5); wmap.setMaxBounds(all.pad(0.5).extend(wmap.getBounds().pad(0.1))); // the fitted view is inside, or Leaflet would slide it
+        fit0 = { zoom: wmap.getZoom(), size: wmap.getSize() };
     }
     // From far away many rooms are nearly black: a light plate under each one shows its shape.
     function drawRooms() {
