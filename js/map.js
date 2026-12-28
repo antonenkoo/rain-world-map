@@ -293,7 +293,7 @@ function barPadding(top, right, bottom, left) {
 // The whole region on a small screen, the usual start point on a large one
 function homeView() {
     if (smallScreen.matches && roomsLayer) map.fitBounds(roomsLayer.getBounds(), { ...barPadding(68, 8, 68, 8), animate: false });
-    else map.setView([0, 0], -5);
+    else map.setView([0, 0], -5, { animate: false }); // an animation would end after a later setView and undo it
 }
 
 // Map
@@ -378,6 +378,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             resetFocus();
             homeView();
         }
+        document.dispatchEvent(new Event('regionkept')); // nothing to load
         return;
     }
     modded = pmodded;
@@ -1018,5 +1019,5 @@ function loadRegion(pdifficulty, pregion, pmodded) {
         console.log("A total of " + loadedCount + " regions have been loaded");
         loadedCount += 1;
         document.dispatchEvent(new Event('regionloaded'));
-    }, true);
+    }, true, () => { if (region == pregion && difficulty == pdifficulty) document.dispatchEvent(new Event('regionfailed')); });
 }

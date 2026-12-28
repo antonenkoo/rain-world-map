@@ -415,7 +415,7 @@ const decorative_placed_object_icons = {
 var requestLock = {};
 var lastRequest = null;
 
-function getJsonObject(url, cb, async = true) {
+function getJsonObject(url, cb, async = true, failed = null) { // failed: no answer or an error page, but not a request that a newer one replaced
     if (lastRequest != null) lastRequest.abort();
     let request = new XMLHttpRequest();
     lastRequest = request;
@@ -435,6 +435,8 @@ function getJsonObject(url, cb, async = true) {
             }
             if (lastRequest == request) lastRequest = null;
         }
+        else if (request.readyState === 4 && request.status >= 400 && failed) failed();
     }
+    if (failed) request.onerror = failed;
     request.send();
 }

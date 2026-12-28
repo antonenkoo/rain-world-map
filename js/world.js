@@ -22,17 +22,19 @@
         params.delete('view');
         show(false); document.dispatchEvent(new Event('closepanel'));
         if (toRegion && toRegion !== loadedRegion) cover();
-        if (toRegion && toRegion !== region) selectRegion(toRegion); else push();
+        if (toRegion && toRegion !== region) return selectRegion(toRegion);
+        push();
+        if (toRegion && toRegion !== loadedRegion) newState(); // it did not load before: try again
     }
     // While a region loads, the picture of all regions stays over the region map, then it fades away. Otherwise the last region would flash up.
-    let coverTimer = null;
-    function cover() { document.body.classList.add('world-leaving'); clearTimeout(coverTimer); coverTimer = setTimeout(uncover, 8000); }
-    function uncover() { clearTimeout(coverTimer); document.body.classList.remove('world-leaving', 'world-fading'); }
+    let coverTimer = null, coverId = 0;
+    function cover() { coverId++; document.body.classList.add('world-leaving'); clearTimeout(coverTimer); coverTimer = setTimeout(uncover, 8000); }
+    function uncover() { coverId++; clearTimeout(coverTimer); document.body.classList.remove('world-leaving', 'world-fading'); }
     function fade() {
         if (!document.body.classList.contains('world-leaving')) return;
-        const go = () => { clearTimeout(coverTimer); document.body.classList.add('world-fading'); coverTimer = setTimeout(uncover, 220); };
+        const id = coverId, go = () => { if (id !== coverId) return; clearTimeout(coverTimer); document.body.classList.add('world-fading'); coverTimer = setTimeout(uncover, 220); };
         clearTimeout(coverTimer); coverTimer = setTimeout(go, 1500); // slow pictures do not hold the map back
-        const tiles = tileLayer; if (tiles.isLoading()) tiles.once('load', () => { if (tiles === tileLayer && document.body.classList.contains('world-leaving') && !isOpen()) go(); }); else go();
+        const tiles = tileLayer; if (tiles.isLoading()) tiles.once('load', go); else go();
     }
     function show(on) {
         if (on && !isOpen()) { fitted = false; pointer = null; }
@@ -171,7 +173,10 @@
         const pin = (i, text, color) => { if (i == null) return; const r = index.rooms[i]; L.marker(place(r[1], (r[2] + r[4]) / 2, (r[3] + r[5]) / 2), { interactive: false, icon: L.divIcon({ className: 'as-pin', html: text, iconSize: null }) }).addTo(way).getElement().style.background = color; };
         pin(fromId, tr('Я здесь', 'I am here'), '#8ef08e'); pin(toId, tr('Сюда', 'Go here'), '#ffd75e');
     }
-    document.addEventListener('regionloaded', () => { arrive(); if (isOpen()) draw(); });
+    document.addEventListener('regionkept', () => { next = null; uncover(); });
+    let failedText = '';
+    document.addEventListener('regionfailed', () => { next = null; uncover(); window.Assistant.say(failedText = tr('Не удалось загрузить регион, попробуй ещё раз', 'Could not load the region, try again')); });
+    document.addEventListener('regionloaded', () => { if (failedText && $('as-status').textContent === failedText) window.Assistant.say(''); failedText = ''; arrive(); if (isOpen()) draw(); });
     document.addEventListener('routechange', () => setTimeout(() => { if (isOpen() && shown === difficulty) { drawRooms(); drawGates(); drawRoute(); } })); // after the assistant has the new route
     window.WorldMap = { isOpen, map: () => wmap };
     show(viewParam());
