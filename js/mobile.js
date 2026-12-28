@@ -13,6 +13,7 @@
         open(document.body.dataset.sheet === sheet ? null : sheet);
     };
     map.on('dragstart popupopen', () => open(null));
+    document.addEventListener('closepanel', () => open(null));
     $('as-search').addEventListener('focus', () => {
         open(null);
         const box = $('as-results'); // show the last results again
@@ -63,8 +64,10 @@
         showCard(e.latlng, layer);
     });
     map.on('contextmenu', (e) => { if (smallScreen.matches) showCard(e.latlng); });
+    const regionTab = () => { $('tab-region').textContent = document.body.classList.contains('world') ? Lang.tr('Все сразу', 'All at once') : loadedRegion ? Lang.region(slugcats[loadedDifficulty].regions[loadedRegion] || loadedRegion) : '…'; };
+    document.addEventListener('viewchange', regionTab);
     function onRegion() {
-        $('tab-region').textContent = Lang.region(slugcats[loadedDifficulty].regions[loadedRegion] || loadedRegion);
+        regionTab();
         Object.assign($('tab-scug'), { src: `./resources/icons/${icon_by_name[loadedDifficulty] || '72_unknown'}.png`, alt: Lang.slugcat(loadedDifficulty) });
         if (document.body.dataset.sheet === 'room') open(null);
         roomsLayer.on('click', (e) => { tapped = e.layer; });
