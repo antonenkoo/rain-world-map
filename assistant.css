@@ -39,6 +39,17 @@
 .layer-title { display: flex; align-items: center; justify-content: space-between; }
 .layer-title .lang-switch { display: none; }
 
+/* All regions at once: js/world.js. The map lies over the region map and under the panels. */
+#world { display: none; position: absolute; inset: 0; z-index: 900; background: #16151a; }
+#world .leaflet-image-layer { filter: brightness(1.7); }
+.world #world { display: block; }
+.world #layer-panel .layer-title span, .world #layer-content { display: none; }
+.world-region { cursor: pointer; }
+.world-name { width: auto !important; height: auto !important; transform-origin: 0 100%; margin-top: -1.45em !important; line-height: 1.4; white-space: nowrap; color: #ddd; text-shadow: 0 0 3px #000, 0 0 3px #000; cursor: pointer; }
+.world-name.current { color: #ffd75e; }
+.world-name:focus-visible { outline: 2px solid #fff; }
+.regions-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 8px 8px; }
+
 /* Phones: search at the top, buttons at the bottom, one panel at a time slides over the lower part of the map. */
 @media (max-width: 900px), (max-height: 500px) and (pointer: coarse) {
     :root { --tabs: calc(56px + env(safe-area-inset-bottom)); }

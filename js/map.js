@@ -387,6 +387,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
     var region_url = region.toLowerCase();
     var roompath = `${slugcat_url[pdifficulty]}/${region_url}`;
     getJsonObject(`${roompath}/region.json`, function (json) {
+        if (region != pregion || difficulty != pdifficulty) return; // too late: something else was chosen meanwhile
         var roomjson = json;
         if ('copyingrooms' in json) {
             getJsonObject(`${slugcat_url[json['copyingrooms']]}/${region_url}/region.json`, function (copyjson) {

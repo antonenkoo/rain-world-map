@@ -22,7 +22,8 @@
     }
 
     // ---- moving around -------------------------------------------------
-    function goRoom(i, point) {
+    function goRoom(i, point, live) {
+        if (!live) document.dispatchEvent(new Event('roomopened')); // js/world.js gives way to the region map
         const r = world.index.rooms[i];
         pending = point || null;
         const same = loadedRegion === r[1] && room === r[0];
@@ -294,9 +295,9 @@
         const same = world.index.rooms.flatMap((r, i) => (r[0].toUpperCase() === name.toUpperCase() ? [i] : []));
         if (!same.length) { lastRoom = null; return null; }
         const i = same.find((x) => world.index.rooms[x][1] === region) ?? same[0];
-        if (lastRoom !== roomName(i)) { lastRoom = roomName(i); if (from !== i) setEnds(i, to); goRoom(i); }
+        if (lastRoom !== roomName(i)) { lastRoom = roomName(i); if (from !== i) setEnds(i, to); goRoom(i, null, true); }
         return world.index.rooms[i];
     }
     const routeBounds = () => L.featureGroup([...drawn.getLayers(), ...pins.getLayers()]).getBounds(); // the line and pins in the open region
-    window.Assistant = { here, say, roomCard, routeBounds, findShot, find: (q) => find(q), route: () => route, applySave, state: () => ({ slug, from: from == null ? null : roomName(from), to: to == null ? null : roomName(to), mode, counts: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.getLayers().length])) }), go: (a, b) => { const id = (n) => world.index.rooms.findIndex((r) => r[0] === n); setEnds(id(a), id(b)); } };
+    window.Assistant = { here, say, roomCard, routeBounds, findShot, find: (q) => find(q), route: () => route, applySave, index: (s) => (world && s === slug ? world.index : null), state: () => ({ slug, fromId: from, toId: to, from: from == null ? null : roomName(from), to: to == null ? null : roomName(to), mode, counts: Object.fromEntries(Object.entries(groups).map(([k, g]) => [k, g.getLayers().length])) }), go: (a, b) => { const id = (n) => world.index.rooms.findIndex((r) => r[0] === n); setEnds(id(a), id(b)); } };
 })();
