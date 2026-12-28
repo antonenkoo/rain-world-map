@@ -3,7 +3,9 @@
     'use strict';
     const $ = (id) => document.getElementById(id), tr = Lang.tr, OPEN_AT = -3; // from this zoom on the region map takes over
     const button = $('world-open');
-    let world = null, wmap = null, loading = null, shown = null, fitted = null, roomsOf = null;
+    let world = null, wmap = null, loading = null, shown = null, roomsOf = null, plates = null;
+    let fitted = false, untouched = false; // untouched: still the whole view, so a new window size fits it again
+    let next = null; // where to look in the region that is loading: { r, look }
     const picture = L.featureGroup(), rooms = L.layerGroup(), gates = L.layerGroup(), way = L.layerGroup();
     const isOpen = () => document.body.classList.contains('world');
 
@@ -15,11 +17,14 @@
     // The region map is already there. toRegion: a region to show instead of the one below.
     function close(toRegion) {
         if (!isOpen()) return;
+        next = null;
         params.delete('view');
-        show(false);
+        show(false); document.dispatchEvent(new Event('closepanel'));
         if (toRegion && toRegion !== region) selectRegion(toRegion); else push();
     }
     function show(on) {
+        if (on && !isOpen()) fitted = false;
+        $('mapid').inert = on; // covered, so the keyboard passes it by
         document.body.classList.toggle('world', on);
         button.textContent = on ? tr('Назад к региону', 'Back to the region') : tr('Все регионы', 'All regions');
         document.dispatchEvent(new Event('viewchange'));
@@ -34,6 +39,8 @@
     // ---- drawing -------------------------------------------------------------
     const data = () => (loading ??= fetch('./data/world.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).then((d) => { world = d; }).catch((e) => { loading = null; throw e; }));
     const boxOf = (r) => { const { at, box } = world[difficulty][r]; return L.latLngBounds([box[1] + at[1], box[0] + at[0]], [box[3] + at[1], box[2] + at[0]]); };
+    const FRAME = 900; // the frame around a region, in map units
+    const frameOf = (r) => { const b = boxOf(r); return L.latLngBounds([b.getSouth() - FRAME, b.getWest() - FRAME], [b.getNorth() + FRAME, b.getEast() + FRAME]); };
     const place = (r, x, y) => { const { at } = world[difficulty][r]; return [y + at[1], x + at[0]]; };
 
     function makeMap() {
@@ -42,48 +49,58 @@
         wmap.createPane('rooms').style.zIndex = 300;
         wmap.createPane('names').style.zIndex = 620;
         for (const g of [picture, rooms, gates, way]) g.addTo(wmap);
-        wmap.on('zoomend', () => { sizeNames(); if (isOpen() && wmap.getZoom() >= OPEN_AT) enter(regionAt(wmap.getCenter()), wmap.getCenter()); });
+        wmap.on('zoomend', () => { sizeNames(); if (isOpen() && wmap.getZoom() >= OPEN_AT) enter(regionAt(wmap.getCenter()) || nearest(wmap.getCenter()), wmap.getCenter()); });
+        plates = L.canvas({ pane: 'rooms', padding: 0.5 });
+        wmap.on('movestart zoomstart', () => { untouched = false; });
         wmap.on('dragstart', () => document.dispatchEvent(new Event('closepanel')));
-        wmap.on('click', (e) => {
-            if (smallScreen.matches && document.body.dataset.sheet) return document.dispatchEvent(new Event('closepanel')); // this tap only closes the panel
-            const r = regionAt(e.latlng); if (r) close(r);
-        });
-        new ResizeObserver(() => wmap.invalidateSize()).observe($('world'));
+        wmap.on('click', (e) => choose(regionAt(e.latlng)));
+        new ResizeObserver(() => { const again = untouched; wmap.invalidateSize({ animate: false }); if (isOpen() && again) { fit(); sizeNames(); } }).observe($('world'));
     }
-    const regionAt = (p) => Object.keys(world[difficulty]).find((r) => boxOf(r).pad(0.04).contains(p));
+    function choose(r) {
+        if (smallScreen.matches && document.body.dataset.sheet) document.dispatchEvent(new Event('closepanel')); // this tap only closes the panel
+        else if (r) close(r);
+    }
+    const regionAt = (p) => Object.keys(world[difficulty]).find((r) => frameOf(r).contains(p));
+    const nearest = (p) => { const far = (r) => { const b = boxOf(r); return Math.hypot(Math.max(b.getWest() - p.lng, 0, p.lng - b.getEast()), Math.max(b.getSouth() - p.lat, 0, p.lat - b.getNorth())); }; return Object.keys(world[difficulty]).sort((a, b) => far(a) - far(b))[0]; };
     // Zooming in goes on in the region map at the same place.
     function enter(r, at) {
-        if (!r) return;
-        const zoom = wmap.getZoom(), { at: shift } = world[difficulty][r], look = () => map.setView([at.lat - shift[1], at.lng - shift[0]], zoom, { animate: false });
-        if (r !== region) document.addEventListener('regionloaded', look, { once: true });
-        const same = r === region; close(r); if (same) look();
+        const zoom = wmap.getZoom(), { at: shift } = world[difficulty][r], b = boxOf(r), within = (v, min, max) => Math.min(max, Math.max(min, v));
+        const y = within(at.lat, b.getSouth(), b.getNorth()) - shift[1], x = within(at.lng, b.getWest(), b.getEast()) - shift[0]; // from a gap: the nearest edge
+        const look = () => map.setView([y, x], zoom, { animate: false });
+        if (r !== region) { close(r); next = { r, look }; if (loadedRegion === r) arrive(); return; }
+        params.delete('view'); show(false); look(); // moving away from the chosen room writes the address by itself
+        if (viewParam()) push();
     }
 
+    function arrive() { const n = next; next = null; if (n && n.r === loadedRegion) n.look(); }
+
     async function draw() {
-        try { await data(); } catch (e) { console.error(e); if (isOpen()) { close(); window.Assistant.say(tr('Не удалось загрузить карту всех регионов', 'Could not load the map of all regions')); } return; }
+        try { await data(); } catch (e) { console.error(e); if (isOpen()) { params.delete('view'); show(false); window.history.replaceState(null, '', window.location.pathname + '?' + params.toString()); window.Assistant.say(tr('Не удалось загрузить карту всех регионов', 'Could not load the map of all regions')); } return; }
         if (!isOpen() || !world[difficulty]) return; // the page is still starting: regionloaded comes later
         if (!wmap) makeMap();
         wmap.invalidateSize();
+        if (shown !== difficulty) for (const g of [picture, rooms, gates, way]) g.clearLayers();
+        if (!fitted || shown !== difficulty) fit(); // first, the markers need a map with a view
         if (shown !== difficulty) {
-            shown = difficulty; fitted = null; roomsOf = null; for (const g of [picture, rooms, gates, way]) g.clearLayers();
+            shown = difficulty; roomsOf = null;
             for (const [r, { image, color }] of Object.entries(world[difficulty])) {
                 const box = boxOf(r), name = Lang.region(slugcats[difficulty].regions[r] || r);
-                L.rectangle(box.pad(0.03), { pane: 'ground', stroke: true, color: '#55525c', weight: 1, fillColor: `rgb(${color})`, fillOpacity: 1, className: 'world-region' }).addTo(picture);
+                L.rectangle(frameOf(r), { pane: 'ground', stroke: true, color: '#55525c', weight: 1, fillColor: `rgb(${color})`, fillOpacity: 1, className: 'world-region' }).addTo(picture);
                 L.imageOverlay(`./data/world/${image}.webp`, box, { alt: name }).addTo(picture);
-                const label = L.marker(box.pad(0.03).getNorthWest(), { pane: 'names', keyboard: true, title: name, icon: L.divIcon({ className: 'world-name rw-text', html: '', iconSize: null }) }).addTo(picture);
+                const label = L.marker(frameOf(r).getNorthWest(), { pane: 'names', keyboard: true, title: name, icon: L.divIcon({ className: 'world-name rw-text', html: '', iconSize: null }) }).addTo(picture);
                 label.region = r; label.name = name;
-                label.on('click', () => close(r)); label.on('keypress', (e) => { if (e.originalEvent.key === 'Enter') close(r); });
+                label.on('click', () => choose(r)); label.getElement().setAttribute('role', 'button');
+                label.getElement().addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); close(r); } });
             }
         }
         drawRooms(); drawGates(); drawRoute();
-        if (!fitted) fit();
         sizeNames();
     }
     // Full names where they fit over the region, short codes from far away.
     function sizeNames() {
         for (const l of picture.getLayers()) {
             if (!l.region || !l.getElement()) continue;
-            const b = boxOf(l.region).pad(0.03), w = wmap.latLngToContainerPoint(b.getSouthEast()).x - wmap.latLngToContainerPoint(b.getNorthWest()).x, n = l.getElement();
+            const b = frameOf(l.region), w = wmap.latLngToContainerPoint(b.getSouthEast()).x - wmap.latLngToContainerPoint(b.getNorthWest()).x, n = l.getElement();
             n.classList.toggle('current', l.region === region);
             const size = Math.min(w < 150 && smallScreen.matches ? 12 : 17, w / (l.name.length * 0.57)), long = size >= 10;
             n.style.fontSize = (long ? size : 11) + 'px'; n.textContent = long ? l.name : l.region;
@@ -91,21 +108,22 @@
     }
     function fit() {
         fitted = true;
-        const all = L.latLngBounds(Object.keys(world[difficulty]).flatMap((r) => { const b = boxOf(r).pad(0.03); return [b.getSouthWest(), b.getNorthEast()]; }));
+        const all = L.latLngBounds(Object.keys(world[difficulty]).flatMap((r) => { const b = frameOf(r); return [b.getSouthWest(), b.getNorthEast()]; }));
         let pad = barPadding(76, 8, 68, 8);
         if (!smallScreen.matches) {
             const side = (s) => document.querySelector(s).getBoundingClientRect(), free = side('.right-panel').left - side('.left-panel').right;
-            pad = free > 500 ? { paddingTopLeft: [side('.left-panel').right + 16, 100], paddingBottomRight: [innerWidth - side('.right-panel').left + 16, 24] } : { padding: [16, 80] };
+            pad = free > 300 ? { paddingTopLeft: [side('.left-panel').right + 16, 100], paddingBottomRight: [innerWidth - side('.right-panel').left + 16, 24] } : { padding: [16, 80] };
         }
         wmap.setMinZoom(-12); wmap.setMaxBounds(null);
         wmap.fitBounds(all, { ...pad, animate: false });
         wmap.setMinZoom(wmap.getZoom() - 0.5); wmap.setMaxBounds(all.pad(0.5));
+        untouched = true;
     }
     // From far away many rooms are nearly black: a light plate under each one shows its shape.
     function drawRooms() {
         const index = window.Assistant.index(difficulty); if (!index || roomsOf === difficulty) return;
-        roomsOf = difficulty; const canvas = L.canvas({ pane: 'rooms', padding: 0.5 });
-        for (const [name, r, x1, y1, x2, y2] of index.rooms) if (!name.startsWith('OffScreen')) L.rectangle([place(r, x1, y1), place(r, x2, y2)], { renderer: canvas, stroke: false, fillColor: '#b9c4e0', fillOpacity: 0.22, interactive: false }).addTo(rooms);
+        roomsOf = difficulty;
+        for (const [name, r, x1, y1, x2, y2] of index.rooms) if (!name.startsWith('OffScreen')) L.rectangle([place(r, x1, y1), place(r, x2, y2)], { renderer: plates, stroke: false, fillColor: '#b9c4e0', fillOpacity: 0.22, interactive: false }).addTo(rooms);
     }
     // A gate is one room drawn in both of its regions: join the two.
     function drawGates() {
@@ -130,7 +148,7 @@
         const pin = (i, text, color) => { if (i == null) return; const r = index.rooms[i]; L.marker(place(r[1], (r[2] + r[4]) / 2, (r[3] + r[5]) / 2), { interactive: false, icon: L.divIcon({ className: 'as-pin', html: text, iconSize: null }) }).addTo(way).getElement().style.background = color; };
         pin(fromId, tr('Я здесь', 'I am here'), '#8ef08e'); pin(toId, tr('Сюда', 'Go here'), '#ffd75e');
     }
-    document.addEventListener('regionloaded', () => { if (isOpen()) draw(); });
+    document.addEventListener('regionloaded', () => { arrive(); if (isOpen()) draw(); });
     document.addEventListener('routechange', () => setTimeout(() => { if (isOpen() && shown === difficulty) { drawRooms(); drawGates(); drawRoute(); } })); // after the assistant has the new route
     window.WorldMap = { isOpen, map: () => wmap };
     show(viewParam());
