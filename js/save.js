@@ -9,7 +9,7 @@
         // Two parallel lists: names and contents. A backup sits beside the real save, only "save" counts.
         const part = (tag) => { const m = text.match(new RegExp('<' + tag + '\\b[^>]*>([^]*?)</' + tag + '>')); return m ? [...m[1].matchAll(/<anyType\b(?:[^>]*\/>|[^>]*>([^<]*)<\/anyType>)/g)].map((x) => x[1] || '') : []; };
         const entry = part('Values')[part('Keys').indexOf('save')];
-        if (!entry) throw new Error('В файле нет сохранения Rain World');
+        if (!entry) throw new Error('no Rain World save in the file');
         const body = unescape(entry);
         const field = (t, name, div) => { const m = t.match(new RegExp('(?:^|A>)' + name + '<' + div + 'B>([^]*?)<' + div + 'A>')); return m ? m[1] : null; };
         const out = { slugcats: {}, shelters: [], tokens: {} };

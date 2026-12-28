@@ -5,7 +5,7 @@ import path from 'node:path';
 import { root, read, slugcats, loadScripts } from './helpers.mjs';
 
 const names = ['icon_by_name', 'standard_placed_object_icons', 'token_icons', 'pearl_icons', 'mechanical_placed_object_icons', 'decorative_placed_object_icons'];
-const { Items, ...tables } = loadScripts(['Items', ...names], 'global.js', 'js/items.js');
+const { Items, ...tables } = loadScripts(['Items', ...names], 'global.js', 'js/i18n.js', 'js/items.js');
 const layers = JSON.parse(read('data/layers.json'));
 
 test('each object kind sits in exactly one layer and has a name', () => {

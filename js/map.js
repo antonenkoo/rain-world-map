@@ -20,7 +20,7 @@ for (const slugcatName in slugcats) {
     }
     html += `
 <label class="difficulty-btn">
-    <input type="radio" class="rw-ui" name="difficulties" aria-label="${slugcatName}" onclick="selectDifficulty('${slugcatName}','${tospawn}');" value="${slugcatName}" autocomplete="off">
+    <input type="radio" class="rw-ui" name="difficulties" aria-label="${Lang.slugcat(slugcatName)}" title="${Lang.slugcat(slugcatName)}" onclick="selectDifficulty('${slugcatName}','${tospawn}');" value="${slugcatName}" autocomplete="off">
     <img src="./resources/icons/${icon}.png">
 </label>`;
     document.getElementById('scug-selector').innerHTML = html;
@@ -38,7 +38,7 @@ function updateRegionList(difficulty, modded) {
         html += `
 <label class="region-label">
     <input type="radio" class="region-radio" name="regions" onclick="selectRegion(this.value);" value="${r}"${r == region ? ' checked="checked"' : ''} autocomplete = "off">
-    <span class="region-span">${regions[r].toUpperCase()} (${r})</span>
+    <span class="region-span">${Lang.region(regions[r]).toUpperCase()} (${r})</span>
 </label>`;
     }
     document.getElementById('region-select').innerHTML = html;
@@ -317,12 +317,12 @@ L.Tooltip.include({
 });
 // on Room Names view, prevent hover popups from displaying
 map.on('overlayadd', function (e) {
-    if (e.name == "Названия") {
+    if (e.layer == roomNames) {
         document.getElementById('hoverlabels').sheet.cssRules[0].style.display = 'none';
     }
 });
 map.on('overlayremove', function (e) {
-    if (e.name == "Названия") {
+    if (e.layer == roomNames) {
         document.getElementById('hoverlabels').sheet.cssRules[0].style.removeProperty("display");
     }
 });
@@ -443,9 +443,9 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             }
         });
         if (hadRooms) roomsLayer.addTo(map);
-        overlays.addOverlay(roomsLayer, "Комнаты");
+        overlays.addOverlay(roomsLayer, Lang.tr('Комнаты', 'Rooms'));
         if (hadNames) roomNames.addTo(map);
-        overlays.addOverlay(roomNames, "Названия");;
+        overlays.addOverlay(roomNames, Lang.tr('Названия', 'Names'));;
 
         // Connections
         let hadConnections = map.hasLayer(connectionsLayer) || loadedRegion == null;
@@ -461,7 +461,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             interactive: false,
         });
         if (hadConnections) connectionsLayer.addTo(map);
-        overlays.addOverlay(connectionsLayer, "Переходы");
+        overlays.addOverlay(connectionsLayer, Lang.tr('Переходы', 'Passages'));
 
         // Geometry
         let hadGeometry = map.hasLayer(geometryLayer) || loadedRegion == null;
@@ -477,7 +477,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             lineJoin: "miter",
         });
         if (hadGeometry) geometryLayer.addTo(map);
-        overlays.addOverlay(geometryLayer, "Контуры");
+        overlays.addOverlay(geometryLayer, Lang.tr('Контуры', 'Outlines'));
 
         // Creatures
         let hadCreatures = map.hasLayer(densLayer) || loadedRegion == null;
@@ -536,17 +536,17 @@ function loadRegion(pdifficulty, pregion, pmodded) {
                                     if (creature.creature == "Small Centipede" || creature.creature == "SmallCentipede" || creature.creature == "Centipede Small") {
                                         icon = "Infant_Centipede_AlternateForm_icon";
                                     }
-                                    tooltip += "Alternate Form";
+                                    tooltip += Lang.tr('Другой вид', 'Alternate Form');
                                     //attribute += "AlternateForm";
                                 }
                                 if (creature.mean) {
-                                    tooltip += "Mean:" + creature.mean;
+                                    tooltip += Lang.tr('Злость:', 'Mean:') + creature.mean;
                                 }
                                 if (creature.number) {
-                                    tooltip += "Number:" + creature.number;
+                                    tooltip += Lang.tr('Число:', 'Number:') + creature.number;
                                 }
                                 if (creature.seed) {
-                                    tooltip += "Seed:" + creature.seed;
+                                    tooltip += Lang.tr('Сид:', 'Seed:') + creature.seed;
                                 }
                             }
                             if (attribute == "") {
@@ -607,18 +607,18 @@ function loadRegion(pdifficulty, pregion, pmodded) {
                                 icon = "Infant_Centipede_AlternateForm_icon";
                             }
                             else {
-                                tooltip += "Alternate Form";
+                                tooltip += Lang.tr('Другой вид', 'Alternate Form');
                             }
                             attribute += "AlternateForm";
                         }
                         if (creature.mean) {
-                            tooltip += "Mean:" + creature.mean;
+                            tooltip += Lang.tr('Злость:', 'Mean:') + creature.mean;
                         }
                         if (creature.number) {
-                            tooltip += "Number:" + creature.number;
+                            tooltip += Lang.tr('Число:', 'Number:') + creature.number;
                         }
                         if (creature.seed) {
-                            tooltip += "Seed:" + creature.seed;
+                            tooltip += Lang.tr('Сид:', 'Seed:') + creature.seed;
                         }
                         if (attribute == "") {
                             divhtml += `<div class="creature-entry${creature_filter}">
@@ -645,7 +645,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             },
         });
         if (hadCreatures) densLayer.addTo(map);
-        overlays.addOverlay(densLayer, "Существа");
+        overlays.addOverlay(densLayer, Lang.tr('Существа', 'Creatures'));
 
         // Placed Objects
         let hadPlacedObjects = map.hasLayer(placedObjectsLayer) || loadedRegion == null;
@@ -821,7 +821,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             },
         });
         if (hadPlacedObjects) placedObjectsLayer.addTo(map);
-        overlays.addOverlay(placedObjectsLayer, "Декор и техническое");
+        overlays.addOverlay(placedObjectsLayer, Lang.tr('Декор и техническое', 'Decor and technical'));
 
         // Tile Nodes
         let hadTileNodes = map.hasLayer(tileNodesLayer) || loadedRegion == null;
@@ -879,7 +879,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             },
         });
         if (hadTileNodes) tileNodesLayer.addTo(map);
-        overlays.addOverlay(tileNodesLayer, "Проходы и норы");
+        overlays.addOverlay(tileNodesLayer, Lang.tr('Проходы и норы', 'Pipes and dens'));
 
         // Room Tags
         let hadRoomTags = map.hasLayer(roomTagsLayer) || loadedRegion == null;
@@ -900,39 +900,39 @@ function loadRegion(pdifficulty, pregion, pmodded) {
                 }
                 var tooltip = "";
                 if (roomtag.tag == "SHELTER") {
-                    tooltip = "Shelter";
+                    tooltip = Lang.tr('Убежище', 'Shelter');
                     icon = "Shelter_icon";
                 }
                 if (roomtag.tag == "ANCIENTSHELTER") {
-                    tooltip = "Ancient Shelter";
+                    tooltip = Lang.tr('Древнее убежище', 'Ancient Shelter');
                     icon = "AncientShelter_icon";
                 }
                 if (roomtag.tag == "GATE") {
-                    tooltip = "Gate";
+                    tooltip = Lang.tr('Ворота', 'Gate');
                     icon = "Gate_icon";
                 }
                 if (roomtag.tag == "SWARMROOM") {
-                    tooltip = "Swarm Room";
+                    tooltip = Lang.tr('Комната роя', 'Swarm Room');
                     icon = "SwarmRoom_icon";
                 }
                 if (roomtag.tag == "PERF_HEAVY") {
-                    tooltip = "Performance Heavy";
+                    tooltip = Lang.tr('Тяжёлая для игры', 'Performance Heavy');
                     icon = "Perf_Heavy_icon";
                 }
                 if (roomtag.tag == "SCAVOUTPOST") {
-                    tooltip = "Scavenger Toll";
+                    tooltip = Lang.tr('Застава мусорщиков', 'Scavenger Toll');
                     icon = "ScavOutpost_icon";
                 }
                 if (roomtag.tag == "SCAVTRADER") {
-                    tooltip = "Scavenger Merchant";
+                    tooltip = Lang.tr('Торговец мусорщиков', 'Scavenger Merchant');
                     icon = "ScavTrader_icon";
                 }
                 if (roomtag.tag == "NOTRACKERS") {
-                    tooltip = "No Trackers";
+                    tooltip = Lang.tr('Без отслеживания', 'No Trackers');
                     icon = "NoTrackers_icon";
                 }
                 if (roomtag.tag == "ARENA") {
-                    tooltip = "Arena";
+                    tooltip = Lang.tr('Арена', 'Arena');
                     icon = "Arena_icon";
                 }
                 taghtml += `<div class="roomtag-entry${roomtag_filter}">
@@ -950,7 +950,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             },
         });
         if (hadRoomTags) roomTagsLayer.addTo(map);
-        overlays.addOverlay(roomTagsLayer, "Метки комнат");
+        overlays.addOverlay(roomTagsLayer, Lang.tr('Метки комнат', 'Room tags'));
 
         // Bat Migration Blockages
         let hadBatMigration = map.hasLayer(batMigrationBlockagesLayer) || loadedRegion == null;
@@ -966,7 +966,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
                 icon = "Batfly_icon";
                 bathtml += `<div class="batblockage-entry${batblockage_filter}">
                             <img class="batblockage-image" src="./resources/icons/${icon}.png"/>
-                            <div class="batblockage-label">Bat Migration Blockage</div>
+                            <div class="batblockage-label">${Lang.tr('Мыши дальше не летят', 'Bat Migration Blockage')}</div>
                             <div class="batblockage-tooltip"></div>
                             </div>`;
                 return L.marker(latlng, {
@@ -979,7 +979,7 @@ function loadRegion(pdifficulty, pregion, pmodded) {
             },
         });
         if (hadBatMigration) batMigrationBlockagesLayer.addTo(map);
-        overlays.addOverlay(batMigrationBlockagesLayer, "Границы летучих мышей");
+        overlays.addOverlay(batMigrationBlockagesLayer, Lang.tr('Границы летучих мышей', 'Batfly borders'));
 
         // Zoom to room on rooms loaded
         let foundRoom = false;
